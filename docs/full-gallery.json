@@ -1,0 +1,73 @@
+{
+  "official_image_archive": "https://s3.amazonaws.com/images.cocodataset.org/zips/unlabeled2017.zip",
+  "archive_bytes": 20126613414,
+  "archive_s3_etag": "9a34e756dff70baa95970d77d1f9ccb7-2400",
+  "circo_annotation_revision": "ba9a9346a8840513bc5d0beccdaf6dd0f5c3c6fa",
+  "model": "Xenova/clip-vit-base-patch32",
+  "model_revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+  "model_files_sha256": {
+    "tokenizer.json": "f7f3b7af117d467b58374797691a6438d3e6b9e9cef800dfd5dced7f697a90cd",
+    "onnx/text_model_quantized.onnx": "73baab855d406190da9faa498cfedf65f15cf309f4cc7385b7b032e6d08e5c3a",
+    "onnx/vision_model_quantized.onnx": "583fd1110a514667812fee7d684952aaf82a99b959760c8d7dca7e0ab9839299"
+  },
+  "index_bytes": 255692284,
+  "extracted_jpeg_bytes": 20102247620,
+  "images": 123403,
+  "dimensions": 512,
+  "dtype": "float32",
+  "catalog_matches_official_metadata": true,
+  "extracted_image_crcs_verified": 123403,
+  "val_queries": 220,
+  "test_queries": 800,
+  "vector_norm_range": [
+    0.9999998211860657,
+    1.0000001192092896
+  ],
+  "encoding_batch_order": "official ZIP member order, 16 per batch; output rows sorted by COCO ID",
+  "reencoded_sample": {
+    "images": 256,
+    "archive_order_batch_start_offsets": [
+      0,
+      8224,
+      16448,
+      24672,
+      32896,
+      41120,
+      49344,
+      57568,
+      65792,
+      74016,
+      82240,
+      90464,
+      98688,
+      106912,
+      115136,
+      123376
+    ],
+    "minimum_cosine": 0.9999998211860657,
+    "maximum_absolute_dimension_error": 0.0
+  },
+  "sha256": {
+    "val": "6b31a1dbc3c85627501d9a250f87708f24a27d74d6a65360b6ddd2537a154d04",
+    "test": "2f7c37e89220c990b6b0525d6f3ed63d3fc02e03ce336aa42a3b822841b14886",
+    "coco_info": "659476821f469b90e8e47f44e95aee7afe7d59961bdb8d61418556a31ac5a11d",
+    "catalog": "2ac017c05f157a5611625b00a244d3224d8d3c185e31476d52af86ea26b82b4f",
+    "index": "39f9427d97c52c9ff7512d0c8b722931712b7031a8dabc03f52c695033b19601",
+    "archive": "0a57aa17c76037b304e090d6e09c60e55f2f22bbc754d2f5fc692aca4093ef5c"
+  },
+  "runtime": {
+    "python": "3.12.2",
+    "machine": "arm64",
+    "numpy": "2.5.5",
+    "Pillow": "12.3.0",
+    "onnxruntime": "1.32.0"
+  },
+  "overlapping_reference_index": {
+    "images": 3169,
+    "sha256": "3ff36b8b486ee52f8e921364e2eaea7d600e6de3e6c08673da31eb9a4370666c",
+    "minimum_cosine": 0.9204171895980835,
+    "median_cosine": 0.9848719239234924,
+    "mean_cosine": 0.9832876324653625,
+    "lowest_cosine_image_id": "252974"
+  }
+}

@@ -1,0 +1,377 @@
+{
+  "definition": "项目作者逐张查看 32 张内置素材并参考现有描述，为这些人工编写的查询列出满足显式主体、动作、场景与排除条件的候选。多张满足时同等相关。组合查询中的代词承接参考图主体。上传仅图检查略作裁剪、缩放、重新压缩后能否找回原图。此为锁定的内部开发验收集，未采集外部用户标签。",
+  "upload_transform": "convert RGB; crop 3% on all sides with integer truncation; thumbnail 320×320 LANCZOS; JPEG quality=78",
+  "queries": [
+    {
+      "id": "t01",
+      "mode": "text",
+      "text": "一座桥从云层里冒出来",
+      "relevant": [
+        "fog-bridge"
+      ]
+    },
+    {
+      "id": "t02",
+      "mode": "text",
+      "text": "林子里能看见一束束阳光",
+      "relevant": [
+        "forest-light"
+      ]
+    },
+    {
+      "id": "t03",
+      "mode": "text",
+      "text": "湖边码头上放着红色的小船",
+      "relevant": [
+        "red-kayaks"
+      ]
+    },
+    {
+      "id": "t04",
+      "mode": "text",
+      "text": "白茫茫的雪地里有只狐狸",
+      "relevant": [
+        "snow-fox"
+      ]
+    },
+    {
+      "id": "t05",
+      "mode": "text",
+      "text": "不想看汽车，要有人在骑自行车",
+      "relevant": [
+        "city-cyclist",
+        "trail-rider"
+      ]
+    },
+    {
+      "id": "t06",
+      "mode": "text",
+      "text": "我想要沙漠，有一串人走过的脚印",
+      "relevant": [
+        "desert-dunes"
+      ]
+    },
+    {
+      "id": "t07",
+      "mode": "text",
+      "text": "山在湖面的倒影，不要房子和小船",
+      "relevant": [
+        "alpine-lake",
+        "pink-lake"
+      ]
+    },
+    {
+      "id": "t08",
+      "mode": "text",
+      "text": "叼着木头的狗，陆地上或者水里都行",
+      "relevant": [
+        "swimming-dog",
+        "fetching-dog"
+      ]
+    },
+    {
+      "id": "t09",
+      "mode": "text",
+      "text": "自行车停着，画面里别有骑手",
+      "relevant": [
+        "parked-bicycle",
+        "graffiti-bicycle"
+      ]
+    },
+    {
+      "id": "t10",
+      "mode": "text",
+      "text": "夏威夷绿色山崖贴着大海的航拍",
+      "relevant": [
+        "na-pali"
+      ]
+    },
+    {
+      "id": "t11",
+      "mode": "text",
+      "text": "夜幕下城市的灯火",
+      "relevant": [
+        "hong-kong-tram",
+        "shinjuku"
+      ]
+    },
+    {
+      "id": "t12",
+      "mode": "text",
+      "text": "雪上有运动员划出的弯曲痕迹",
+      "relevant": [
+        "powder-skier"
+      ]
+    },
+    {
+      "id": "t13",
+      "mode": "text",
+      "text": "前景是紫色的花田，一行一行种的",
+      "relevant": [
+        "lavender-field"
+      ]
+    },
+    {
+      "id": "t14",
+      "mode": "text",
+      "text": "有帐篷的风景照片",
+      "relevant": [
+        "matterhorn-camp",
+        "starry-camp"
+      ]
+    },
+    {
+      "id": "t15",
+      "mode": "text",
+      "text": "水雾边出现的彩虹",
+      "relevant": [
+        "skogafoss"
+      ]
+    },
+    {
+      "id": "t16",
+      "mode": "text",
+      "text": "悬崖夹着曲折的河道",
+      "relevant": [
+        "iceland-canyon"
+      ]
+    },
+    {
+      "id": "c01",
+      "mode": "combined",
+      "reference": "dog-meadow",
+      "text": "换成两只，让它们都穿上救生衣",
+      "relevant": [
+        "swimming-pair"
+      ]
+    },
+    {
+      "id": "c02",
+      "mode": "combined",
+      "reference": "parked-bicycle",
+      "text": "车保留，换一个正在街上骑它的人",
+      "relevant": [
+        "city-cyclist"
+      ]
+    },
+    {
+      "id": "c03",
+      "mode": "combined",
+      "reference": "alpine-lake",
+      "text": "还是这片山湖，想看暖粉色的天空",
+      "relevant": [
+        "pink-lake"
+      ]
+    },
+    {
+      "id": "c04",
+      "mode": "combined",
+      "reference": "forest-trail",
+      "text": "把小路换成从树冠照进来的光束",
+      "relevant": [
+        "forest-light"
+      ]
+    },
+    {
+      "id": "c05",
+      "mode": "combined",
+      "reference": "trail-rider",
+      "text": "不要骑车的人，让车停在墙边",
+      "relevant": [
+        "graffiti-bicycle",
+        "parked-bicycle"
+      ]
+    },
+    {
+      "id": "c06",
+      "mode": "combined",
+      "reference": "fog-bridge",
+      "text": "还是要桥，但希望能看见下面的海岸线，不要雾挡住",
+      "relevant": [
+        "coastal-bridge"
+      ]
+    },
+    {
+      "id": "c07",
+      "mode": "combined",
+      "reference": "swimming-dog",
+      "text": "它还是叼着棍子，这次让它在草地跑",
+      "relevant": [
+        "fetching-dog"
+      ]
+    },
+    {
+      "id": "c08",
+      "mode": "combined",
+      "reference": "pink-lake",
+      "text": "山水倒影还要，加个木头房子",
+      "relevant": [
+        "lake-boathouse"
+      ]
+    },
+    {
+      "id": "c09",
+      "mode": "combined",
+      "reference": "snow-fox",
+      "text": "保留积雪，把动物换成在滑雪的人",
+      "relevant": [
+        "powder-skier"
+      ]
+    },
+    {
+      "id": "c10",
+      "mode": "combined",
+      "reference": "matterhorn-camp",
+      "text": "保留帐篷，换成天黑后的星空",
+      "relevant": [
+        "starry-camp"
+      ]
+    },
+    {
+      "id": "c11",
+      "mode": "combined",
+      "reference": "graffiti-bicycle",
+      "text": "要一张同样靠墙停放的，不要涂鸦",
+      "relevant": [
+        "parked-bicycle"
+      ]
+    },
+    {
+      "id": "c12",
+      "mode": "combined",
+      "reference": "swimming-pair",
+      "text": "只要一只在游，不要救生衣",
+      "relevant": [
+        "swimming-dog"
+      ]
+    },
+    {
+      "id": "c13",
+      "mode": "combined",
+      "reference": "hong-kong-tram",
+      "text": "还是夜晚的街头，换成有行人和招牌的场景",
+      "relevant": [
+        "shinjuku"
+      ]
+    },
+    {
+      "id": "c14",
+      "mode": "combined",
+      "reference": "coastal-bridge",
+      "text": "我想沿海岸航拍，只要自然风光，不要桥或公路",
+      "relevant": [
+        "na-pali"
+      ]
+    },
+    {
+      "id": "c15",
+      "mode": "combined",
+      "reference": "cypress-hill",
+      "text": "田园日落，换成大片紫色的花",
+      "relevant": [
+        "lavender-field"
+      ]
+    },
+    {
+      "id": "c16",
+      "mode": "combined",
+      "reference": "shinjuku",
+      "text": "换成夜里驶过街道的有轨电车",
+      "relevant": [
+        "hong-kong-tram"
+      ]
+    },
+    {
+      "id": "c17",
+      "mode": "combined",
+      "reference": "golden-water",
+      "text": "不要在水边了，还是这种动物，在草丛里就好",
+      "relevant": [
+        "dog-meadow",
+        "fetching-dog"
+      ]
+    },
+    {
+      "id": "c18",
+      "mode": "combined",
+      "reference": "red-kayaks",
+      "text": "保留平静湖面和山的倒影，去掉船和房屋",
+      "relevant": [
+        "alpine-lake",
+        "pink-lake"
+      ]
+    },
+    {
+      "id": "u01",
+      "mode": "upload_combined",
+      "reference": "dog-meadow",
+      "text": "找水里游着的同类，最好嘴里叼根树枝",
+      "relevant": [
+        "swimming-dog"
+      ]
+    },
+    {
+      "id": "u02",
+      "mode": "upload_combined",
+      "reference": "graffiti-bicycle",
+      "text": "换成一个人骑在土路上",
+      "relevant": [
+        "trail-rider"
+      ]
+    },
+    {
+      "id": "u03",
+      "mode": "upload_combined",
+      "reference": "fog-bridge",
+      "text": "想看跨过海边峡谷的一座桥",
+      "relevant": [
+        "coastal-bridge"
+      ]
+    },
+    {
+      "id": "u04",
+      "mode": "upload_combined",
+      "reference": "lake-boathouse",
+      "text": "希望码头上有红色的艇",
+      "relevant": [
+        "red-kayaks"
+      ]
+    },
+    {
+      "id": "i01",
+      "mode": "upload_image",
+      "reference": "shinjuku",
+      "text": "",
+      "relevant": [
+        "shinjuku"
+      ]
+    },
+    {
+      "id": "i02",
+      "mode": "upload_image",
+      "reference": "desert-dunes",
+      "text": "",
+      "relevant": [
+        "desert-dunes"
+      ]
+    },
+    {
+      "id": "i03",
+      "mode": "upload_image",
+      "reference": "dog-meadow",
+      "text": "",
+      "relevant": [
+        "dog-meadow"
+      ]
+    },
+    {
+      "id": "i04",
+      "mode": "upload_image",
+      "reference": "red-kayaks",
+      "text": "",
+      "relevant": [
+        "red-kayaks"
+      ]
+    }
+  ]
+}

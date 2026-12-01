@@ -1,0 +1,3057 @@
+{
+  "diagnostic": "FashionIQ sampled 360 validation queries; available official class-specific galleries",
+  "query_scope": "Frozen validation triplets, exactly one labeled target, reference excluded; paired comparisons share CLIP vectors and gallery order.",
+  "trained_model_sha256": "d09043b91bc30949cabfbcf24370a0e7189397dfd31e9c036dc95fe0c7298d62",
+  "sources": {
+    "additional_images_encoded": 13233,
+    "candidate_scope": "All eligible reachable official validation product URLs, restricted to the query category; excludes overlapping splits, duplicate decoded pixels and failed URLs.",
+    "frozen_val_pixels_reused": 700,
+    "image_batch_size": 16,
+    "image_vector_sha256": "806d8956ce2e15e17543fe2bb5eca0cb55505e2be9d692666b1a7a5e0a867bab",
+    "model": "Xenova/clip-vit-base-patch32",
+    "official_annotation_sha256": {
+      "asin2url.dress.txt": "c428c2c4893962c3d18d77fe65ed59dee5dcc8d0145a81a41f282d7e72ccd436",
+      "asin2url.shirt.txt": "5b25c8db276d9390de886aa34d7b3618d355771cd5b8300a8f0dd60a86ec04e9",
+      "asin2url.toptee.txt": "c41e0652cbdf59fa8a7d2068e7ec01795a97aee1bf98b7d5a20be6c775e27f65",
+      "cap.dress.train.json": "1691bd52e5bbda755b0c1f14d1024000be2c57a0cc29511a327af1372636a946",
+      "cap.dress.val.json": "5e5117d45695df9c3ca91fac3e0bc49e6422ae9c8b3793f0ac9b3ab83adb7de9",
+      "cap.shirt.train.json": "0999ce5da01a38f0cef1547941b738f4c56e225fdd9b8e03e2a6edaf292f94c3",
+      "cap.shirt.val.json": "7b7ca3797b85dddfd83e74cdb4454cb63e3e7c09acef2590155efbacea6d7feb",
+      "cap.toptee.train.json": "6daa171a9e744823087780a3b69b8b697bd05526adb6dd55a38ee6c4904ab348",
+      "cap.toptee.val.json": "b4e09f428e6c255cc4b4ec46e77908305ab83075d82840c960be81af15cdc5eb",
+      "split.dress.train.json": "dcb1c7329003e85e39a3010147a620cee4b7de6a5ddf2626f253bc9a2cdd78e5",
+      "split.dress.val.json": "21ff91d53c23859da91bfd49f3acc139b7f3a3dc944fc4e4a80194468cf14bab",
+      "split.shirt.train.json": "1552c05d866d31b43321a719b2cb8a65f02c53e9a6bc355861fe1d62498b9983",
+      "split.shirt.val.json": "b82effbf7352a6f828b38c45eb32e53d726bd4d6fd81d6290c81eeb2c68e3234",
+      "split.toptee.train.json": "aa9b3a55332340f21360fb6a3fe174badd27ce389fe7d78d890bf2b9032ffe05",
+      "split.toptee.val.json": "ee42b2505275dd7a19b11ddb88c9264aab2d77f4e59b075fb1c7c3095d02f412"
+    },
+    "per_category": {
+      "dress": {
+        "additional_duplicate_val_pixels_excluded": 25,
+        "attempted_image_urls": 3690,
+        "candidates": 3494,
+        "coverage_of_official": 0.915378569557244,
+        "cross_official_train_val_id_excluded": 0,
+        "frozen_subset_images_retained": 237,
+        "missing_product_url_or_generic_artwork": 127,
+        "official_val_ids": 3817,
+        "original_frozen_subset_candidates": 237,
+        "same_as_training_pixels_excluded": 7,
+        "unavailable_or_too_small": 164
+      },
+      "shirt": {
+        "additional_duplicate_val_pixels_excluded": 32,
+        "attempted_image_urls": 5927,
+        "candidates": 5715,
+        "coverage_of_official": 0.9005672864796722,
+        "cross_official_train_val_id_excluded": 419,
+        "frozen_subset_images_retained": 231,
+        "missing_product_url_or_generic_artwork": 0,
+        "official_val_ids": 6346,
+        "original_frozen_subset_candidates": 231,
+        "same_as_training_pixels_excluded": 16,
+        "unavailable_or_too_small": 164
+      },
+      "toptee": {
+        "additional_duplicate_val_pixels_excluded": 15,
+        "attempted_image_urls": 4979,
+        "candidates": 4844,
+        "coverage_of_official": 0.9015447608412432,
+        "cross_official_train_val_id_excluded": 392,
+        "frozen_subset_images_retained": 232,
+        "missing_product_url_or_generic_artwork": 2,
+        "official_val_ids": 5373,
+        "original_frozen_subset_candidates": 232,
+        "same_as_training_pixels_excluded": 8,
+        "unavailable_or_too_small": 112
+      }
+    },
+    "revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+    "selected_id_and_decoded_pixel_hash_sha256": "b366b2c600d9ca1bfeb7fa18df6540ffcea9ae45606d180ef3f6e654e393a75f",
+    "source": "https://github.com/XiaoxiaoGuo/fashion-iq",
+    "train_npz_sha256": "dd7c7223e6b0cf3c5e0c3f2b345d63fc5cc0386fa8030e0845b469f047193a84",
+    "union_candidates": 13933,
+    "val_npz_sha256": "ee0dc6ebf2e4d89cfd536c4af5a488e415ecc3ee37ca938c32d75a728a728c95"
+  },
+  "categories": {
+    "dress": {
+      "queries": 120,
+      "contrastive-v2": {
+        "R@1": 0.008333333333333333,
+        "R@5": 0.075,
+        "R@10": 0.14166666666666666,
+        "MRR": 0.0587692515866953,
+        "R@50": 0.35833333333333334
+      },
+      "trained": {
+        "R@1": 0.041666666666666664,
+        "R@5": 0.09166666666666666,
+        "R@10": 0.175,
+        "MRR": 0.08353353641707581,
+        "R@50": 0.4083333333333333
+      },
+      "new_hits_at_10": 9,
+      "lost_hits_at_10": 5,
+      "paired_R@10_difference": 0.03333333333333333,
+      "paired_R@10_95pct_query_bootstrap": [
+        -0.025,
+        0.09166666666666666
+      ]
+    },
+    "shirt": {
+      "queries": 120,
+      "contrastive-v2": {
+        "R@1": 0.14166666666666666,
+        "R@5": 0.26666666666666666,
+        "R@10": 0.3,
+        "MRR": 0.19591816173923876,
+        "R@50": 0.425
+      },
+      "trained": {
+        "R@1": 0.15833333333333333,
+        "R@5": 0.2833333333333333,
+        "R@10": 0.3333333333333333,
+        "MRR": 0.2209018127110876,
+        "R@50": 0.5
+      },
+      "new_hits_at_10": 8,
+      "lost_hits_at_10": 4,
+      "paired_R@10_difference": 0.03333333333333333,
+      "paired_R@10_95pct_query_bootstrap": [
+        -0.025,
+        0.09166666666666666
+      ]
+    },
+    "toptee": {
+      "queries": 120,
+      "contrastive-v2": {
+        "R@1": 0.058333333333333334,
+        "R@5": 0.20833333333333334,
+        "R@10": 0.23333333333333334,
+        "MRR": 0.1292420185018216,
+        "R@50": 0.4083333333333333
+      },
+      "trained": {
+        "R@1": 0.125,
+        "R@5": 0.23333333333333334,
+        "R@10": 0.25833333333333336,
+        "MRR": 0.17995883688517528,
+        "R@50": 0.49166666666666664
+      },
+      "new_hits_at_10": 7,
+      "lost_hits_at_10": 4,
+      "paired_R@10_difference": 0.025,
+      "paired_R@10_95pct_query_bootstrap": [
+        -0.025,
+        0.0752083333333303
+      ]
+    }
+  },
+  "overall": {
+    "queries": 360,
+    "contrastive-v2": {
+      "R@1": 0.06944444444444445,
+      "R@5": 0.18333333333333332,
+      "R@10": 0.225,
+      "MRR": 0.12797647727591854,
+      "R@50": 0.3972222222222222
+    },
+    "trained": {
+      "R@1": 0.10833333333333334,
+      "R@5": 0.20277777777777778,
+      "R@10": 0.25555555555555554,
+      "MRR": 0.1614647286711129,
+      "R@50": 0.4666666666666667
+    },
+    "new_hits_at_10": 24,
+    "lost_hits_at_10": 13,
+    "paired_R@10_difference": 0.030555555555555555,
+    "paired_R@10_95pct_query_bootstrap": [
+      -0.002777777777777778,
+      0.06388888888888888
+    ]
+  },
+  "per_query": [
+    {
+      "frozen_val_row": 0,
+      "category": "dress",
+      "reference_id": "B0084YK2UW",
+      "target_id": "B006WAQ3TE",
+      "contrastive_v2_rank": 1710,
+      "trained_rank": 1471
+    },
+    {
+      "frozen_val_row": 1,
+      "category": "dress",
+      "reference_id": "B008B2OOQK",
+      "target_id": "B0010VH27C",
+      "contrastive_v2_rank": 314,
+      "trained_rank": 82
+    },
+    {
+      "frozen_val_row": 2,
+      "category": "dress",
+      "reference_id": "B00A16VH28",
+      "target_id": "B007423G7Q",
+      "contrastive_v2_rank": 1634,
+      "trained_rank": 715
+    },
+    {
+      "frozen_val_row": 3,
+      "category": "dress",
+      "reference_id": "B005UASDM2",
+      "target_id": "B009GY7K4A",
+      "contrastive_v2_rank": 3336,
+      "trained_rank": 115
+    },
+    {
+      "frozen_val_row": 4,
+      "category": "dress",
+      "reference_id": "B0043RSVPM",
+      "target_id": "B004XBCBWM",
+      "contrastive_v2_rank": 48,
+      "trained_rank": 73
+    },
+    {
+      "frozen_val_row": 5,
+      "category": "dress",
+      "reference_id": "B00DYFK9N6",
+      "target_id": "B00DDHA7YQ",
+      "contrastive_v2_rank": 2908,
+      "trained_rank": 2114
+    },
+    {
+      "frozen_val_row": 6,
+      "category": "dress",
+      "reference_id": "B005KMQQFQ",
+      "target_id": "B00DBS04F4",
+      "contrastive_v2_rank": 3,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 7,
+      "category": "dress",
+      "reference_id": "B009MIRC6Q",
+      "target_id": "B009G8FXPY",
+      "contrastive_v2_rank": 979,
+      "trained_rank": 51
+    },
+    {
+      "frozen_val_row": 8,
+      "category": "dress",
+      "reference_id": "B00E62NUTG",
+      "target_id": "B00D6IVL6K",
+      "contrastive_v2_rank": 1493,
+      "trained_rank": 612
+    },
+    {
+      "frozen_val_row": 9,
+      "category": "dress",
+      "reference_id": "B005MN4RLS",
+      "target_id": "B00F4MY4OW",
+      "contrastive_v2_rank": 35,
+      "trained_rank": 85
+    },
+    {
+      "frozen_val_row": 10,
+      "category": "dress",
+      "reference_id": "B00DH06JSW",
+      "target_id": "B00C0X5FG4",
+      "contrastive_v2_rank": 3,
+      "trained_rank": 3
+    },
+    {
+      "frozen_val_row": 11,
+      "category": "dress",
+      "reference_id": "B00715FFX4",
+      "target_id": "B00518957K",
+      "contrastive_v2_rank": 1297,
+      "trained_rank": 28
+    },
+    {
+      "frozen_val_row": 12,
+      "category": "dress",
+      "reference_id": "B00C5168K8",
+      "target_id": "B0087D7OJ2",
+      "contrastive_v2_rank": 2315,
+      "trained_rank": 3231
+    },
+    {
+      "frozen_val_row": 13,
+      "category": "dress",
+      "reference_id": "B009QW3VSQ",
+      "target_id": "B00CTIEB2O",
+      "contrastive_v2_rank": 71,
+      "trained_rank": 1641
+    },
+    {
+      "frozen_val_row": 14,
+      "category": "dress",
+      "reference_id": "B00APKHEMC",
+      "target_id": "B00BUTRK62",
+      "contrastive_v2_rank": 72,
+      "trained_rank": 62
+    },
+    {
+      "frozen_val_row": 15,
+      "category": "dress",
+      "reference_id": "B00AO9RH30",
+      "target_id": "B00AEYZ35E",
+      "contrastive_v2_rank": 764,
+      "trained_rank": 283
+    },
+    {
+      "frozen_val_row": 16,
+      "category": "dress",
+      "reference_id": "B002OEYH3Q",
+      "target_id": "B008YIGWOS",
+      "contrastive_v2_rank": 594,
+      "trained_rank": 780
+    },
+    {
+      "frozen_val_row": 17,
+      "category": "dress",
+      "reference_id": "B009X6E9E0",
+      "target_id": "B003ILG26E",
+      "contrastive_v2_rank": 36,
+      "trained_rank": 31
+    },
+    {
+      "frozen_val_row": 18,
+      "category": "dress",
+      "reference_id": "B0068Z9QUQ",
+      "target_id": "B00C3GDHK4",
+      "contrastive_v2_rank": 2,
+      "trained_rank": 22
+    },
+    {
+      "frozen_val_row": 19,
+      "category": "dress",
+      "reference_id": "B00CH8U9BI",
+      "target_id": "B009NXZXDO",
+      "contrastive_v2_rank": 72,
+      "trained_rank": 64
+    },
+    {
+      "frozen_val_row": 20,
+      "category": "dress",
+      "reference_id": "B00BXK91FG",
+      "target_id": "B0070YINNK",
+      "contrastive_v2_rank": 874,
+      "trained_rank": 550
+    },
+    {
+      "frozen_val_row": 21,
+      "category": "dress",
+      "reference_id": "B0097BCW4U",
+      "target_id": "B008B8461W",
+      "contrastive_v2_rank": 5,
+      "trained_rank": 30
+    },
+    {
+      "frozen_val_row": 22,
+      "category": "dress",
+      "reference_id": "B00E00SG7K",
+      "target_id": "B00AHFXVUO",
+      "contrastive_v2_rank": 14,
+      "trained_rank": 47
+    },
+    {
+      "frozen_val_row": 23,
+      "category": "dress",
+      "reference_id": "B008NHSU3G",
+      "target_id": "B002DI8HQG",
+      "contrastive_v2_rank": 62,
+      "trained_rank": 174
+    },
+    {
+      "frozen_val_row": 24,
+      "category": "dress",
+      "reference_id": "B0098BW31Q",
+      "target_id": "B007CL8W1O",
+      "contrastive_v2_rank": 54,
+      "trained_rank": 31
+    },
+    {
+      "frozen_val_row": 25,
+      "category": "dress",
+      "reference_id": "B007L3WP5W",
+      "target_id": "B007L3W3FE",
+      "contrastive_v2_rank": 362,
+      "trained_rank": 175
+    },
+    {
+      "frozen_val_row": 26,
+      "category": "dress",
+      "reference_id": "B0036MEL0O",
+      "target_id": "B002SNAIWC",
+      "contrastive_v2_rank": 1889,
+      "trained_rank": 1335
+    },
+    {
+      "frozen_val_row": 27,
+      "category": "dress",
+      "reference_id": "B00B79JOJG",
+      "target_id": "B00B90O740",
+      "contrastive_v2_rank": 129,
+      "trained_rank": 22
+    },
+    {
+      "frozen_val_row": 28,
+      "category": "dress",
+      "reference_id": "B009C6OMMK",
+      "target_id": "B0071UXLDK",
+      "contrastive_v2_rank": 1878,
+      "trained_rank": 627
+    },
+    {
+      "frozen_val_row": 29,
+      "category": "dress",
+      "reference_id": "B00C12LOZU",
+      "target_id": "B00EW6JZ4A",
+      "contrastive_v2_rank": 230,
+      "trained_rank": 200
+    },
+    {
+      "frozen_val_row": 30,
+      "category": "dress",
+      "reference_id": "B0089XW7OC",
+      "target_id": "B007R1YUI8",
+      "contrastive_v2_rank": 243,
+      "trained_rank": 284
+    },
+    {
+      "frozen_val_row": 31,
+      "category": "dress",
+      "reference_id": "B008AYJC2K",
+      "target_id": "B003AI6LNY",
+      "contrastive_v2_rank": 2,
+      "trained_rank": 6
+    },
+    {
+      "frozen_val_row": 32,
+      "category": "dress",
+      "reference_id": "B0058XPHQG",
+      "target_id": "B008A5ZXZO",
+      "contrastive_v2_rank": 926,
+      "trained_rank": 129
+    },
+    {
+      "frozen_val_row": 33,
+      "category": "dress",
+      "reference_id": "B007M8PCAQ",
+      "target_id": "B0062GQFX2",
+      "contrastive_v2_rank": 2015,
+      "trained_rank": 705
+    },
+    {
+      "frozen_val_row": 34,
+      "category": "dress",
+      "reference_id": "B00CY8T80Y",
+      "target_id": "B00BAHV7K4",
+      "contrastive_v2_rank": 459,
+      "trained_rank": 536
+    },
+    {
+      "frozen_val_row": 35,
+      "category": "dress",
+      "reference_id": "B00AXX83YE",
+      "target_id": "B00CL0USIG",
+      "contrastive_v2_rank": 799,
+      "trained_rank": 112
+    },
+    {
+      "frozen_val_row": 36,
+      "category": "dress",
+      "reference_id": "B00DSSIGXO",
+      "target_id": "B0077M7ZUM",
+      "contrastive_v2_rank": 6,
+      "trained_rank": 12
+    },
+    {
+      "frozen_val_row": 37,
+      "category": "dress",
+      "reference_id": "B002UD64NW",
+      "target_id": "B009EMNLOC",
+      "contrastive_v2_rank": 513,
+      "trained_rank": 1081
+    },
+    {
+      "frozen_val_row": 38,
+      "category": "dress",
+      "reference_id": "B004Q9T840",
+      "target_id": "B00A2X6J78",
+      "contrastive_v2_rank": 73,
+      "trained_rank": 129
+    },
+    {
+      "frozen_val_row": 39,
+      "category": "dress",
+      "reference_id": "B00AZE7306",
+      "target_id": "B00686DR00",
+      "contrastive_v2_rank": 2035,
+      "trained_rank": 1252
+    },
+    {
+      "frozen_val_row": 40,
+      "category": "dress",
+      "reference_id": "B005FLWZCA",
+      "target_id": "B004YADUVS",
+      "contrastive_v2_rank": 9,
+      "trained_rank": 8
+    },
+    {
+      "frozen_val_row": 41,
+      "category": "dress",
+      "reference_id": "B009CQNT6U",
+      "target_id": "B00D8CY56W",
+      "contrastive_v2_rank": 554,
+      "trained_rank": 465
+    },
+    {
+      "frozen_val_row": 42,
+      "category": "dress",
+      "reference_id": "B00BISLTIK",
+      "target_id": "B00AKGFCY8",
+      "contrastive_v2_rank": 132,
+      "trained_rank": 296
+    },
+    {
+      "frozen_val_row": 43,
+      "category": "dress",
+      "reference_id": "B0083QFE0Y",
+      "target_id": "B00AO3SNGQ",
+      "contrastive_v2_rank": 88,
+      "trained_rank": 27
+    },
+    {
+      "frozen_val_row": 44,
+      "category": "dress",
+      "reference_id": "B006UCQYMA",
+      "target_id": "B00AHOY6VS",
+      "contrastive_v2_rank": 43,
+      "trained_rank": 94
+    },
+    {
+      "frozen_val_row": 45,
+      "category": "dress",
+      "reference_id": "B00GAMZJF8",
+      "target_id": "B00BH9KMO2",
+      "contrastive_v2_rank": 2,
+      "trained_rank": 2
+    },
+    {
+      "frozen_val_row": 46,
+      "category": "dress",
+      "reference_id": "B00AFOMEMI",
+      "target_id": "B0097B86M2",
+      "contrastive_v2_rank": 11,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 47,
+      "category": "dress",
+      "reference_id": "B005OOUCLE",
+      "target_id": "B007U6KS0Y",
+      "contrastive_v2_rank": 181,
+      "trained_rank": 130
+    },
+    {
+      "frozen_val_row": 48,
+      "category": "dress",
+      "reference_id": "B00CIAE21S",
+      "target_id": "B00EIQK2XM",
+      "contrastive_v2_rank": 30,
+      "trained_rank": 66
+    },
+    {
+      "frozen_val_row": 49,
+      "category": "dress",
+      "reference_id": "B00APFQNP6",
+      "target_id": "B007ZWR7RK",
+      "contrastive_v2_rank": 67,
+      "trained_rank": 265
+    },
+    {
+      "frozen_val_row": 50,
+      "category": "dress",
+      "reference_id": "B00CIEPROU",
+      "target_id": "B005H7G65O",
+      "contrastive_v2_rank": 72,
+      "trained_rank": 80
+    },
+    {
+      "frozen_val_row": 51,
+      "category": "dress",
+      "reference_id": "B008BRLWA6",
+      "target_id": "B0069IWITS",
+      "contrastive_v2_rank": 59,
+      "trained_rank": 18
+    },
+    {
+      "frozen_val_row": 52,
+      "category": "dress",
+      "reference_id": "B00BNVAH6M",
+      "target_id": "B0043W9Z1Q",
+      "contrastive_v2_rank": 31,
+      "trained_rank": 6
+    },
+    {
+      "frozen_val_row": 53,
+      "category": "dress",
+      "reference_id": "B0060JO9BG",
+      "target_id": "B007P1M3OI",
+      "contrastive_v2_rank": 33,
+      "trained_rank": 43
+    },
+    {
+      "frozen_val_row": 54,
+      "category": "dress",
+      "reference_id": "B004ZWG4UE",
+      "target_id": "B007NCIGQ8",
+      "contrastive_v2_rank": 503,
+      "trained_rank": 647
+    },
+    {
+      "frozen_val_row": 55,
+      "category": "dress",
+      "reference_id": "B008BM17HY",
+      "target_id": "B007FFZT6I",
+      "contrastive_v2_rank": 15,
+      "trained_rank": 7
+    },
+    {
+      "frozen_val_row": 56,
+      "category": "dress",
+      "reference_id": "B00C2BIUXO",
+      "target_id": "B009ND8UKC",
+      "contrastive_v2_rank": 36,
+      "trained_rank": 35
+    },
+    {
+      "frozen_val_row": 57,
+      "category": "dress",
+      "reference_id": "B00ELLYWL2",
+      "target_id": "B00CCPYPYI",
+      "contrastive_v2_rank": 1829,
+      "trained_rank": 1185
+    },
+    {
+      "frozen_val_row": 58,
+      "category": "dress",
+      "reference_id": "B00CZC6JIS",
+      "target_id": "B00559SS32",
+      "contrastive_v2_rank": 26,
+      "trained_rank": 75
+    },
+    {
+      "frozen_val_row": 59,
+      "category": "dress",
+      "reference_id": "B00BSMLF1M",
+      "target_id": "B004EHON6W",
+      "contrastive_v2_rank": 173,
+      "trained_rank": 109
+    },
+    {
+      "frozen_val_row": 60,
+      "category": "dress",
+      "reference_id": "B008GRR6II",
+      "target_id": "B004MKNOJ8",
+      "contrastive_v2_rank": 19,
+      "trained_rank": 74
+    },
+    {
+      "frozen_val_row": 61,
+      "category": "dress",
+      "reference_id": "B006J7DBTK",
+      "target_id": "B00DSSHIX8",
+      "contrastive_v2_rank": 14,
+      "trained_rank": 7
+    },
+    {
+      "frozen_val_row": 62,
+      "category": "dress",
+      "reference_id": "B009CC9GUC",
+      "target_id": "B00DBDVI7W",
+      "contrastive_v2_rank": 17,
+      "trained_rank": 6
+    },
+    {
+      "frozen_val_row": 63,
+      "category": "dress",
+      "reference_id": "B008FD9MG2",
+      "target_id": "B00AEMHDIG",
+      "contrastive_v2_rank": 65,
+      "trained_rank": 83
+    },
+    {
+      "frozen_val_row": 64,
+      "category": "dress",
+      "reference_id": "B007Q39QB8",
+      "target_id": "B00E9O5JWM",
+      "contrastive_v2_rank": 2941,
+      "trained_rank": 1880
+    },
+    {
+      "frozen_val_row": 65,
+      "category": "dress",
+      "reference_id": "B004748I22",
+      "target_id": "B00466IEVG",
+      "contrastive_v2_rank": 1060,
+      "trained_rank": 657
+    },
+    {
+      "frozen_val_row": 66,
+      "category": "dress",
+      "reference_id": "B008LQU49W",
+      "target_id": "B007X5IFVQ",
+      "contrastive_v2_rank": 2,
+      "trained_rank": 4
+    },
+    {
+      "frozen_val_row": 67,
+      "category": "dress",
+      "reference_id": "B00F4N004Y",
+      "target_id": "B007GSG3U0",
+      "contrastive_v2_rank": 282,
+      "trained_rank": 282
+    },
+    {
+      "frozen_val_row": 68,
+      "category": "dress",
+      "reference_id": "B00CLGVWLM",
+      "target_id": "B00D61Z5Y6",
+      "contrastive_v2_rank": 6,
+      "trained_rank": 16
+    },
+    {
+      "frozen_val_row": 69,
+      "category": "dress",
+      "reference_id": "B007TUPWAC",
+      "target_id": "B005GT74NQ",
+      "contrastive_v2_rank": 413,
+      "trained_rank": 15
+    },
+    {
+      "frozen_val_row": 70,
+      "category": "dress",
+      "reference_id": "B00E0OSMS4",
+      "target_id": "B00AELHLFC",
+      "contrastive_v2_rank": 45,
+      "trained_rank": 8
+    },
+    {
+      "frozen_val_row": 71,
+      "category": "dress",
+      "reference_id": "B009CC9GUC",
+      "target_id": "B0081TB10A",
+      "contrastive_v2_rank": 2700,
+      "trained_rank": 550
+    },
+    {
+      "frozen_val_row": 72,
+      "category": "dress",
+      "reference_id": "B007KZHNY4",
+      "target_id": "B005DWYYFC",
+      "contrastive_v2_rank": 98,
+      "trained_rank": 12
+    },
+    {
+      "frozen_val_row": 73,
+      "category": "dress",
+      "reference_id": "B00BJS2MS0",
+      "target_id": "B00CFUEL3K",
+      "contrastive_v2_rank": 29,
+      "trained_rank": 44
+    },
+    {
+      "frozen_val_row": 74,
+      "category": "dress",
+      "reference_id": "B0058BPMPO",
+      "target_id": "B009HMQOP2",
+      "contrastive_v2_rank": 115,
+      "trained_rank": 154
+    },
+    {
+      "frozen_val_row": 75,
+      "category": "dress",
+      "reference_id": "B004L0XCUK",
+      "target_id": "B004NAU396",
+      "contrastive_v2_rank": 687,
+      "trained_rank": 341
+    },
+    {
+      "frozen_val_row": 76,
+      "category": "dress",
+      "reference_id": "B00AWKKHOC",
+      "target_id": "B0087YZPJ2",
+      "contrastive_v2_rank": 72,
+      "trained_rank": 44
+    },
+    {
+      "frozen_val_row": 77,
+      "category": "dress",
+      "reference_id": "B0071GD9D6",
+      "target_id": "B00378LCPE",
+      "contrastive_v2_rank": 563,
+      "trained_rank": 973
+    },
+    {
+      "frozen_val_row": 78,
+      "category": "dress",
+      "reference_id": "B00ANR3LEM",
+      "target_id": "B00DLKEQGK",
+      "contrastive_v2_rank": 2,
+      "trained_rank": 2
+    },
+    {
+      "frozen_val_row": 79,
+      "category": "dress",
+      "reference_id": "B00CI1ELFO",
+      "target_id": "B00EPSQ458",
+      "contrastive_v2_rank": 13,
+      "trained_rank": 183
+    },
+    {
+      "frozen_val_row": 80,
+      "category": "dress",
+      "reference_id": "B0063TUIB8",
+      "target_id": "B00ATEZA6Q",
+      "contrastive_v2_rank": 6,
+      "trained_rank": 8
+    },
+    {
+      "frozen_val_row": 81,
+      "category": "dress",
+      "reference_id": "B007MLVQ1C",
+      "target_id": "B004NSUIUW",
+      "contrastive_v2_rank": 37,
+      "trained_rank": 9
+    },
+    {
+      "frozen_val_row": 82,
+      "category": "dress",
+      "reference_id": "B0091QI6KA",
+      "target_id": "B006QSDAJS",
+      "contrastive_v2_rank": 139,
+      "trained_rank": 8
+    },
+    {
+      "frozen_val_row": 83,
+      "category": "dress",
+      "reference_id": "B00A846WGO",
+      "target_id": "B00AHHR22A",
+      "contrastive_v2_rank": 1505,
+      "trained_rank": 1348
+    },
+    {
+      "frozen_val_row": 84,
+      "category": "dress",
+      "reference_id": "B009SI9OTS",
+      "target_id": "B00730ZGCM",
+      "contrastive_v2_rank": 597,
+      "trained_rank": 12
+    },
+    {
+      "frozen_val_row": 85,
+      "category": "dress",
+      "reference_id": "B00AWM67OE",
+      "target_id": "B00967AMPG",
+      "contrastive_v2_rank": 597,
+      "trained_rank": 63
+    },
+    {
+      "frozen_val_row": 86,
+      "category": "dress",
+      "reference_id": "B006361YUA",
+      "target_id": "B00CQNXR7W",
+      "contrastive_v2_rank": 12,
+      "trained_rank": 21
+    },
+    {
+      "frozen_val_row": 87,
+      "category": "dress",
+      "reference_id": "B0094QXCKQ",
+      "target_id": "B003WE9TNA",
+      "contrastive_v2_rank": 1925,
+      "trained_rank": 1836
+    },
+    {
+      "frozen_val_row": 88,
+      "category": "dress",
+      "reference_id": "B00CN46SMU",
+      "target_id": "B00BTUULCC",
+      "contrastive_v2_rank": 38,
+      "trained_rank": 38
+    },
+    {
+      "frozen_val_row": 89,
+      "category": "dress",
+      "reference_id": "B0058FOPLC",
+      "target_id": "B00766RTT6",
+      "contrastive_v2_rank": 8,
+      "trained_rank": 13
+    },
+    {
+      "frozen_val_row": 90,
+      "category": "dress",
+      "reference_id": "B00726H26K",
+      "target_id": "B007IWO80Q",
+      "contrastive_v2_rank": 1151,
+      "trained_rank": 369
+    },
+    {
+      "frozen_val_row": 91,
+      "category": "dress",
+      "reference_id": "B008AEEHA2",
+      "target_id": "B008596V88",
+      "contrastive_v2_rank": 1107,
+      "trained_rank": 64
+    },
+    {
+      "frozen_val_row": 92,
+      "category": "dress",
+      "reference_id": "B007P5H6HS",
+      "target_id": "B007SOULGY",
+      "contrastive_v2_rank": 447,
+      "trained_rank": 63
+    },
+    {
+      "frozen_val_row": 93,
+      "category": "dress",
+      "reference_id": "B008UWENTO",
+      "target_id": "B0058XRPQQ",
+      "contrastive_v2_rank": 34,
+      "trained_rank": 137
+    },
+    {
+      "frozen_val_row": 94,
+      "category": "dress",
+      "reference_id": "B004U4R8IE",
+      "target_id": "B0070TYNAM",
+      "contrastive_v2_rank": 222,
+      "trained_rank": 369
+    },
+    {
+      "frozen_val_row": 95,
+      "category": "dress",
+      "reference_id": "B005VTJH4K",
+      "target_id": "B0058XV3BY",
+      "contrastive_v2_rank": 36,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 96,
+      "category": "dress",
+      "reference_id": "B0076R5V0E",
+      "target_id": "B004VBELY0",
+      "contrastive_v2_rank": 15,
+      "trained_rank": 31
+    },
+    {
+      "frozen_val_row": 97,
+      "category": "dress",
+      "reference_id": "B00FQANLX2",
+      "target_id": "B007U6KROG",
+      "contrastive_v2_rank": 297,
+      "trained_rank": 45
+    },
+    {
+      "frozen_val_row": 98,
+      "category": "dress",
+      "reference_id": "B004LGXB0K",
+      "target_id": "B00297BG7I",
+      "contrastive_v2_rank": 160,
+      "trained_rank": 26
+    },
+    {
+      "frozen_val_row": 99,
+      "category": "dress",
+      "reference_id": "B007OX0MXG",
+      "target_id": "B008VY5C0A",
+      "contrastive_v2_rank": 158,
+      "trained_rank": 83
+    },
+    {
+      "frozen_val_row": 100,
+      "category": "dress",
+      "reference_id": "B00B3Y6GNM",
+      "target_id": "B004EPXD9M",
+      "contrastive_v2_rank": 238,
+      "trained_rank": 108
+    },
+    {
+      "frozen_val_row": 101,
+      "category": "dress",
+      "reference_id": "B005N4L15G",
+      "target_id": "B007HZJE08",
+      "contrastive_v2_rank": 148,
+      "trained_rank": 29
+    },
+    {
+      "frozen_val_row": 102,
+      "category": "dress",
+      "reference_id": "B00F150ZXQ",
+      "target_id": "B00BOXD234",
+      "contrastive_v2_rank": 3128,
+      "trained_rank": 1863
+    },
+    {
+      "frozen_val_row": 103,
+      "category": "dress",
+      "reference_id": "B0096C2UVA",
+      "target_id": "B005FW6A4S",
+      "contrastive_v2_rank": 460,
+      "trained_rank": 494
+    },
+    {
+      "frozen_val_row": 104,
+      "category": "dress",
+      "reference_id": "B009A97XVG",
+      "target_id": "B001MZ264K",
+      "contrastive_v2_rank": 2446,
+      "trained_rank": 1659
+    },
+    {
+      "frozen_val_row": 105,
+      "category": "dress",
+      "reference_id": "B005YUC6B2",
+      "target_id": "B009817FR8",
+      "contrastive_v2_rank": 211,
+      "trained_rank": 1967
+    },
+    {
+      "frozen_val_row": 106,
+      "category": "dress",
+      "reference_id": "B0054DKVWK",
+      "target_id": "B0076ZYQ6G",
+      "contrastive_v2_rank": 773,
+      "trained_rank": 390
+    },
+    {
+      "frozen_val_row": 107,
+      "category": "dress",
+      "reference_id": "B00405RUW2",
+      "target_id": "B008500HGE",
+      "contrastive_v2_rank": 1592,
+      "trained_rank": 441
+    },
+    {
+      "frozen_val_row": 108,
+      "category": "dress",
+      "reference_id": "B008XKC00W",
+      "target_id": "B00ATFWVKI",
+      "contrastive_v2_rank": 509,
+      "trained_rank": 38
+    },
+    {
+      "frozen_val_row": 109,
+      "category": "dress",
+      "reference_id": "B006ZWEMWE",
+      "target_id": "B00CE4GUC2",
+      "contrastive_v2_rank": 234,
+      "trained_rank": 161
+    },
+    {
+      "frozen_val_row": 110,
+      "category": "dress",
+      "reference_id": "B0091SFTVC",
+      "target_id": "B00E21AEUY",
+      "contrastive_v2_rank": 6,
+      "trained_rank": 5
+    },
+    {
+      "frozen_val_row": 111,
+      "category": "dress",
+      "reference_id": "B005917FDA",
+      "target_id": "B003K170GI",
+      "contrastive_v2_rank": 41,
+      "trained_rank": 28
+    },
+    {
+      "frozen_val_row": 112,
+      "category": "dress",
+      "reference_id": "B00DDX15TG",
+      "target_id": "B00EKQSAES",
+      "contrastive_v2_rank": 1609,
+      "trained_rank": 872
+    },
+    {
+      "frozen_val_row": 113,
+      "category": "dress",
+      "reference_id": "B00H2FUGOQ",
+      "target_id": "B00E5X7NRQ",
+      "contrastive_v2_rank": 7,
+      "trained_rank": 5
+    },
+    {
+      "frozen_val_row": 114,
+      "category": "dress",
+      "reference_id": "B00EJN90W8",
+      "target_id": "B0097IX9NQ",
+      "contrastive_v2_rank": 25,
+      "trained_rank": 11
+    },
+    {
+      "frozen_val_row": 115,
+      "category": "dress",
+      "reference_id": "B004PKZWNG",
+      "target_id": "B009LGLIIC",
+      "contrastive_v2_rank": 259,
+      "trained_rank": 439
+    },
+    {
+      "frozen_val_row": 116,
+      "category": "dress",
+      "reference_id": "B00CY8S5WG",
+      "target_id": "B0060JCWO2",
+      "contrastive_v2_rank": 1561,
+      "trained_rank": 527
+    },
+    {
+      "frozen_val_row": 117,
+      "category": "dress",
+      "reference_id": "B0071TUI7S",
+      "target_id": "B004DPAV0W",
+      "contrastive_v2_rank": 1,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 118,
+      "category": "dress",
+      "reference_id": "B00C12LOZU",
+      "target_id": "B00CIEPROU",
+      "contrastive_v2_rank": 6,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 119,
+      "category": "dress",
+      "reference_id": "B00CL0VWTA",
+      "target_id": "B00C1BSDBO",
+      "contrastive_v2_rank": 319,
+      "trained_rank": 207
+    },
+    {
+      "frozen_val_row": 120,
+      "category": "shirt",
+      "reference_id": "B0051D0X2Q",
+      "target_id": "B003INE0Q6",
+      "contrastive_v2_rank": 31,
+      "trained_rank": 78
+    },
+    {
+      "frozen_val_row": 121,
+      "category": "shirt",
+      "reference_id": "B003TP2GXM",
+      "target_id": "B000PHI5L4",
+      "contrastive_v2_rank": 39,
+      "trained_rank": 21
+    },
+    {
+      "frozen_val_row": 122,
+      "category": "shirt",
+      "reference_id": "B001713ND2",
+      "target_id": "B004Z1828C",
+      "contrastive_v2_rank": 3829,
+      "trained_rank": 3540
+    },
+    {
+      "frozen_val_row": 123,
+      "category": "shirt",
+      "reference_id": "B007X2DHT4",
+      "target_id": "B006TTQKU0",
+      "contrastive_v2_rank": 1949,
+      "trained_rank": 1046
+    },
+    {
+      "frozen_val_row": 124,
+      "category": "shirt",
+      "reference_id": "B00451AT6U",
+      "target_id": "B0041IY8I2",
+      "contrastive_v2_rank": 1,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 125,
+      "category": "shirt",
+      "reference_id": "B001G0TKF4",
+      "target_id": "B004PKPM2C",
+      "contrastive_v2_rank": 1,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 126,
+      "category": "shirt",
+      "reference_id": "B000VTIH5A",
+      "target_id": "B008LOFIVS",
+      "contrastive_v2_rank": 3973,
+      "trained_rank": 30
+    },
+    {
+      "frozen_val_row": 127,
+      "category": "shirt",
+      "reference_id": "B006VE8IQC",
+      "target_id": "B009RQPIQ4",
+      "contrastive_v2_rank": 1589,
+      "trained_rank": 96
+    },
+    {
+      "frozen_val_row": 128,
+      "category": "shirt",
+      "reference_id": "B00B40E1K0",
+      "target_id": "B00FFUSAD4",
+      "contrastive_v2_rank": 1,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 129,
+      "category": "shirt",
+      "reference_id": "B00018AA74",
+      "target_id": "B008T3X5CA",
+      "contrastive_v2_rank": 46,
+      "trained_rank": 55
+    },
+    {
+      "frozen_val_row": 130,
+      "category": "shirt",
+      "reference_id": "B0077RS0VU",
+      "target_id": "B008K856DK",
+      "contrastive_v2_rank": 31,
+      "trained_rank": 15
+    },
+    {
+      "frozen_val_row": 131,
+      "category": "shirt",
+      "reference_id": "B00C3TWRM0",
+      "target_id": "B0084NYJ5C",
+      "contrastive_v2_rank": 5522,
+      "trained_rank": 47
+    },
+    {
+      "frozen_val_row": 132,
+      "category": "shirt",
+      "reference_id": "B00DEO35PQ",
+      "target_id": "B009M1QCLE",
+      "contrastive_v2_rank": 52,
+      "trained_rank": 239
+    },
+    {
+      "frozen_val_row": 133,
+      "category": "shirt",
+      "reference_id": "B00G6UFA94",
+      "target_id": "B0096SKKJS",
+      "contrastive_v2_rank": 143,
+      "trained_rank": 126
+    },
+    {
+      "frozen_val_row": 134,
+      "category": "shirt",
+      "reference_id": "B00B7SA29S",
+      "target_id": "B008OZKW56",
+      "contrastive_v2_rank": 11,
+      "trained_rank": 2
+    },
+    {
+      "frozen_val_row": 135,
+      "category": "shirt",
+      "reference_id": "B00112FYQG",
+      "target_id": "B005JQN9C6",
+      "contrastive_v2_rank": 5,
+      "trained_rank": 11
+    },
+    {
+      "frozen_val_row": 136,
+      "category": "shirt",
+      "reference_id": "B0016LURJ6",
+      "target_id": "B00184FGT2",
+      "contrastive_v2_rank": 16,
+      "trained_rank": 8
+    },
+    {
+      "frozen_val_row": 137,
+      "category": "shirt",
+      "reference_id": "B002HNSH80",
+      "target_id": "B006G2Z1W8",
+      "contrastive_v2_rank": 738,
+      "trained_rank": 1026
+    },
+    {
+      "frozen_val_row": 138,
+      "category": "shirt",
+      "reference_id": "B009G0S8CM",
+      "target_id": "B007UNXLB0",
+      "contrastive_v2_rank": 137,
+      "trained_rank": 291
+    },
+    {
+      "frozen_val_row": 139,
+      "category": "shirt",
+      "reference_id": "B001M0MYCE",
+      "target_id": "B007HRO9B0",
+      "contrastive_v2_rank": 76,
+      "trained_rank": 29
+    },
+    {
+      "frozen_val_row": 140,
+      "category": "shirt",
+      "reference_id": "B00EBUFSAW",
+      "target_id": "B00B1W6FWI",
+      "contrastive_v2_rank": 88,
+      "trained_rank": 86
+    },
+    {
+      "frozen_val_row": 141,
+      "category": "shirt",
+      "reference_id": "B00B5FTHIK",
+      "target_id": "B009XDKZ3M",
+      "contrastive_v2_rank": 584,
+      "trained_rank": 247
+    },
+    {
+      "frozen_val_row": 142,
+      "category": "shirt",
+      "reference_id": "B00DSOHOBI",
+      "target_id": "B00AWA4RF2",
+      "contrastive_v2_rank": 1,
+      "trained_rank": 6
+    },
+    {
+      "frozen_val_row": 143,
+      "category": "shirt",
+      "reference_id": "B009T5NMS4",
+      "target_id": "B004VFHTL8",
+      "contrastive_v2_rank": 3520,
+      "trained_rank": 64
+    },
+    {
+      "frozen_val_row": 144,
+      "category": "shirt",
+      "reference_id": "B0064RL2BY",
+      "target_id": "B00776GNBU",
+      "contrastive_v2_rank": 476,
+      "trained_rank": 232
+    },
+    {
+      "frozen_val_row": 145,
+      "category": "shirt",
+      "reference_id": "B0085X1RZQ",
+      "target_id": "B008F39HRQ",
+      "contrastive_v2_rank": 15,
+      "trained_rank": 16
+    },
+    {
+      "frozen_val_row": 146,
+      "category": "shirt",
+      "reference_id": "B002G9UC1A",
+      "target_id": "B003HNA8WW",
+      "contrastive_v2_rank": 53,
+      "trained_rank": 25
+    },
+    {
+      "frozen_val_row": 147,
+      "category": "shirt",
+      "reference_id": "B00C28CCQS",
+      "target_id": "B005X0RQ2C",
+      "contrastive_v2_rank": 70,
+      "trained_rank": 57
+    },
+    {
+      "frozen_val_row": 148,
+      "category": "shirt",
+      "reference_id": "B00A9YBC0Y",
+      "target_id": "B007Y4P08W",
+      "contrastive_v2_rank": 38,
+      "trained_rank": 13
+    },
+    {
+      "frozen_val_row": 149,
+      "category": "shirt",
+      "reference_id": "B004CVDPAA",
+      "target_id": "B00030LHBS",
+      "contrastive_v2_rank": 1,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 150,
+      "category": "shirt",
+      "reference_id": "B000PHI5L4",
+      "target_id": "B004B2PUWQ",
+      "contrastive_v2_rank": 69,
+      "trained_rank": 29
+    },
+    {
+      "frozen_val_row": 151,
+      "category": "shirt",
+      "reference_id": "B009L80RS2",
+      "target_id": "B0089HEOHG",
+      "contrastive_v2_rank": 3445,
+      "trained_rank": 1644
+    },
+    {
+      "frozen_val_row": 152,
+      "category": "shirt",
+      "reference_id": "B00AQAZA68",
+      "target_id": "B00BFA1TMC",
+      "contrastive_v2_rank": 497,
+      "trained_rank": 181
+    },
+    {
+      "frozen_val_row": 153,
+      "category": "shirt",
+      "reference_id": "B00BF9FBJ0",
+      "target_id": "B00A8OL6PG",
+      "contrastive_v2_rank": 1859,
+      "trained_rank": 1165
+    },
+    {
+      "frozen_val_row": 154,
+      "category": "shirt",
+      "reference_id": "B004CO39EO",
+      "target_id": "B006Z8HHGQ",
+      "contrastive_v2_rank": 560,
+      "trained_rank": 359
+    },
+    {
+      "frozen_val_row": 155,
+      "category": "shirt",
+      "reference_id": "B000E22CFA",
+      "target_id": "B00DEO35PQ",
+      "contrastive_v2_rank": 3840,
+      "trained_rank": 1399
+    },
+    {
+      "frozen_val_row": 156,
+      "category": "shirt",
+      "reference_id": "B00AECN92K",
+      "target_id": "B00AECKNR4",
+      "contrastive_v2_rank": 9,
+      "trained_rank": 20
+    },
+    {
+      "frozen_val_row": 157,
+      "category": "shirt",
+      "reference_id": "B002ZWYQ74",
+      "target_id": "B0072D8384",
+      "contrastive_v2_rank": 176,
+      "trained_rank": 3
+    },
+    {
+      "frozen_val_row": 158,
+      "category": "shirt",
+      "reference_id": "B0068549E4",
+      "target_id": "B00DVX894M",
+      "contrastive_v2_rank": 61,
+      "trained_rank": 34
+    },
+    {
+      "frozen_val_row": 159,
+      "category": "shirt",
+      "reference_id": "B00AFJTU0M",
+      "target_id": "B00AFJQH0I",
+      "contrastive_v2_rank": 1,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 160,
+      "category": "shirt",
+      "reference_id": "B0048KZ3FU",
+      "target_id": "B001DIKL4I",
+      "contrastive_v2_rank": 230,
+      "trained_rank": 1462
+    },
+    {
+      "frozen_val_row": 161,
+      "category": "shirt",
+      "reference_id": "B0012GILRK",
+      "target_id": "B005YUZ678",
+      "contrastive_v2_rank": 8,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 162,
+      "category": "shirt",
+      "reference_id": "B00EDOCC82",
+      "target_id": "B001C4AYBI",
+      "contrastive_v2_rank": 5,
+      "trained_rank": 3
+    },
+    {
+      "frozen_val_row": 163,
+      "category": "shirt",
+      "reference_id": "B009ZZ7PYU",
+      "target_id": "B00AL1LOEE",
+      "contrastive_v2_rank": 59,
+      "trained_rank": 79
+    },
+    {
+      "frozen_val_row": 164,
+      "category": "shirt",
+      "reference_id": "B009ZYQ8RQ",
+      "target_id": "B0037OBZT6",
+      "contrastive_v2_rank": 102,
+      "trained_rank": 206
+    },
+    {
+      "frozen_val_row": 165,
+      "category": "shirt",
+      "reference_id": "B006Y5SM2I",
+      "target_id": "B006Y5SYO4",
+      "contrastive_v2_rank": 3,
+      "trained_rank": 3
+    },
+    {
+      "frozen_val_row": 166,
+      "category": "shirt",
+      "reference_id": "B000TYT49U",
+      "target_id": "B00CADKWXK",
+      "contrastive_v2_rank": 141,
+      "trained_rank": 351
+    },
+    {
+      "frozen_val_row": 167,
+      "category": "shirt",
+      "reference_id": "B008ILTI24",
+      "target_id": "B00A2BD56I",
+      "contrastive_v2_rank": 1,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 168,
+      "category": "shirt",
+      "reference_id": "B005BN2YN2",
+      "target_id": "B0064DPOAS",
+      "contrastive_v2_rank": 3247,
+      "trained_rank": 436
+    },
+    {
+      "frozen_val_row": 169,
+      "category": "shirt",
+      "reference_id": "B0042RUEJY",
+      "target_id": "B002MA2CMA",
+      "contrastive_v2_rank": 17,
+      "trained_rank": 798
+    },
+    {
+      "frozen_val_row": 170,
+      "category": "shirt",
+      "reference_id": "B0045VQCWA",
+      "target_id": "B003R4PEN4",
+      "contrastive_v2_rank": 1,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 171,
+      "category": "shirt",
+      "reference_id": "B00AK46JK6",
+      "target_id": "B00C1EMHHW",
+      "contrastive_v2_rank": 2,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 172,
+      "category": "shirt",
+      "reference_id": "B005ZAROU4",
+      "target_id": "B00CTP399S",
+      "contrastive_v2_rank": 1,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 173,
+      "category": "shirt",
+      "reference_id": "B007KREYFI",
+      "target_id": "B008FRAUFU",
+      "contrastive_v2_rank": 1,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 174,
+      "category": "shirt",
+      "reference_id": "B00DV4AIL8",
+      "target_id": "B00BIFZU4C",
+      "contrastive_v2_rank": 1935,
+      "trained_rank": 4323
+    },
+    {
+      "frozen_val_row": 175,
+      "category": "shirt",
+      "reference_id": "B007TXNW9M",
+      "target_id": "B006SDZ0JY",
+      "contrastive_v2_rank": 624,
+      "trained_rank": 184
+    },
+    {
+      "frozen_val_row": 176,
+      "category": "shirt",
+      "reference_id": "B00E3I72W4",
+      "target_id": "B005ZMUZH6",
+      "contrastive_v2_rank": 632,
+      "trained_rank": 1448
+    },
+    {
+      "frozen_val_row": 177,
+      "category": "shirt",
+      "reference_id": "B000PW38Y8",
+      "target_id": "B0096A37SW",
+      "contrastive_v2_rank": 26,
+      "trained_rank": 98
+    },
+    {
+      "frozen_val_row": 178,
+      "category": "shirt",
+      "reference_id": "B00A4LJAG0",
+      "target_id": "B009A3N3T8",
+      "contrastive_v2_rank": 3024,
+      "trained_rank": 3534
+    },
+    {
+      "frozen_val_row": 179,
+      "category": "shirt",
+      "reference_id": "B006VE8IQC",
+      "target_id": "B00AREPMT8",
+      "contrastive_v2_rank": 180,
+      "trained_rank": 132
+    },
+    {
+      "frozen_val_row": 180,
+      "category": "shirt",
+      "reference_id": "B0040B640K",
+      "target_id": "B0059D0Q9I",
+      "contrastive_v2_rank": 3,
+      "trained_rank": 3
+    },
+    {
+      "frozen_val_row": 181,
+      "category": "shirt",
+      "reference_id": "B008MC2GY6",
+      "target_id": "B007E4SN6S",
+      "contrastive_v2_rank": 920,
+      "trained_rank": 976
+    },
+    {
+      "frozen_val_row": 182,
+      "category": "shirt",
+      "reference_id": "B004YO7CFY",
+      "target_id": "B0094IVR2E",
+      "contrastive_v2_rank": 93,
+      "trained_rank": 109
+    },
+    {
+      "frozen_val_row": 183,
+      "category": "shirt",
+      "reference_id": "B004L627X2",
+      "target_id": "B00BF9Z6HC",
+      "contrastive_v2_rank": 75,
+      "trained_rank": 7
+    },
+    {
+      "frozen_val_row": 184,
+      "category": "shirt",
+      "reference_id": "B006IJVUYW",
+      "target_id": "B00CLIV9ZE",
+      "contrastive_v2_rank": 1,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 185,
+      "category": "shirt",
+      "reference_id": "B004VFHTL8",
+      "target_id": "B004D99N4S",
+      "contrastive_v2_rank": 1687,
+      "trained_rank": 1948
+    },
+    {
+      "frozen_val_row": 186,
+      "category": "shirt",
+      "reference_id": "B0038R5UDE",
+      "target_id": "B00325MG16",
+      "contrastive_v2_rank": 49,
+      "trained_rank": 48
+    },
+    {
+      "frozen_val_row": 187,
+      "category": "shirt",
+      "reference_id": "B001CFA16A",
+      "target_id": "B002HNSH80",
+      "contrastive_v2_rank": 108,
+      "trained_rank": 298
+    },
+    {
+      "frozen_val_row": 188,
+      "category": "shirt",
+      "reference_id": "B003OPUWH4",
+      "target_id": "B005BW2RE4",
+      "contrastive_v2_rank": 1,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 189,
+      "category": "shirt",
+      "reference_id": "B005AJ1Q7M",
+      "target_id": "B00AEMT5Z0",
+      "contrastive_v2_rank": 3774,
+      "trained_rank": 10
+    },
+    {
+      "frozen_val_row": 190,
+      "category": "shirt",
+      "reference_id": "B000CS0UGY",
+      "target_id": "B009KQ2S5U",
+      "contrastive_v2_rank": 192,
+      "trained_rank": 90
+    },
+    {
+      "frozen_val_row": 191,
+      "category": "shirt",
+      "reference_id": "B007PIYT8O",
+      "target_id": "B00BWJXU2S",
+      "contrastive_v2_rank": 9,
+      "trained_rank": 4
+    },
+    {
+      "frozen_val_row": 192,
+      "category": "shirt",
+      "reference_id": "B003R4ZLE6",
+      "target_id": "B0007QCPPK",
+      "contrastive_v2_rank": 1,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 193,
+      "category": "shirt",
+      "reference_id": "B00DSOHOBI",
+      "target_id": "B008G3KOC2",
+      "contrastive_v2_rank": 1,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 194,
+      "category": "shirt",
+      "reference_id": "B0071LPNY4",
+      "target_id": "B000CQXJJ6",
+      "contrastive_v2_rank": 4,
+      "trained_rank": 4
+    },
+    {
+      "frozen_val_row": 195,
+      "category": "shirt",
+      "reference_id": "B00686R8MS",
+      "target_id": "B005EJFXKY",
+      "contrastive_v2_rank": 602,
+      "trained_rank": 437
+    },
+    {
+      "frozen_val_row": 196,
+      "category": "shirt",
+      "reference_id": "B00AX46SOA",
+      "target_id": "B00D83LFBO",
+      "contrastive_v2_rank": 1531,
+      "trained_rank": 964
+    },
+    {
+      "frozen_val_row": 197,
+      "category": "shirt",
+      "reference_id": "B00BOHU9ZE",
+      "target_id": "B00AKYDNFA",
+      "contrastive_v2_rank": 4,
+      "trained_rank": 3
+    },
+    {
+      "frozen_val_row": 198,
+      "category": "shirt",
+      "reference_id": "B007DJ3436",
+      "target_id": "B0035MGPW2",
+      "contrastive_v2_rank": 206,
+      "trained_rank": 1149
+    },
+    {
+      "frozen_val_row": 199,
+      "category": "shirt",
+      "reference_id": "B00C9T317O",
+      "target_id": "B00BFA20GG",
+      "contrastive_v2_rank": 843,
+      "trained_rank": 229
+    },
+    {
+      "frozen_val_row": 200,
+      "category": "shirt",
+      "reference_id": "B001LY2U70",
+      "target_id": "B002GCGLOE",
+      "contrastive_v2_rank": 737,
+      "trained_rank": 398
+    },
+    {
+      "frozen_val_row": 201,
+      "category": "shirt",
+      "reference_id": "B00AZIN2P2",
+      "target_id": "B005A22HD6",
+      "contrastive_v2_rank": 4508,
+      "trained_rank": 471
+    },
+    {
+      "frozen_val_row": 202,
+      "category": "shirt",
+      "reference_id": "B008JVJI00",
+      "target_id": "B009G81G82",
+      "contrastive_v2_rank": 80,
+      "trained_rank": 171
+    },
+    {
+      "frozen_val_row": 203,
+      "category": "shirt",
+      "reference_id": "B00A476WU6",
+      "target_id": "B00C9VY1XU",
+      "contrastive_v2_rank": 98,
+      "trained_rank": 110
+    },
+    {
+      "frozen_val_row": 204,
+      "category": "shirt",
+      "reference_id": "B0068RJFC8",
+      "target_id": "B002TR4X6O",
+      "contrastive_v2_rank": 1810,
+      "trained_rank": 692
+    },
+    {
+      "frozen_val_row": 205,
+      "category": "shirt",
+      "reference_id": "B004VZIML4",
+      "target_id": "B00B9ALKF4",
+      "contrastive_v2_rank": 55,
+      "trained_rank": 26
+    },
+    {
+      "frozen_val_row": 206,
+      "category": "shirt",
+      "reference_id": "B001B2LL2W",
+      "target_id": "B001KLJJNM",
+      "contrastive_v2_rank": 4,
+      "trained_rank": 7
+    },
+    {
+      "frozen_val_row": 207,
+      "category": "shirt",
+      "reference_id": "B00AK46JK6",
+      "target_id": "B00C1ENRT4",
+      "contrastive_v2_rank": 3,
+      "trained_rank": 12
+    },
+    {
+      "frozen_val_row": 208,
+      "category": "shirt",
+      "reference_id": "B0099AHZXW",
+      "target_id": "B002TEW3IM",
+      "contrastive_v2_rank": 169,
+      "trained_rank": 220
+    },
+    {
+      "frozen_val_row": 209,
+      "category": "shirt",
+      "reference_id": "B000PHI5L4",
+      "target_id": "B0049U3VGW",
+      "contrastive_v2_rank": 4201,
+      "trained_rank": 329
+    },
+    {
+      "frozen_val_row": 210,
+      "category": "shirt",
+      "reference_id": "B00CDL2BX8",
+      "target_id": "B00CP1XSRO",
+      "contrastive_v2_rank": 1039,
+      "trained_rank": 5
+    },
+    {
+      "frozen_val_row": 211,
+      "category": "shirt",
+      "reference_id": "B006VY6A12",
+      "target_id": "B00527M7SO",
+      "contrastive_v2_rank": 11,
+      "trained_rank": 14
+    },
+    {
+      "frozen_val_row": 212,
+      "category": "shirt",
+      "reference_id": "B00E5IEY3C",
+      "target_id": "B004HZQTXG",
+      "contrastive_v2_rank": 1042,
+      "trained_rank": 565
+    },
+    {
+      "frozen_val_row": 213,
+      "category": "shirt",
+      "reference_id": "B008JY0X4W",
+      "target_id": "B004ORSH1E",
+      "contrastive_v2_rank": 1,
+      "trained_rank": 31
+    },
+    {
+      "frozen_val_row": 214,
+      "category": "shirt",
+      "reference_id": "B004K2NSGM",
+      "target_id": "B00B0R0JZ8",
+      "contrastive_v2_rank": 3,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 215,
+      "category": "shirt",
+      "reference_id": "B006AJXW0A",
+      "target_id": "B008F061QO",
+      "contrastive_v2_rank": 9,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 216,
+      "category": "shirt",
+      "reference_id": "B0077RZYKA",
+      "target_id": "B001QSG162",
+      "contrastive_v2_rank": 2,
+      "trained_rank": 2
+    },
+    {
+      "frozen_val_row": 217,
+      "category": "shirt",
+      "reference_id": "B004FN2OYI",
+      "target_id": "B005XIFIRO",
+      "contrastive_v2_rank": 32,
+      "trained_rank": 61
+    },
+    {
+      "frozen_val_row": 218,
+      "category": "shirt",
+      "reference_id": "B003BSOA0Y",
+      "target_id": "B009IQIZA4",
+      "contrastive_v2_rank": 1,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 219,
+      "category": "shirt",
+      "reference_id": "B001FO5LAY",
+      "target_id": "B008X8YET4",
+      "contrastive_v2_rank": 108,
+      "trained_rank": 18
+    },
+    {
+      "frozen_val_row": 220,
+      "category": "shirt",
+      "reference_id": "B007VN04BO",
+      "target_id": "B008BSWMFE",
+      "contrastive_v2_rank": 25,
+      "trained_rank": 5
+    },
+    {
+      "frozen_val_row": 221,
+      "category": "shirt",
+      "reference_id": "B00B1FCGFU",
+      "target_id": "B000OMGLDY",
+      "contrastive_v2_rank": 1,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 222,
+      "category": "shirt",
+      "reference_id": "B00AWA4LW6",
+      "target_id": "B006N1KIHK",
+      "contrastive_v2_rank": 3,
+      "trained_rank": 3
+    },
+    {
+      "frozen_val_row": 223,
+      "category": "shirt",
+      "reference_id": "B002TUTMCG",
+      "target_id": "B0015IP9XO",
+      "contrastive_v2_rank": 542,
+      "trained_rank": 34
+    },
+    {
+      "frozen_val_row": 224,
+      "category": "shirt",
+      "reference_id": "B008VRA3AG",
+      "target_id": "B008JBOODG",
+      "contrastive_v2_rank": 4230,
+      "trained_rank": 3527
+    },
+    {
+      "frozen_val_row": 225,
+      "category": "shirt",
+      "reference_id": "B00ELPU4J2",
+      "target_id": "B00F0DU0HK",
+      "contrastive_v2_rank": 15,
+      "trained_rank": 12
+    },
+    {
+      "frozen_val_row": 226,
+      "category": "shirt",
+      "reference_id": "B0067PC8OS",
+      "target_id": "B000BO1R2K",
+      "contrastive_v2_rank": 3001,
+      "trained_rank": 7
+    },
+    {
+      "frozen_val_row": 227,
+      "category": "shirt",
+      "reference_id": "B005O76TKE",
+      "target_id": "B00A8KZAIE",
+      "contrastive_v2_rank": 3958,
+      "trained_rank": 296
+    },
+    {
+      "frozen_val_row": 228,
+      "category": "shirt",
+      "reference_id": "B00DEKLOYO",
+      "target_id": "B007VQG410",
+      "contrastive_v2_rank": 53,
+      "trained_rank": 385
+    },
+    {
+      "frozen_val_row": 229,
+      "category": "shirt",
+      "reference_id": "B003OQTWS8",
+      "target_id": "B008N67FVK",
+      "contrastive_v2_rank": 496,
+      "trained_rank": 134
+    },
+    {
+      "frozen_val_row": 230,
+      "category": "shirt",
+      "reference_id": "B00B1FCGFU",
+      "target_id": "B000F5LTXW",
+      "contrastive_v2_rank": 5,
+      "trained_rank": 2
+    },
+    {
+      "frozen_val_row": 231,
+      "category": "shirt",
+      "reference_id": "B004NIZR44",
+      "target_id": "B004RDZ39E",
+      "contrastive_v2_rank": 238,
+      "trained_rank": 156
+    },
+    {
+      "frozen_val_row": 232,
+      "category": "shirt",
+      "reference_id": "B007XX6790",
+      "target_id": "B00FZRK0YE",
+      "contrastive_v2_rank": 5102,
+      "trained_rank": 5030
+    },
+    {
+      "frozen_val_row": 233,
+      "category": "shirt",
+      "reference_id": "B00461228C",
+      "target_id": "B00C5RAHMW",
+      "contrastive_v2_rank": 2,
+      "trained_rank": 2
+    },
+    {
+      "frozen_val_row": 234,
+      "category": "shirt",
+      "reference_id": "B00AZUNPNE",
+      "target_id": "B007E6M3UI",
+      "contrastive_v2_rank": 2879,
+      "trained_rank": 2393
+    },
+    {
+      "frozen_val_row": 235,
+      "category": "shirt",
+      "reference_id": "B001ELCD7M",
+      "target_id": "B0024V5VKM",
+      "contrastive_v2_rank": 2,
+      "trained_rank": 2
+    },
+    {
+      "frozen_val_row": 236,
+      "category": "shirt",
+      "reference_id": "B0091GJHGW",
+      "target_id": "B009OX7692",
+      "contrastive_v2_rank": 1880,
+      "trained_rank": 159
+    },
+    {
+      "frozen_val_row": 237,
+      "category": "shirt",
+      "reference_id": "B004VUFJK6",
+      "target_id": "B004B3T6R0",
+      "contrastive_v2_rank": 361,
+      "trained_rank": 648
+    },
+    {
+      "frozen_val_row": 238,
+      "category": "shirt",
+      "reference_id": "B009VZW24C",
+      "target_id": "B004ZITRGQ",
+      "contrastive_v2_rank": 1560,
+      "trained_rank": 250
+    },
+    {
+      "frozen_val_row": 239,
+      "category": "shirt",
+      "reference_id": "B00CIYDP94",
+      "target_id": "B0087J4VGK",
+      "contrastive_v2_rank": 1116,
+      "trained_rank": 1221
+    },
+    {
+      "frozen_val_row": 240,
+      "category": "toptee",
+      "reference_id": "B00E3J81RS",
+      "target_id": "B005QDCSHE",
+      "contrastive_v2_rank": 4564,
+      "trained_rank": 2921
+    },
+    {
+      "frozen_val_row": 241,
+      "category": "toptee",
+      "reference_id": "B0073PZW2Q",
+      "target_id": "B008QXAVJI",
+      "contrastive_v2_rank": 105,
+      "trained_rank": 23
+    },
+    {
+      "frozen_val_row": 242,
+      "category": "toptee",
+      "reference_id": "B001PO54QU",
+      "target_id": "B0099SH8YU",
+      "contrastive_v2_rank": 1,
+      "trained_rank": 14
+    },
+    {
+      "frozen_val_row": 243,
+      "category": "toptee",
+      "reference_id": "B00E7NZL9G",
+      "target_id": "B00361FLPO",
+      "contrastive_v2_rank": 1374,
+      "trained_rank": 738
+    },
+    {
+      "frozen_val_row": 244,
+      "category": "toptee",
+      "reference_id": "B0051SM8SS",
+      "target_id": "B00FBI8K08",
+      "contrastive_v2_rank": 355,
+      "trained_rank": 251
+    },
+    {
+      "frozen_val_row": 245,
+      "category": "toptee",
+      "reference_id": "B00BL8ISHW",
+      "target_id": "B007VG0E4I",
+      "contrastive_v2_rank": 4,
+      "trained_rank": 5
+    },
+    {
+      "frozen_val_row": 246,
+      "category": "toptee",
+      "reference_id": "B00945C5QE",
+      "target_id": "B00BHIFMDO",
+      "contrastive_v2_rank": 89,
+      "trained_rank": 11
+    },
+    {
+      "frozen_val_row": 247,
+      "category": "toptee",
+      "reference_id": "B004GECGL2",
+      "target_id": "B00A7GQLMI",
+      "contrastive_v2_rank": 51,
+      "trained_rank": 26
+    },
+    {
+      "frozen_val_row": 248,
+      "category": "toptee",
+      "reference_id": "B00GGQZOHG",
+      "target_id": "B0051DQXH0",
+      "contrastive_v2_rank": 2,
+      "trained_rank": 4
+    },
+    {
+      "frozen_val_row": 249,
+      "category": "toptee",
+      "reference_id": "B006OMWE2U",
+      "target_id": "B00713UM4S",
+      "contrastive_v2_rank": 16,
+      "trained_rank": 10
+    },
+    {
+      "frozen_val_row": 250,
+      "category": "toptee",
+      "reference_id": "B00A3QE0QQ",
+      "target_id": "B00BZQZLF2",
+      "contrastive_v2_rank": 404,
+      "trained_rank": 159
+    },
+    {
+      "frozen_val_row": 251,
+      "category": "toptee",
+      "reference_id": "B00G2GMBD0",
+      "target_id": "B00GOCLHNM",
+      "contrastive_v2_rank": 18,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 252,
+      "category": "toptee",
+      "reference_id": "B004BZE6S2",
+      "target_id": "B004BZ9ECA",
+      "contrastive_v2_rank": 1199,
+      "trained_rank": 175
+    },
+    {
+      "frozen_val_row": 253,
+      "category": "toptee",
+      "reference_id": "B009325DWG",
+      "target_id": "B00D7ZJQM8",
+      "contrastive_v2_rank": 40,
+      "trained_rank": 2
+    },
+    {
+      "frozen_val_row": 254,
+      "category": "toptee",
+      "reference_id": "B000PZQ0MW",
+      "target_id": "B003WLL8TQ",
+      "contrastive_v2_rank": 370,
+      "trained_rank": 556
+    },
+    {
+      "frozen_val_row": 255,
+      "category": "toptee",
+      "reference_id": "B006PAX3HG",
+      "target_id": "B00FQ75N3Q",
+      "contrastive_v2_rank": 2,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 256,
+      "category": "toptee",
+      "reference_id": "B005HPV9VC",
+      "target_id": "B00CS24LOE",
+      "contrastive_v2_rank": 31,
+      "trained_rank": 52
+    },
+    {
+      "frozen_val_row": 257,
+      "category": "toptee",
+      "reference_id": "B006SF8D3M",
+      "target_id": "B00C75HTBY",
+      "contrastive_v2_rank": 1618,
+      "trained_rank": 324
+    },
+    {
+      "frozen_val_row": 258,
+      "category": "toptee",
+      "reference_id": "B00B7CODWQ",
+      "target_id": "B0094VARXQ",
+      "contrastive_v2_rank": 2,
+      "trained_rank": 30
+    },
+    {
+      "frozen_val_row": 259,
+      "category": "toptee",
+      "reference_id": "B00DI5EP8M",
+      "target_id": "B004BX08L8",
+      "contrastive_v2_rank": 1,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 260,
+      "category": "toptee",
+      "reference_id": "B00980K5X0",
+      "target_id": "B009YJBFGQ",
+      "contrastive_v2_rank": 155,
+      "trained_rank": 48
+    },
+    {
+      "frozen_val_row": 261,
+      "category": "toptee",
+      "reference_id": "B00C89WXFG",
+      "target_id": "B006MHUH0I",
+      "contrastive_v2_rank": 851,
+      "trained_rank": 920
+    },
+    {
+      "frozen_val_row": 262,
+      "category": "toptee",
+      "reference_id": "B00C64M1BY",
+      "target_id": "B004S59HMA",
+      "contrastive_v2_rank": 5,
+      "trained_rank": 2
+    },
+    {
+      "frozen_val_row": 263,
+      "category": "toptee",
+      "reference_id": "B003PD0G30",
+      "target_id": "B006BZ8690",
+      "contrastive_v2_rank": 122,
+      "trained_rank": 95
+    },
+    {
+      "frozen_val_row": 264,
+      "category": "toptee",
+      "reference_id": "B003RW1XTK",
+      "target_id": "B000NMF34I",
+      "contrastive_v2_rank": 38,
+      "trained_rank": 36
+    },
+    {
+      "frozen_val_row": 265,
+      "category": "toptee",
+      "reference_id": "B006SF8D3M",
+      "target_id": "B003MEJ1R4",
+      "contrastive_v2_rank": 1,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 266,
+      "category": "toptee",
+      "reference_id": "B00ESMW1DA",
+      "target_id": "B00CSANZVQ",
+      "contrastive_v2_rank": 144,
+      "trained_rank": 1041
+    },
+    {
+      "frozen_val_row": 267,
+      "category": "toptee",
+      "reference_id": "B00CMVLDQU",
+      "target_id": "B0094I4IOI",
+      "contrastive_v2_rank": 14,
+      "trained_rank": 11
+    },
+    {
+      "frozen_val_row": 268,
+      "category": "toptee",
+      "reference_id": "B007WA3ZE4",
+      "target_id": "B007XD5SPE",
+      "contrastive_v2_rank": 130,
+      "trained_rank": 52
+    },
+    {
+      "frozen_val_row": 269,
+      "category": "toptee",
+      "reference_id": "B006BOKB30",
+      "target_id": "B00CAC6AOQ",
+      "contrastive_v2_rank": 48,
+      "trained_rank": 81
+    },
+    {
+      "frozen_val_row": 270,
+      "category": "toptee",
+      "reference_id": "B009C97W88",
+      "target_id": "B0056YO6R8",
+      "contrastive_v2_rank": 2009,
+      "trained_rank": 295
+    },
+    {
+      "frozen_val_row": 271,
+      "category": "toptee",
+      "reference_id": "B00AU4N846",
+      "target_id": "B000ACJV9Y",
+      "contrastive_v2_rank": 54,
+      "trained_rank": 28
+    },
+    {
+      "frozen_val_row": 272,
+      "category": "toptee",
+      "reference_id": "B00B0NQ7CG",
+      "target_id": "B006IV779W",
+      "contrastive_v2_rank": 68,
+      "trained_rank": 84
+    },
+    {
+      "frozen_val_row": 273,
+      "category": "toptee",
+      "reference_id": "B0054P9Q1K",
+      "target_id": "B00B1MFXY4",
+      "contrastive_v2_rank": 434,
+      "trained_rank": 1995
+    },
+    {
+      "frozen_val_row": 274,
+      "category": "toptee",
+      "reference_id": "B008NDWPP4",
+      "target_id": "B008NDTKR0",
+      "contrastive_v2_rank": 1,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 275,
+      "category": "toptee",
+      "reference_id": "B007LWRFP8",
+      "target_id": "B004J1KGHS",
+      "contrastive_v2_rank": 6,
+      "trained_rank": 5
+    },
+    {
+      "frozen_val_row": 276,
+      "category": "toptee",
+      "reference_id": "B008RDDD8I",
+      "target_id": "B007TXYYCG",
+      "contrastive_v2_rank": 2,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 277,
+      "category": "toptee",
+      "reference_id": "B009Q55MKI",
+      "target_id": "B008FPW6IG",
+      "contrastive_v2_rank": 478,
+      "trained_rank": 146
+    },
+    {
+      "frozen_val_row": 278,
+      "category": "toptee",
+      "reference_id": "B0081ZRYN2",
+      "target_id": "B009F3JJ2S",
+      "contrastive_v2_rank": 25,
+      "trained_rank": 20
+    },
+    {
+      "frozen_val_row": 279,
+      "category": "toptee",
+      "reference_id": "B009GGSKAG",
+      "target_id": "B00FS32AMU",
+      "contrastive_v2_rank": 1,
+      "trained_rank": 2
+    },
+    {
+      "frozen_val_row": 280,
+      "category": "toptee",
+      "reference_id": "B00BB1UE9E",
+      "target_id": "B00BL8ISHW",
+      "contrastive_v2_rank": 125,
+      "trained_rank": 32
+    },
+    {
+      "frozen_val_row": 281,
+      "category": "toptee",
+      "reference_id": "B009VI0H7S",
+      "target_id": "B009IFP2ZQ",
+      "contrastive_v2_rank": 2191,
+      "trained_rank": 4404
+    },
+    {
+      "frozen_val_row": 282,
+      "category": "toptee",
+      "reference_id": "B000ACJV9Y",
+      "target_id": "B00B46I3PI",
+      "contrastive_v2_rank": 29,
+      "trained_rank": 53
+    },
+    {
+      "frozen_val_row": 283,
+      "category": "toptee",
+      "reference_id": "B006DQSSLI",
+      "target_id": "B008VWCZ5W",
+      "contrastive_v2_rank": 1,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 284,
+      "category": "toptee",
+      "reference_id": "B00DDXIC1U",
+      "target_id": "B007BDJXUM",
+      "contrastive_v2_rank": 883,
+      "trained_rank": 971
+    },
+    {
+      "frozen_val_row": 285,
+      "category": "toptee",
+      "reference_id": "B00DCZSCUA",
+      "target_id": "B008NDVF2S",
+      "contrastive_v2_rank": 51,
+      "trained_rank": 24
+    },
+    {
+      "frozen_val_row": 286,
+      "category": "toptee",
+      "reference_id": "B00BR5R2JO",
+      "target_id": "B00D8MWDL6",
+      "contrastive_v2_rank": 913,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 287,
+      "category": "toptee",
+      "reference_id": "B008WYCFGI",
+      "target_id": "B008JBOZ62",
+      "contrastive_v2_rank": 2,
+      "trained_rank": 2
+    },
+    {
+      "frozen_val_row": 288,
+      "category": "toptee",
+      "reference_id": "B009GGSKAG",
+      "target_id": "B00843CFNK",
+      "contrastive_v2_rank": 1170,
+      "trained_rank": 984
+    },
+    {
+      "frozen_val_row": 289,
+      "category": "toptee",
+      "reference_id": "B005GW1R5E",
+      "target_id": "B009PPCOFU",
+      "contrastive_v2_rank": 1620,
+      "trained_rank": 10
+    },
+    {
+      "frozen_val_row": 290,
+      "category": "toptee",
+      "reference_id": "B003TA8T9W",
+      "target_id": "B00CHJE67A",
+      "contrastive_v2_rank": 32,
+      "trained_rank": 84
+    },
+    {
+      "frozen_val_row": 291,
+      "category": "toptee",
+      "reference_id": "B00BWUM7YE",
+      "target_id": "B008SAYUQY",
+      "contrastive_v2_rank": 2445,
+      "trained_rank": 1007
+    },
+    {
+      "frozen_val_row": 292,
+      "category": "toptee",
+      "reference_id": "B00G31733C",
+      "target_id": "B00FR84H9A",
+      "contrastive_v2_rank": 3436,
+      "trained_rank": 544
+    },
+    {
+      "frozen_val_row": 293,
+      "category": "toptee",
+      "reference_id": "B008LV15H2",
+      "target_id": "B00ESQWCWG",
+      "contrastive_v2_rank": 440,
+      "trained_rank": 660
+    },
+    {
+      "frozen_val_row": 294,
+      "category": "toptee",
+      "reference_id": "B008DI1PAU",
+      "target_id": "B00AWMNV8Y",
+      "contrastive_v2_rank": 758,
+      "trained_rank": 310
+    },
+    {
+      "frozen_val_row": 295,
+      "category": "toptee",
+      "reference_id": "B0074YUMHQ",
+      "target_id": "B005IPLQYQ",
+      "contrastive_v2_rank": 2491,
+      "trained_rank": 3266
+    },
+    {
+      "frozen_val_row": 296,
+      "category": "toptee",
+      "reference_id": "B003QOTMNI",
+      "target_id": "B003Q4VE8O",
+      "contrastive_v2_rank": 9,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 297,
+      "category": "toptee",
+      "reference_id": "B005TGOCYK",
+      "target_id": "B0053AM230",
+      "contrastive_v2_rank": 2203,
+      "trained_rank": 3745
+    },
+    {
+      "frozen_val_row": 298,
+      "category": "toptee",
+      "reference_id": "B009ZYYBVG",
+      "target_id": "B000O8PLI4",
+      "contrastive_v2_rank": 40,
+      "trained_rank": 162
+    },
+    {
+      "frozen_val_row": 299,
+      "category": "toptee",
+      "reference_id": "B00C0QCRHG",
+      "target_id": "B0097ATVDQ",
+      "contrastive_v2_rank": 1800,
+      "trained_rank": 415
+    },
+    {
+      "frozen_val_row": 300,
+      "category": "toptee",
+      "reference_id": "B0026JKY9A",
+      "target_id": "B0047WSZM2",
+      "contrastive_v2_rank": 441,
+      "trained_rank": 47
+    },
+    {
+      "frozen_val_row": 301,
+      "category": "toptee",
+      "reference_id": "B0058GP0K6",
+      "target_id": "B00A04D1RU",
+      "contrastive_v2_rank": 32,
+      "trained_rank": 97
+    },
+    {
+      "frozen_val_row": 302,
+      "category": "toptee",
+      "reference_id": "B0089KF6T8",
+      "target_id": "B009YIOMJE",
+      "contrastive_v2_rank": 235,
+      "trained_rank": 96
+    },
+    {
+      "frozen_val_row": 303,
+      "category": "toptee",
+      "reference_id": "B00BQMFTD4",
+      "target_id": "B00AKOWGUS",
+      "contrastive_v2_rank": 293,
+      "trained_rank": 82
+    },
+    {
+      "frozen_val_row": 304,
+      "category": "toptee",
+      "reference_id": "B004IP8G3Q",
+      "target_id": "B008SHUIP4",
+      "contrastive_v2_rank": 6,
+      "trained_rank": 11
+    },
+    {
+      "frozen_val_row": 305,
+      "category": "toptee",
+      "reference_id": "B0016SJTH0",
+      "target_id": "B000Z902M2",
+      "contrastive_v2_rank": 5,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 306,
+      "category": "toptee",
+      "reference_id": "B00BGJ4OQA",
+      "target_id": "B00EE0DGTE",
+      "contrastive_v2_rank": 175,
+      "trained_rank": 90
+    },
+    {
+      "frozen_val_row": 307,
+      "category": "toptee",
+      "reference_id": "B004F3NKGO",
+      "target_id": "B00CV9ZD64",
+      "contrastive_v2_rank": 4004,
+      "trained_rank": 66
+    },
+    {
+      "frozen_val_row": 308,
+      "category": "toptee",
+      "reference_id": "B005C5RPYW",
+      "target_id": "B00GBDV7JI",
+      "contrastive_v2_rank": 309,
+      "trained_rank": 361
+    },
+    {
+      "frozen_val_row": 309,
+      "category": "toptee",
+      "reference_id": "B004Q851M4",
+      "target_id": "B00CD0KQ4A",
+      "contrastive_v2_rank": 1,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 310,
+      "category": "toptee",
+      "reference_id": "B003IKOOTW",
+      "target_id": "B005ISP19Y",
+      "contrastive_v2_rank": 347,
+      "trained_rank": 1135
+    },
+    {
+      "frozen_val_row": 311,
+      "category": "toptee",
+      "reference_id": "B00AO4NI3I",
+      "target_id": "B009UIKO5O",
+      "contrastive_v2_rank": 358,
+      "trained_rank": 2330
+    },
+    {
+      "frozen_val_row": 312,
+      "category": "toptee",
+      "reference_id": "B001NOFE4Y",
+      "target_id": "B00BXXO4WI",
+      "contrastive_v2_rank": 81,
+      "trained_rank": 367
+    },
+    {
+      "frozen_val_row": 313,
+      "category": "toptee",
+      "reference_id": "B0073N9LHK",
+      "target_id": "B009X6TCGU",
+      "contrastive_v2_rank": 1222,
+      "trained_rank": 369
+    },
+    {
+      "frozen_val_row": 314,
+      "category": "toptee",
+      "reference_id": "B00B1H5NSU",
+      "target_id": "B005FAOHIQ",
+      "contrastive_v2_rank": 1275,
+      "trained_rank": 1634
+    },
+    {
+      "frozen_val_row": 315,
+      "category": "toptee",
+      "reference_id": "B00DEMQAH8",
+      "target_id": "B004YXESRA",
+      "contrastive_v2_rank": 80,
+      "trained_rank": 11
+    },
+    {
+      "frozen_val_row": 316,
+      "category": "toptee",
+      "reference_id": "B005P5ARGM",
+      "target_id": "B004K1EDLC",
+      "contrastive_v2_rank": 22,
+      "trained_rank": 3
+    },
+    {
+      "frozen_val_row": 317,
+      "category": "toptee",
+      "reference_id": "B00B78M2XC",
+      "target_id": "B00A435VDY",
+      "contrastive_v2_rank": 2418,
+      "trained_rank": 1017
+    },
+    {
+      "frozen_val_row": 318,
+      "category": "toptee",
+      "reference_id": "B007WA3P44",
+      "target_id": "B00AFVH8P4",
+      "contrastive_v2_rank": 45,
+      "trained_rank": 55
+    },
+    {
+      "frozen_val_row": 319,
+      "category": "toptee",
+      "reference_id": "B00CWMDY20",
+      "target_id": "B00CWMDVE6",
+      "contrastive_v2_rank": 69,
+      "trained_rank": 37
+    },
+    {
+      "frozen_val_row": 320,
+      "category": "toptee",
+      "reference_id": "B00870UYYW",
+      "target_id": "B00809LQ60",
+      "contrastive_v2_rank": 4,
+      "trained_rank": 16
+    },
+    {
+      "frozen_val_row": 321,
+      "category": "toptee",
+      "reference_id": "B002IN0LK6",
+      "target_id": "B0055PJ4IO",
+      "contrastive_v2_rank": 506,
+      "trained_rank": 2378
+    },
+    {
+      "frozen_val_row": 322,
+      "category": "toptee",
+      "reference_id": "B008I8YP52",
+      "target_id": "B008P6Z0XI",
+      "contrastive_v2_rank": 1124,
+      "trained_rank": 2007
+    },
+    {
+      "frozen_val_row": 323,
+      "category": "toptee",
+      "reference_id": "B00FN8311Y",
+      "target_id": "B00A4N2S3K",
+      "contrastive_v2_rank": 980,
+      "trained_rank": 1192
+    },
+    {
+      "frozen_val_row": 324,
+      "category": "toptee",
+      "reference_id": "B00GOIAM4Q",
+      "target_id": "B0013WQ03U",
+      "contrastive_v2_rank": 425,
+      "trained_rank": 1272
+    },
+    {
+      "frozen_val_row": 325,
+      "category": "toptee",
+      "reference_id": "B00480IRIU",
+      "target_id": "B00A13GW4Y",
+      "contrastive_v2_rank": 174,
+      "trained_rank": 38
+    },
+    {
+      "frozen_val_row": 326,
+      "category": "toptee",
+      "reference_id": "B00ANKBR0O",
+      "target_id": "B00BCE0IA0",
+      "contrastive_v2_rank": 2,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 327,
+      "category": "toptee",
+      "reference_id": "B00092SAR4",
+      "target_id": "B005X4DNHA",
+      "contrastive_v2_rank": 2,
+      "trained_rank": 3
+    },
+    {
+      "frozen_val_row": 328,
+      "category": "toptee",
+      "reference_id": "B00E4OQWQY",
+      "target_id": "B00FDY5AKS",
+      "contrastive_v2_rank": 3,
+      "trained_rank": 4
+    },
+    {
+      "frozen_val_row": 329,
+      "category": "toptee",
+      "reference_id": "B00AYQMTPO",
+      "target_id": "B00COQ5O9K",
+      "contrastive_v2_rank": 19,
+      "trained_rank": 75
+    },
+    {
+      "frozen_val_row": 330,
+      "category": "toptee",
+      "reference_id": "B002TNOCNW",
+      "target_id": "B00AF2OJHI",
+      "contrastive_v2_rank": 33,
+      "trained_rank": 11
+    },
+    {
+      "frozen_val_row": 331,
+      "category": "toptee",
+      "reference_id": "B0089M6R2G",
+      "target_id": "B005DA4Q2K",
+      "contrastive_v2_rank": 3,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 332,
+      "category": "toptee",
+      "reference_id": "B00C8FZDCK",
+      "target_id": "B00EOYZJKO",
+      "contrastive_v2_rank": 13,
+      "trained_rank": 33
+    },
+    {
+      "frozen_val_row": 333,
+      "category": "toptee",
+      "reference_id": "B001AS562I",
+      "target_id": "B00AO4NAN6",
+      "contrastive_v2_rank": 816,
+      "trained_rank": 1147
+    },
+    {
+      "frozen_val_row": 334,
+      "category": "toptee",
+      "reference_id": "B008QW7G9M",
+      "target_id": "B006JXJHVA",
+      "contrastive_v2_rank": 25,
+      "trained_rank": 53
+    },
+    {
+      "frozen_val_row": 335,
+      "category": "toptee",
+      "reference_id": "B008LCWM82",
+      "target_id": "B0075GVVXC",
+      "contrastive_v2_rank": 187,
+      "trained_rank": 65
+    },
+    {
+      "frozen_val_row": 336,
+      "category": "toptee",
+      "reference_id": "B00CV2DS40",
+      "target_id": "B00C99Q4FA",
+      "contrastive_v2_rank": 1810,
+      "trained_rank": 1248
+    },
+    {
+      "frozen_val_row": 337,
+      "category": "toptee",
+      "reference_id": "B007RMNIE4",
+      "target_id": "B007RMNP8I",
+      "contrastive_v2_rank": 104,
+      "trained_rank": 6
+    },
+    {
+      "frozen_val_row": 338,
+      "category": "toptee",
+      "reference_id": "B008SHUIP4",
+      "target_id": "B00D9JXNM6",
+      "contrastive_v2_rank": 2,
+      "trained_rank": 3
+    },
+    {
+      "frozen_val_row": 339,
+      "category": "toptee",
+      "reference_id": "B008OGUW32",
+      "target_id": "B007RWJ3UC",
+      "contrastive_v2_rank": 1665,
+      "trained_rank": 669
+    },
+    {
+      "frozen_val_row": 340,
+      "category": "toptee",
+      "reference_id": "B007Z2PRTA",
+      "target_id": "B006N03Q9S",
+      "contrastive_v2_rank": 599,
+      "trained_rank": 229
+    },
+    {
+      "frozen_val_row": 341,
+      "category": "toptee",
+      "reference_id": "B002IN0LK6",
+      "target_id": "B00AZ0180G",
+      "contrastive_v2_rank": 212,
+      "trained_rank": 583
+    },
+    {
+      "frozen_val_row": 342,
+      "category": "toptee",
+      "reference_id": "B00BG5LNL8",
+      "target_id": "B00GABCAKG",
+      "contrastive_v2_rank": 183,
+      "trained_rank": 1025
+    },
+    {
+      "frozen_val_row": 343,
+      "category": "toptee",
+      "reference_id": "B00CIH60TI",
+      "target_id": "B00F3WDAIE",
+      "contrastive_v2_rank": 439,
+      "trained_rank": 50
+    },
+    {
+      "frozen_val_row": 344,
+      "category": "toptee",
+      "reference_id": "B00CQ9ICKI",
+      "target_id": "B009FV9I08",
+      "contrastive_v2_rank": 175,
+      "trained_rank": 919
+    },
+    {
+      "frozen_val_row": 345,
+      "category": "toptee",
+      "reference_id": "B00A7Y35WY",
+      "target_id": "B008WYCFGI",
+      "contrastive_v2_rank": 17,
+      "trained_rank": 37
+    },
+    {
+      "frozen_val_row": 346,
+      "category": "toptee",
+      "reference_id": "B005FMVQ1U",
+      "target_id": "B00FH695XA",
+      "contrastive_v2_rank": 5,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 347,
+      "category": "toptee",
+      "reference_id": "B0052AJVHG",
+      "target_id": "B00785OEH0",
+      "contrastive_v2_rank": 2318,
+      "trained_rank": 727
+    },
+    {
+      "frozen_val_row": 348,
+      "category": "toptee",
+      "reference_id": "B007XXJOR2",
+      "target_id": "B00A7HBLW2",
+      "contrastive_v2_rank": 274,
+      "trained_rank": 17
+    },
+    {
+      "frozen_val_row": 349,
+      "category": "toptee",
+      "reference_id": "B007O3US12",
+      "target_id": "B00BRA0QI8",
+      "contrastive_v2_rank": 83,
+      "trained_rank": 45
+    },
+    {
+      "frozen_val_row": 350,
+      "category": "toptee",
+      "reference_id": "B00D5703AW",
+      "target_id": "B00ENUC9X4",
+      "contrastive_v2_rank": 3,
+      "trained_rank": 5
+    },
+    {
+      "frozen_val_row": 351,
+      "category": "toptee",
+      "reference_id": "B00AHGAKZM",
+      "target_id": "B0007MVXES",
+      "contrastive_v2_rank": 151,
+      "trained_rank": 16
+    },
+    {
+      "frozen_val_row": 352,
+      "category": "toptee",
+      "reference_id": "B007PAD4YC",
+      "target_id": "B0057RFSTY",
+      "contrastive_v2_rank": 12,
+      "trained_rank": 270
+    },
+    {
+      "frozen_val_row": 353,
+      "category": "toptee",
+      "reference_id": "B005LVNTOW",
+      "target_id": "B005IB1TYM",
+      "contrastive_v2_rank": 129,
+      "trained_rank": 35
+    },
+    {
+      "frozen_val_row": 354,
+      "category": "toptee",
+      "reference_id": "B00CKFVNRM",
+      "target_id": "B00CIQQ922",
+      "contrastive_v2_rank": 4,
+      "trained_rank": 1
+    },
+    {
+      "frozen_val_row": 355,
+      "category": "toptee",
+      "reference_id": "B00C8FZDCK",
+      "target_id": "B004VS52HS",
+      "contrastive_v2_rank": 33,
+      "trained_rank": 30
+    },
+    {
+      "frozen_val_row": 356,
+      "category": "toptee",
+      "reference_id": "B00AZ9G7X0",
+      "target_id": "B0093B1WCM",
+      "contrastive_v2_rank": 1433,
+      "trained_rank": 24
+    },
+    {
+      "frozen_val_row": 357,
+      "category": "toptee",
+      "reference_id": "B00C7CF1R6",
+      "target_id": "B0062SQ1GQ",
+      "contrastive_v2_rank": 2,
+      "trained_rank": 2
+    },
+    {
+      "frozen_val_row": 358,
+      "category": "toptee",
+      "reference_id": "B00AZIH38O",
+      "target_id": "B002ZCXVFW",
+      "contrastive_v2_rank": 1475,
+      "trained_rank": 1106
+    },
+    {
+      "frozen_val_row": 359,
+      "category": "toptee",
+      "reference_id": "B005ZSMYVU",
+      "target_id": "B00DEKPMQU",
+      "contrastive_v2_rank": 68,
+      "trained_rank": 246
+    }
+  ]
+}

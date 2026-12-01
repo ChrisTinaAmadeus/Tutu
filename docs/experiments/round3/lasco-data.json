@@ -1,0 +1,116 @@
+{
+  "dataset": "LaSCo",
+  "authors_repository": "https://github.com/levymsn/LaSCo",
+  "annotation_revision": "311f4d7d4bc069fc2d8abd3bf523cdfae6b5800f",
+  "official_image_source": "https://s3.amazonaws.com/images.cocodataset.org",
+  "official_references": [
+    "https://github.com/levymsn/LaSCo",
+    "https://cocodataset.org/#download"
+  ],
+  "label_origin": "VQA2.0 annotations reformulated as composed retrieval queries",
+  "sampling": "deduplicate (ref,target,trimmed text), drop self, excluded image, or text without an ASCII letter; take lowest SHA256 of prefix+qid",
+  "sampling_prefix": "tutu-round3-lasco:",
+  "exclusion_gallery_ids": 123403,
+  "exclusion_gallery_ids_sha256": "fa6b6e038b1c5629350010e3f8efe6d198745ac21b81581648c6df386bc484db",
+  "exclusion_jpeg_hash_table_sha256": "49ff1012a0ce19e23303dd2df170c19e9bcc6613de2d9963d91fe79ed4811a84",
+  "exclusion_jpeg_hash_table_encoding": "32 bytes per JPEG, numeric COCO ID order",
+  "exact_content_filter": "Exclude reference/target byte-identical to CIRCO or a previous split; refill deterministically from same ranked official split",
+  "clip_model": "Xenova/clip-vit-base-patch32",
+  "clip_revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+  "image_batch_size": 16,
+  "text_batch_size": 1,
+  "splits": {
+    "train": {
+      "official_triplets": 359268,
+      "excluded_blocked_image_rows": 83,
+      "eligible_unique_triplets": 358963,
+      "sampled_triplets": 8000,
+      "sampled_images": 13423,
+      "distinct_reference_ids": 7236,
+      "distinct_target_ids": 7346,
+      "distinct_texts": 7667,
+      "excluded_byte_identical_image_ids": {
+        "243327": {
+          "jpeg_sha256": "d1a06a55d29af73006f5aadb66259f6b085eaa4bfcef0ca8926dedea630ad360",
+          "identical_to": [
+            "circo/15785"
+          ]
+        },
+        "435695": {
+          "jpeg_sha256": "aa89f63a45b6690b5f8e104f8d80858b45b2aed7868526eaa77faa73719d2799",
+          "identical_to": [
+            "circo/210160"
+          ]
+        },
+        "514635": {
+          "jpeg_sha256": "8d958c98158c6a8852dc48880645b753eefe40d0547c5d36ae32801904da9c97",
+          "identical_to": [
+            "circo/490934"
+          ]
+        },
+        "165684": {
+          "jpeg_sha256": "92040ce0d99d059bf6fbb13313b31763b36b4d3dd78125378290eb6e0cd40f9e",
+          "identical_to": [
+            "circo/176417"
+          ]
+        },
+        "510577": {
+          "jpeg_sha256": "4d59f43824295210f649eec9b083da14919bcd262290a253d70e7907fbef3e4c",
+          "identical_to": [
+            "circo/60032"
+          ]
+        }
+      },
+      "final_byte_overlap": 0,
+      "distinct_sampled_jpeg_contents": 13422,
+      "official_annotation_sha256": "77ab90f10b7658ba1002661e99a816756f4785f96416a1716bafe86386e25a9c",
+      "overlap_circo_image_ids": 0,
+      "sampled_jpeg_sha256_chain_in_numeric_id_order": "b27c04f28114719a2e886463d71feaead68d395efc9f741fc09611ffafb07e50",
+      "array_sha256": {
+        "model": "53ca54ac002db1e32accb1e7241347c0feb249b633400f92137a01da38ba3c47",
+        "revision": "304d7a685c2104ccdcee986e0a38a54a944f1aaa3f10fbaafcc4bba6d92f1ce2",
+        "qids": "853144782999e9b086cd2a4a1f43c37311dd284b7971e1c7decf72c55072aa8a",
+        "ref_ids": "804ae3bbee773d720229bf4ab248e9af4fb06185e49d9ff65ee757a0f587a27a",
+        "target_ids": "a10063709cef6b6aa74486e7f6490e2ac41c58e6894297f00ac9cf77d678df4f",
+        "texts": "befdce08cef53777f8c748c7352a5591f7a35a741662822f5c3b287fb07f6dea",
+        "image_ids": "c70d1b9ba3e27688cd22aec0de9a645ce9a71fb78bcd913871779010c92ea803",
+        "image_vectors": "9f50a6cb96dbe191725111358a0f7df72e727c7b6eb48f6da959ed75b880c100",
+        "text_vectors": "b3766d09be1e534b4459bc0e4de8a3cd8e95394d874d9b9421901358907f05fd",
+        "prompt_vectors": "d0e03b63d77aab1a3a35068f059233f336141f5656f0a68f71dd75d654c14738",
+        "neutral_vector": "d2dce3ee55cc58da696b1ddd6aceb2cf6fc332c833e36e05873c18db5c729fc1"
+      },
+      "excluded_queries_without_ascii_letter": 134
+    },
+    "val": {
+      "official_triplets": 30037,
+      "excluded_blocked_image_rows": 0,
+      "eligible_unique_triplets": 30030,
+      "sampled_triplets": 400,
+      "sampled_images": 794,
+      "distinct_reference_ids": 397,
+      "distinct_target_ids": 399,
+      "distinct_texts": 400,
+      "excluded_byte_identical_image_ids": {},
+      "final_byte_overlap": 0,
+      "distinct_sampled_jpeg_contents": 794,
+      "official_annotation_sha256": "7d25c8bd296ac463da3754f2737b2a713a94657c0efb50599a9191732ff3bf86",
+      "overlap_circo_image_ids": 0,
+      "sampled_jpeg_sha256_chain_in_numeric_id_order": "5778b2a484d693902cd2ae36480d38c65fab2e8a92b4e1cf94573374d35da39b",
+      "array_sha256": {
+        "model": "53ca54ac002db1e32accb1e7241347c0feb249b633400f92137a01da38ba3c47",
+        "revision": "304d7a685c2104ccdcee986e0a38a54a944f1aaa3f10fbaafcc4bba6d92f1ce2",
+        "qids": "379a44e4479d3ad43737fcab6b0cde46f545be23272efde85a474ce4daa36686",
+        "ref_ids": "d7335a0f3d701081f62d17baf2abc927e5555ff38ca12b3d34c78bc04da43ed7",
+        "target_ids": "2df638950e651faef19d1fd44444e69f0601f4490046a3ec8290605b27884918",
+        "texts": "ea8215e2dab42eaed4efdfa1d6e1d870ac7fda05c18a88fe444b8b7f110436f4",
+        "image_ids": "02830ca49ab4ba3d21b9d4502aa0669442c7881813ef912942e16450bcb04883",
+        "image_vectors": "f3b231232c536e14e21d806c4384d19b0b83049acbffa082c2de985cd70e83d2",
+        "text_vectors": "d412c7a22c834346124ce5497c02731cd8a0de579feb9f6131bfcfdca3783075",
+        "prompt_vectors": "29324f34f3b721db6e022aab7883a171a75b52637c5cdbf97f93e6b2a5ff5d01",
+        "neutral_vector": "d2dce3ee55cc58da696b1ddd6aceb2cf6fc332c833e36e05873c18db5c729fc1"
+      },
+      "excluded_queries_without_ascii_letter": 7
+    }
+  },
+  "train_val_overlap_image_ids": 0
+}

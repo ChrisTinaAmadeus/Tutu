@@ -1,0 +1,86 @@
+{
+  "model_sha256": "d09043b91bc30949cabfbcf24370a0e7189397dfd31e9c036dc95fe0c7298d62",
+  "ridge": 8.0,
+  "blend": 0.75,
+  "protocol": "Fixed full-model hyperparameters; retrain on each designated subset, with equal weight per included source. Same validation queries and candidate images in every condition.",
+  "results": {
+    "lasco_only": {
+      "train_counts": {
+        "lasco": 8000
+      },
+      "validation": {
+        "lasco": {
+          "R@1": 0.2225,
+          "R@5": 0.5025,
+          "R@10": 0.6475,
+          "MRR": 0.3569470161120165
+        },
+        "fashioniq": {
+          "R@1": 0.25833333333333336,
+          "R@5": 0.4777777777777778,
+          "R@10": 0.5777777777777777,
+          "MRR": 0.36385384563802375
+        }
+      }
+    },
+    "fashioniq_only": {
+      "train_counts": {
+        "fashioniq": 1800
+      },
+      "validation": {
+        "lasco": {
+          "R@1": 0.23,
+          "R@5": 0.5125,
+          "R@10": 0.6275,
+          "MRR": 0.3647802747306283
+        },
+        "fashioniq": {
+          "R@1": 0.26666666666666666,
+          "R@5": 0.49166666666666664,
+          "R@10": 0.5888888888888889,
+          "MRR": 0.37544840306352706
+        }
+      }
+    },
+    "smaller_lasco_and_fashioniq": {
+      "train_counts": {
+        "lasco": 3200,
+        "fashioniq": 1800
+      },
+      "validation": {
+        "lasco": {
+          "R@1": 0.225,
+          "R@5": 0.4975,
+          "R@10": 0.65,
+          "MRR": 0.3600820304885477
+        },
+        "fashioniq": {
+          "R@1": 0.26944444444444443,
+          "R@5": 0.49166666666666664,
+          "R@10": 0.5944444444444444,
+          "MRR": 0.37715093522563703
+        }
+      }
+    },
+    "both_full": {
+      "train_counts": {
+        "lasco": 8000,
+        "fashioniq": 1800
+      },
+      "validation": {
+        "lasco": {
+          "R@1": 0.2275,
+          "R@5": 0.5,
+          "R@10": 0.65,
+          "MRR": 0.36126158983244766
+        },
+        "fashioniq": {
+          "R@1": 0.2722222222222222,
+          "R@5": 0.49166666666666664,
+          "R@10": 0.5944444444444444,
+          "MRR": 0.3787981709326756
+        }
+      }
+    }
+  }
+}

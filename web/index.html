@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10120f" />
+    <title>探索素材 · Tutu 大耳朵图图</title>
+    <link rel="icon" href="/tutu.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#workspace">跳到工作区</a>
+    <div class="scrim" id="scrim" hidden></div>
+    <aside class="sidebar" id="sidebar" aria-label="侧栏">
+      <a class="brand" href="#explore" aria-label="Tutu 探索素材"
+        ><img src="/tutu.svg" width="39" height="39" alt="" /><span
+          >Tutu<span class="brand-period">.</span></span
+        ></a
+      >
+      <div class="nav-heading">工作空间</div>
+      <nav aria-label="工作空间">
+        <a href="#explore" data-page="explore" class="nav-link active"
+          ><i data-icon="compass"></i>探索素材</a
+        >
+        <a href="#favorites" data-page="favorites" class="nav-link"
+          ><i data-icon="bookmark"></i>我的收藏<span
+            id="favorite-count"
+            class="nav-count"
+            >0</span
+          ></a
+        >
+        <a href="#history" data-page="history" class="nav-link"
+          ><i data-icon="history"></i>搜索历史</a
+        >
+      </nav>
+      <div class="side-bottom">
+        <div class="collection-status">
+          <i data-icon="database"></i>
+          <div>
+            <strong>本地素材库</strong><small id="side-total">正在连接…</small>
+          </div>
+        </div>
+        <button class="side-help" data-action="help">
+          <i data-icon="help"></i>使用指南<i data-icon="arrow-up-right"></i>
+        </button>
+      </div>
+    </aside>
+    <div class="shell">
+      <header class="topbar">
+        <button
+          class="icon-button menu"
+          id="menu"
+          aria-label="打开导航"
+          aria-expanded="false"
+          aria-controls="sidebar"
+        >
+          <i data-icon="menu"></i>
+        </button>
+        <a href="#explore" class="mobile-brand" aria-label="Tutu 首页"
+          ><img src="/tutu.svg" alt="" />Tutu.</a
+        >
+        <span class="crumb-start"><i data-icon="panels"></i>工作台</span
+        ><span class="slash">/</span><span id="crumb">探索素材</span>
+        <div class="connection" id="connection">
+          <span class="dot"></span><span>正在连接</span>
+        </div>
+      </header>
+      <main id="workspace" tabindex="-1">
+        <section class="intro">
+          <div class="terrain" aria-hidden="true">
+            <svg
+              viewBox="0 0 420 150"
+              preserveAspectRatio="xMaxYMid slice"
+              id="terrain"
+            ></svg>
+          </div>
+          <div class="eyebrow">
+            <span></span><b id="eyebrow-text">VISUAL SEARCH</b>
+          </div>
+          <h1 id="page-title">探索素材</h1>
+          <p id="intro-copy">从一张参考图出发，用文字找到更合适的图片。</p>
+        </section>
+        <div id="content"></div>
+      </main>
+    </div>
+    <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

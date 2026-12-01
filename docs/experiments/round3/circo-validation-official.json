@@ -1,0 +1,35 @@
+{
+  "queries": 220,
+  "candidates": 123403,
+  "scorer": "https://github.com/miccunifi/CIRCO/tree/ba9a9346a8840513bc5d0beccdaf6dd0f5c3c6fa",
+  "validation": {
+    "combined": {
+      "official_mAP": {
+        "5": 0.14877904040404039,
+        "10": 0.16090637669209096,
+        "25": 0.17805205160076704,
+        "50": 0.18574928632933171
+      },
+      "top50_rankings_sha256": "8f6dd4fddf8437ac228c30060faddc4f85baf0be56cdc9186f13dac49c8be4c6"
+    },
+    "text": {
+      "official_mAP": {
+        "5": 0.16261742424242423,
+        "10": 0.16859728234728238,
+        "25": 0.18648855738888728,
+        "50": 0.19419178854931834
+      },
+      "top50_rankings_sha256": "84044d36ce3d71b1d8d04e6ee8829ce77d19fa89bf96a4f18b0e998d98715658"
+    },
+    "image": {
+      "official_mAP": {
+        "5": 0.015099747474747474,
+        "10": 0.017126172438672437,
+        "25": 0.02215457857942916,
+        "50": 0.025385993244929662
+      },
+      "top50_rankings_sha256": "3b7f5bd9e9350c373ce051ce307f82541bc5f0c1603a8c0f5527e15ea0be68fa"
+    }
+  },
+  "composition_model_sha256": "d09043b91bc30949cabfbcf24370a0e7189397dfd31e9c036dc95fe0c7298d62"
+}

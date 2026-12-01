@@ -1,0 +1,414 @@
+{
+  "benchmark": "Tutu 双语素材查找验收集 v2",
+  "definition": "新写的需求，依据同一组 32 张摄影素材及其描述确定可接受的图库 ID。中文和英文是同一个意图的两种说法；没有收集真人标注。生成排名之前冻结。",
+  "queries": [
+    {
+      "id": "round2-01",
+      "mode": "text",
+      "text": "想做一张版面很干净的冬日动物海报，动物和身后的雪几乎一个颜色",
+      "text_en": "A winter animal portrait where white fur nearly blends into white snow",
+      "relevant": [
+        "snow-fox"
+      ]
+    },
+    {
+      "id": "round2-02",
+      "mode": "text",
+      "text": "傍晚的花地里能看见成行的紫色花垄",
+      "text_en": "Rows of purple flowers in a field at sunset",
+      "relevant": [
+        "lavender-field"
+      ]
+    },
+    {
+      "id": "round2-03",
+      "mode": "text",
+      "text": "泥黄色的房子旁有梯子和自行车",
+      "text_en": "A ladder and a bicycle next to an earth-coloured building",
+      "relevant": [
+        "parked-bicycle"
+      ]
+    },
+    {
+      "id": "round2-04",
+      "mode": "text",
+      "text": "我需要一张夜间交通照片，要有运动模糊的灯带",
+      "text_en": "Night traffic with lights streaked by the camera's motion",
+      "relevant": [
+        "hong-kong-tram"
+      ]
+    },
+    {
+      "id": "round2-05",
+      "mode": "text",
+      "text": "山前的小教堂，周围是秋天的树林",
+      "text_en": "A small church surrounded by autumn woods at the foot of the mountains",
+      "relevant": [
+        "alpine-chapel"
+      ]
+    },
+    {
+      "id": "round2-06",
+      "mode": "text",
+      "text": "狗在户外活动，嘴里横着一根长棍子",
+      "text_en": "An active dog outdoors carrying a long stick in its mouth",
+      "relevant": [
+        "fetching-dog",
+        "swimming-dog"
+      ]
+    },
+    {
+      "id": "round2-07",
+      "mode": "text",
+      "text": "旅游封面用海边的峭壁，要能从高处看到水岸，画面别有公路和桥梁",
+      "text_en": "A travel cover with coastal cliffs seen from above, without roads or bridges",
+      "relevant": [
+        "na-pali"
+      ]
+    },
+    {
+      "id": "round2-08",
+      "mode": "text",
+      "text": "蓝紫色云层中仅露出一点红色的桥塔",
+      "text_en": "A red bridge tower barely visible above blue-purple clouds",
+      "relevant": [
+        "fog-bridge"
+      ]
+    },
+    {
+      "id": "round2-09",
+      "mode": "text",
+      "text": "想要有水面倒影的山景，旁边有红色的艇或是木屋都行",
+      "text_en": "Mountains reflected in a lake, with either a red boat or a wooden boathouse",
+      "relevant": [
+        "red-kayaks",
+        "lake-boathouse"
+      ]
+    },
+    {
+      "id": "round2-10",
+      "mode": "text",
+      "text": "找一个人在户外的小路上骑车，要看得见头盔",
+      "text_en": "A cyclist on a dirt trail outdoors wearing a helmet",
+      "relevant": [
+        "trail-rider"
+      ]
+    },
+    {
+      "id": "round2-11",
+      "mode": "text",
+      "text": "一排树在斜阳下把影子拉长，地面是农田",
+      "text_en": "A row of trees casting long shadows over farmland in the low sun",
+      "relevant": [
+        "cypress-hill"
+      ]
+    },
+    {
+      "id": "round2-12",
+      "mode": "text",
+      "text": "水从高处落下来，前面能看到彩色的光弧",
+      "text_en": "A waterfall with a colourful arc of light in front of it",
+      "relevant": [
+        "skogafoss"
+      ]
+    },
+    {
+      "id": "round2-13",
+      "mode": "text",
+      "text": "我想找低角度阳光下的沙地，别带花田和树木",
+      "text_en": "Low sun on bare dunes, with no fields of flowers or trees",
+      "relevant": [
+        "desert-dunes"
+      ]
+    },
+    {
+      "id": "round2-14",
+      "mode": "text",
+      "text": "城市街头有密集的彩色广告，行人在楼下经过",
+      "text_en": "A city street with dense colourful advertising and pedestrians below the buildings",
+      "relevant": [
+        "shinjuku"
+      ]
+    },
+    {
+      "id": "round2-15",
+      "mode": "text",
+      "text": "在树木之间有一条铺着苔藓的小径",
+      "text_en": "A footpath between moss-covered trees",
+      "relevant": [
+        "forest-trail"
+      ]
+    },
+    {
+      "id": "round2-16",
+      "mode": "text",
+      "text": "一个人在雪坡转弯，后面留下一串弧线",
+      "text_en": "A skier turning on a snowy slope and leaving curved tracks",
+      "relevant": [
+        "powder-skier"
+      ]
+    },
+    {
+      "id": "round2-17",
+      "mode": "combined",
+      "text": "保留群山的倒影，把码头和艇都去掉，想看到整片开阔的山湖",
+      "text_en": "Keep the mountain reflection but remove the dock and the boats, so there is an open view over the lake",
+      "relevant": [
+        "alpine-lake",
+        "pink-lake"
+      ],
+      "reference": "red-kayaks"
+    },
+    {
+      "id": "round2-18",
+      "mode": "combined",
+      "text": "同样是群山环绕，湖边的建筑换成红色的小船",
+      "text_en": "Keep the surrounding mountains but replace the waterside building with red boats",
+      "relevant": [
+        "red-kayaks"
+      ],
+      "reference": "lake-boathouse"
+    },
+    {
+      "id": "round2-19",
+      "mode": "combined",
+      "text": "继续用静止的自行车，不过要让背景有醒目的街头涂画",
+      "text_en": "Keep the bicycle parked and put bold street art behind it",
+      "relevant": [
+        "graffiti-bicycle"
+      ],
+      "reference": "parked-bicycle"
+    },
+    {
+      "id": "round2-20",
+      "mode": "combined",
+      "text": "还想要车和骑手，场地换成没有汽车的山路",
+      "text_en": "Keep the rider and bicycle but move them from traffic onto a mountain trail",
+      "relevant": [
+        "trail-rider"
+      ],
+      "reference": "city-cyclist"
+    },
+    {
+      "id": "round2-21",
+      "mode": "combined",
+      "text": "人在城里的马路上骑，别在野外",
+      "text_en": "Show the rider cycling along a city street instead of off-road",
+      "relevant": [
+        "city-cyclist"
+      ],
+      "reference": "trail-rider"
+    },
+    {
+      "id": "round2-22",
+      "mode": "combined",
+      "text": "不要两只一起出镜，也不要救生衣，想看一条狗咬住东西在水里划",
+      "text_en": "Only one dog, no life jacket, carrying something in its mouth as it swims",
+      "relevant": [
+        "swimming-dog"
+      ],
+      "reference": "swimming-pair"
+    },
+    {
+      "id": "round2-23",
+      "mode": "combined",
+      "text": "还是这种动物，拍它在地面跃起的瞬间，不要在水里",
+      "text_en": "Keep the animal but catch it leaping on land, out of the water",
+      "relevant": [
+        "fetching-dog"
+      ],
+      "reference": "dog-meadow"
+    },
+    {
+      "id": "round2-24",
+      "mode": "combined",
+      "text": "这张是暖色水边肖像，想换成绿色草丛里抬头的狗",
+      "text_en": "Replace the warm waterside portrait with a dog looking up from green grass",
+      "relevant": [
+        "dog-meadow"
+      ],
+      "reference": "golden-water"
+    },
+    {
+      "id": "round2-25",
+      "mode": "combined",
+      "text": "也要一座桥，但桥下能看到海崖和水面，两边能走车",
+      "text_en": "Another bridge, with a visible cliff-lined coast and a roadway crossing it",
+      "relevant": [
+        "coastal-bridge"
+      ],
+      "reference": "fog-bridge"
+    },
+    {
+      "id": "round2-26",
+      "mode": "combined",
+      "text": "还是树林，路不必出现，想看从头顶照进来的光柱",
+      "text_en": "Keep the forest but show shafts of overhead light; a trail is unnecessary",
+      "relevant": [
+        "forest-light"
+      ],
+      "reference": "forest-trail"
+    },
+    {
+      "id": "round2-27",
+      "mode": "combined",
+      "text": "要同类的林地，阳光换成雨雾，旁边有片水面",
+      "text_en": "Keep the woods, replace the sunbeams with rainy mist, and show water nearby",
+      "relevant": [
+        "misty-forest"
+      ],
+      "reference": "forest-light"
+    },
+    {
+      "id": "round2-28",
+      "mode": "combined",
+      "text": "继续露营主题，把银河换成一座尖尖的雪山，帐篷还在",
+      "text_en": "Keep the tent but replace the Milky Way with a sharply pointed snow-covered mountain",
+      "relevant": [
+        "matterhorn-camp"
+      ],
+      "reference": "starry-camp"
+    },
+    {
+      "id": "round2-29",
+      "mode": "combined",
+      "text": "想保留陡峭的绿色岩壁，把海湾换成从峡谷底部穿过的河",
+      "text_en": "Keep the steep green rock walls but replace the sea with a river running through a narrow canyon",
+      "relevant": [
+        "iceland-canyon"
+      ],
+      "reference": "na-pali"
+    },
+    {
+      "id": "round2-30",
+      "mode": "combined",
+      "text": "想看同一个国家的水景，但水从崖顶直接泻下来",
+      "text_en": "Another waterscape in the same country, with the water plunging straight from a cliff",
+      "relevant": [
+        "skogafoss"
+      ],
+      "reference": "iceland-canyon"
+    },
+    {
+      "id": "round2-31",
+      "mode": "combined",
+      "text": "也要山峰和日照，去掉教堂，前景换成碎石坡上的徒步者",
+      "text_en": "Keep the sunlit mountains, remove the church and show a hiker on a rocky slope",
+      "relevant": [
+        "dolomites"
+      ],
+      "reference": "alpine-chapel"
+    },
+    {
+      "id": "round2-32",
+      "mode": "combined",
+      "text": "保留夜间都市氛围，画面中央改成一辆正在经过的双层车",
+      "text_en": "Keep the city at night and centre the image on a passing double-decker tram",
+      "relevant": [
+        "hong-kong-tram"
+      ],
+      "reference": "shinjuku"
+    },
+    {
+      "id": "round2-33",
+      "mode": "combined",
+      "text": "它还是叼着树枝，姿势从腾空变成浮在水面",
+      "text_en": "Keep the stick in its mouth but change from leaping through the air to swimming on the surface",
+      "relevant": [
+        "swimming-dog"
+      ],
+      "reference": "fetching-dog"
+    },
+    {
+      "id": "round2-34",
+      "mode": "combined",
+      "text": "保持山和水，色调换成青绿色，不想要粉色天空和船屋",
+      "text_en": "Keep the mountains and water but make the lake turquoise, without a pink sky or a boathouse",
+      "relevant": [
+        "alpine-lake"
+      ],
+      "reference": "pink-lake"
+    },
+    {
+      "id": "round2-35",
+      "mode": "combined",
+      "text": "雪地还要保留，把运动的人换成一只毛色很浅的野生动物",
+      "text_en": "Keep the snow but replace the athlete with a pale-furred wild animal",
+      "relevant": [
+        "snow-fox"
+      ],
+      "reference": "powder-skier"
+    },
+    {
+      "id": "round2-36",
+      "mode": "combined",
+      "text": "也希望是低角度的阳光和长影子，把沙地换成有成排树木的田地",
+      "text_en": "Keep the low sun and long shadows but replace the dunes with farmland lined by trees",
+      "relevant": [
+        "cypress-hill"
+      ],
+      "reference": "desert-dunes"
+    },
+    {
+      "id": "round2-37",
+      "mode": "upload_combined",
+      "text": "同样是一辆靠墙的车，换成素色的旧墙，要看见木梯",
+      "text_en": "Find a bicycle by a plain old wall, with a wooden ladder in view",
+      "relevant": [
+        "parked-bicycle"
+      ],
+      "reference": "graffiti-bicycle"
+    },
+    {
+      "id": "round2-38",
+      "mode": "upload_combined",
+      "text": "从一只变成并排游的两只，身上带着救生装备",
+      "text_en": "Change the single swimming dog to two dogs swimming together in life jackets",
+      "relevant": [
+        "swimming-pair"
+      ],
+      "reference": "swimming-dog"
+    },
+    {
+      "id": "round2-39",
+      "mode": "upload_combined",
+      "text": "还是这片湖和远山，照片里希望有粉色霞光",
+      "text_en": "Keep the lake and distant peaks, with a pink glow in the sky",
+      "relevant": [
+        "pink-lake"
+      ],
+      "reference": "alpine-lake"
+    },
+    {
+      "id": "round2-40",
+      "mode": "upload_combined",
+      "text": "另一个海岸的高处视角，只要绿色山脊与海湾，把桥删掉",
+      "text_en": "Another high view of the coast, with green ridges and a bay and no bridge",
+      "relevant": [
+        "na-pali"
+      ],
+      "reference": "coastal-bridge"
+    },
+    {
+      "id": "round2-41",
+      "mode": "upload_combined",
+      "text": "也想要帐篷，这次天要足够黑，好看到银河",
+      "text_en": "Another tent scene, this time dark enough to see the Milky Way",
+      "relevant": [
+        "starry-camp"
+      ],
+      "reference": "matterhorn-camp"
+    },
+    {
+      "id": "round2-42",
+      "mode": "upload_combined",
+      "text": "自行车停下来，靠到墙上，别让人入镜",
+      "text_en": "A stationary bicycle leaning against a wall, with nobody in the frame",
+      "relevant": [
+        "parked-bicycle",
+        "graffiti-bicycle"
+      ],
+      "reference": "city-cyclist"
+    }
+  ]
+}

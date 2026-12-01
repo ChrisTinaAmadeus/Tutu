@@ -1,0 +1,298 @@
+{
+  "format": "tutu-composition-ridge-v1",
+  "vision_model": "Xenova/clip-vit-base-patch32",
+  "revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+  "seed": 29031,
+  "sources": {
+    "lasco": {
+      "train_sha256": "40d28ba47dc9296f33d95512f18d43d7473a3c8e029e49b116ea484712ab2a6f",
+      "train_triplets": 8000,
+      "train_images": 13423,
+      "inner_fit_triplets": 4467,
+      "inner_calibration_triplets": 515,
+      "inner_calibration_images": 3391
+    },
+    "fashioniq": {
+      "train_sha256": "dd7c7223e6b0cf3c5e0c3f2b345d63fc5cc0386fa8030e0845b469f047193a84",
+      "train_triplets": 1800,
+      "train_images": 3434,
+      "inner_fit_triplets": 1046,
+      "inner_calibration_triplets": 99,
+      "inner_calibration_images": 818
+    }
+  },
+  "loss": "mean squared embedding distance to unit centered annotated target",
+  "full_train_loss": {
+    "lasco": {
+      "before": 1.6522645950317383,
+      "after": 1.0524119138717651
+    },
+    "fashioniq": {
+      "before": 1.6659890413284302,
+      "after": 0.9476814866065979
+    }
+  },
+  "source_weighting": "equal per source, uniform within each source",
+  "selection": "macro-average MRR on train-only image-disjoint calibration; refit on all train triplets",
+  "calibration_image_partition": "First 64 bits of SHA256('29031:<source>:<image_id>') < 2^62 assign an image to calibration. Inner fit/calibration use only pairs with both images on their side; the final refit uses every training pair.",
+  "inner_calibration_contrastive_v2": {
+    "lasco": {
+      "R@1": 0.09902912621359224,
+      "R@5": 0.23883495145631067,
+      "R@10": 0.32427184466019415,
+      "MRR": 0.17683594732242183
+    },
+    "fashioniq": {
+      "R@1": 0.1414141414141414,
+      "R@5": 0.29292929292929293,
+      "R@10": 0.32323232323232326,
+      "MRR": 0.21275155853858554
+    }
+  },
+  "calibration_grid": [
+    {
+      "ridge": 0.5,
+      "blend": 0.25,
+      "MRR_per_source": {
+        "lasco": 0.18534085670157024,
+        "fashioniq": 0.24165762322213646
+      },
+      "mean_source_MRR": 0.21349923996185335
+    },
+    {
+      "ridge": 0.5,
+      "blend": 0.5,
+      "MRR_per_source": {
+        "lasco": 0.19259994604608383,
+        "fashioniq": 0.27031561480610944
+      },
+      "mean_source_MRR": 0.23145778042609663
+    },
+    {
+      "ridge": 0.5,
+      "blend": 0.75,
+      "MRR_per_source": {
+        "lasco": 0.19378042978219975,
+        "fashioniq": 0.31291964332974115
+      },
+      "mean_source_MRR": 0.25335003655597044
+    },
+    {
+      "ridge": 0.5,
+      "blend": 1.0,
+      "MRR_per_source": {
+        "lasco": 0.1622046432300587,
+        "fashioniq": 0.23620873978455015
+      },
+      "mean_source_MRR": 0.1992066915073044
+    },
+    {
+      "ridge": 2.0,
+      "blend": 0.25,
+      "MRR_per_source": {
+        "lasco": 0.1879938826417254,
+        "fashioniq": 0.23726105377893258
+      },
+      "mean_source_MRR": 0.212627468210329
+    },
+    {
+      "ridge": 2.0,
+      "blend": 0.5,
+      "MRR_per_source": {
+        "lasco": 0.19698679600311347,
+        "fashioniq": 0.2693856594131601
+      },
+      "mean_source_MRR": 0.2331862277081368
+    },
+    {
+      "ridge": 2.0,
+      "blend": 0.75,
+      "MRR_per_source": {
+        "lasco": 0.19905703082933937,
+        "fashioniq": 0.3217938779773313
+      },
+      "mean_source_MRR": 0.2604254544033353
+    },
+    {
+      "ridge": 2.0,
+      "blend": 1.0,
+      "MRR_per_source": {
+        "lasco": 0.19283561082854958,
+        "fashioniq": 0.27859394999524667
+      },
+      "mean_source_MRR": 0.23571478041189814
+    },
+    {
+      "ridge": 8.0,
+      "blend": 0.25,
+      "MRR_per_source": {
+        "lasco": 0.19013431277753817,
+        "fashioniq": 0.2375925492812716
+      },
+      "mean_source_MRR": 0.2138634310294049
+    },
+    {
+      "ridge": 8.0,
+      "blend": 0.5,
+      "MRR_per_source": {
+        "lasco": 0.1989206088418601,
+        "fashioniq": 0.2689415785565646
+      },
+      "mean_source_MRR": 0.23393109369921233
+    },
+    {
+      "ridge": 8.0,
+      "blend": 0.75,
+      "MRR_per_source": {
+        "lasco": 0.20124078504638251,
+        "fashioniq": 0.33501982309291845
+      },
+      "mean_source_MRR": 0.2681303040696505
+    },
+    {
+      "ridge": 8.0,
+      "blend": 1.0,
+      "MRR_per_source": {
+        "lasco": 0.20810597287127713,
+        "fashioniq": 0.3052922068775308
+      },
+      "mean_source_MRR": 0.25669908987440393
+    }
+  ],
+  "selected": {
+    "ridge": 8.0,
+    "blend": 0.75,
+    "MRR_per_source": {
+      "lasco": 0.20124078504638251,
+      "fashioniq": 0.33501982309291845
+    },
+    "mean_source_MRR": 0.2681303040696505
+  },
+  "trainable_parameters": 524288,
+  "external_protocol": "Rank each annotated target against all images supplied in that validation archive; exclude only the query reference. Each arm uses the production v1 fallback for non-English-routed queries. Metrics are fractions with one labeled target per query.",
+  "external": {
+    "lasco": {
+      "queries": 400,
+      "gallery_images_including_references": 794,
+      "english_route_queries": 400,
+      "contrastive-v2": {
+        "R@1": 0.15,
+        "R@5": 0.465,
+        "R@10": 0.56,
+        "MRR": 0.2882289139187107
+      },
+      "trained": {
+        "R@1": 0.2275,
+        "R@5": 0.5,
+        "R@10": 0.65,
+        "MRR": 0.36126158983244766
+      },
+      "paired_R@10_difference": 0.09,
+      "paired_R@10_95pct_query_bootstrap": [
+        0.055,
+        0.125
+      ],
+      "val_sha256": "11b689e8db3101a7715a4a701c9df015dcd91395773e21ef5f1a863bead4d129",
+      "train_val_image_overlap": 0
+    },
+    "fashioniq": {
+      "queries": 360,
+      "gallery_images_including_references": 700,
+      "english_route_queries": 360,
+      "contrastive-v2": {
+        "R@1": 0.18611111111111112,
+        "R@5": 0.40555555555555556,
+        "R@10": 0.4666666666666667,
+        "MRR": 0.29005932564877407
+      },
+      "trained": {
+        "R@1": 0.2722222222222222,
+        "R@5": 0.49166666666666664,
+        "R@10": 0.5944444444444444,
+        "MRR": 0.3787981709326756
+      },
+      "paired_R@10_difference": 0.12777777777777777,
+      "paired_R@10_95pct_query_bootstrap": [
+        0.08611111111111111,
+        0.17222222222222222
+      ],
+      "val_sha256": "ee0dc6ebf2e4d89cfd536c4af5a488e415ecc3ee37ca938c32d75a728a728c95",
+      "train_val_image_overlap": 0,
+      "within_sampled_category": {
+        "dress": {
+          "queries": 120,
+          "gallery_images_including_references": 237,
+          "english_route_queries": 120,
+          "contrastive-v2": {
+            "R@1": 0.16666666666666666,
+            "R@5": 0.4166666666666667,
+            "R@10": 0.5666666666666667,
+            "MRR": 0.2884283865949321
+          },
+          "trained": {
+            "R@1": 0.21666666666666667,
+            "R@5": 0.48333333333333334,
+            "R@10": 0.6,
+            "MRR": 0.3471593215135357
+          },
+          "paired_R@10_difference": 0.03333333333333333,
+          "paired_R@10_95pct_query_bootstrap": [
+            -0.05,
+            0.11666666666666667
+          ]
+        },
+        "shirt": {
+          "queries": 120,
+          "gallery_images_including_references": 231,
+          "english_route_queries": 120,
+          "contrastive-v2": {
+            "R@1": 0.35,
+            "R@5": 0.5666666666666667,
+            "R@10": 0.625,
+            "MRR": 0.45122413237336484
+          },
+          "trained": {
+            "R@1": 0.4083333333333333,
+            "R@5": 0.6,
+            "R@10": 0.6833333333333333,
+            "MRR": 0.49949551796910663
+          },
+          "paired_R@10_difference": 0.058333333333333334,
+          "paired_R@10_95pct_query_bootstrap": [
+            -0.008333333333333333,
+            0.125
+          ]
+        },
+        "toptee": {
+          "queries": 120,
+          "gallery_images_including_references": 232,
+          "english_route_queries": 120,
+          "contrastive-v2": {
+            "R@1": 0.24166666666666667,
+            "R@5": 0.475,
+            "R@10": 0.5583333333333333,
+            "MRR": 0.3611554252464389
+          },
+          "trained": {
+            "R@1": 0.31666666666666665,
+            "R@5": 0.575,
+            "R@10": 0.6666666666666666,
+            "MRR": 0.4368017644246905
+          },
+          "paired_R@10_difference": 0.10833333333333334,
+          "paired_R@10_95pct_query_bootstrap": [
+            0.041666666666666664,
+            0.18333333333333332
+          ]
+        }
+      }
+    }
+  },
+  "model_sha256": "d09043b91bc30949cabfbcf24370a0e7189397dfd31e9c036dc95fe0c7298d62",
+  "training_program_sha256": "28deed51cb132b1eb15bf1914dc559ecd5ff8ef61335b81826536862de780200",
+  "adapter_module_sha256": "88549c6c088ddb30707e640bb1e50e08ebaedda08b4763e373d8504610454d1b",
+  "environment": {
+    "python": "3.12.2",
+    "numpy": "2.5.5"
+  }
+}

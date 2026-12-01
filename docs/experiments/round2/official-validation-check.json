@@ -1,0 +1,95 @@
+{
+  "scorer_repository": "https://github.com/miccunifi/CIRCO",
+  "scorer_revision": "ba9a9346a8840513bc5d0beccdaf6dd0f5c3c6fa",
+  "validation_queries": 220,
+  "candidates": 123403,
+  "clip_ranker": "contrastive-v2",
+  "validation": {
+    "text": {
+      "prediction_file_sha256": "84044d36ce3d71b1d8d04e6ee8829ce77d19fa89bf96a4f18b0e998d98715658",
+      "official_mAP": {
+        "5": 0.16261742424242423,
+        "10": 0.16859728234728238,
+        "25": 0.18648855738888728,
+        "50": 0.19419178854931834
+      },
+      "official_target_recall": {
+        "5": 0.2772727272727273,
+        "10": 0.36818181818181817,
+        "25": 0.5,
+        "50": 0.5681818181818182
+      },
+      "official_semantic_mAP@10": {
+        "cardinality": 0.20227262977262975,
+        "addition": 0.17163930224867724,
+        "negation": 0.09150919627110103,
+        "direct_addressing": 0.1796674781023521,
+        "compare_change": 0.1547212224683155,
+        "comparative_statement": 0.14712288359788359,
+        "statement_with_conjunction": 0.1654016244031488,
+        "spatial_relations_background": 0.1840987433862434,
+        "viewpoint": 0.12091771996864588
+      }
+    },
+    "image": {
+      "prediction_file_sha256": "3b7f5bd9e9350c373ce051ce307f82541bc5f0c1603a8c0f5527e15ea0be68fa",
+      "official_mAP": {
+        "5": 0.015099747474747474,
+        "10": 0.017126172438672437,
+        "25": 0.02215457857942916,
+        "50": 0.025385993244929662
+      },
+      "official_target_recall": {
+        "5": 0.05454545454545454,
+        "10": 0.07272727272727272,
+        "25": 0.15,
+        "50": 0.21363636363636362
+      },
+      "official_semantic_mAP@10": {
+        "cardinality": 0.008043758043758044,
+        "addition": 0.005942460317460317,
+        "negation": 0.042923280423280426,
+        "direct_addressing": 0.017912998532746433,
+        "compare_change": 0.014316860465116278,
+        "comparative_statement": 0.02493452380952381,
+        "statement_with_conjunction": 0.02012981513743709,
+        "spatial_relations_background": 0.012597222222222221,
+        "viewpoint": 0.02349904467960023
+      }
+    },
+    "combined": {
+      "prediction_file_sha256": "6634eb5f3fbbee3c7f0ead5d3dd6dbf69ad4ac7934de7536e8288c0b6cc2f98c",
+      "official_mAP": {
+        "5": 0.21803787878787878,
+        "10": 0.2211766173641174,
+        "25": 0.23993813141692028,
+        "50": 0.24826325252634127
+      },
+      "official_target_recall": {
+        "5": 0.3409090909090909,
+        "10": 0.4318181818181818,
+        "25": 0.5590909090909091,
+        "50": 0.6409090909090909
+      },
+      "official_semantic_mAP@10": {
+        "cardinality": 0.20953346203346201,
+        "addition": 0.19427405753968252,
+        "negation": 0.14060374149659866,
+        "direct_addressing": 0.22481881641545506,
+        "compare_change": 0.21003053094622864,
+        "comparative_statement": 0.15877976190476192,
+        "statement_with_conjunction": 0.21750354884501225,
+        "spatial_relations_background": 0.26583088624338624,
+        "viewpoint": 0.18873407799333725
+      }
+    }
+  },
+  "test_predictions": {
+    "queries": 800,
+    "unique_in_gallery_per_query": 50,
+    "json_sha256": "dc4346c954b3c9fa42b2c13b2b84329bc9e8db92a97b7b30e13074eed2620976",
+    "zip_sha256": "fdd132654b0d0645a137ba34c3fc1b74de94943d439a5bb8d206942f0b74d77a",
+    "zip_entry": "submission.json",
+    "submitted_to_server": false
+  }
+}

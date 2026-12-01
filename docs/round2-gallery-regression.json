@@ -1,0 +1,814 @@
+{
+  "benchmark": "Tutu 中文内置图库验收集 v1",
+  "scope": "开发助手查看图片及描述后在计算排名前写定查询和判断，尚待真人独立复核。语义检索和上传找回分别报告。",
+  "gallery_size": 32,
+  "inputs_sha256": {
+    "judgments": "a6e0cacc2a1c6ff56cc4b2e9adffd1ec83179a7f49ef999a6bf1fc8c5859dab2",
+    "catalog": "d029f11709681db69455ba541f5e0d12f038038d68b169577c898f707e95b30b",
+    "photos": "9b64cff4d3f84ad38f99b7c81dd3d3581cbffad34594f580e628e3caca30b67a"
+  },
+  "baseline": {
+    "backend": "双语标签 + 图像特征",
+    "encoder": null,
+    "source_sha256": {
+      "retrieval.py": "7e0a222c0d5b4dc41608bb9f51871de3225c06cbe9d4fe657b47ae0b345e49fa",
+      "demo_search.py": "0fcd05d8249f437325f4d6c429fb66278d4e717402875ea5d7b2fc6fd9a5d6a8"
+    },
+    "top5": {
+      "t01": [
+        "fog-bridge",
+        "coastal-bridge",
+        "starry-camp",
+        "skogafoss",
+        "dolomites"
+      ],
+      "t02": [
+        "forest-light",
+        "desert-dunes",
+        "cypress-hill",
+        "golden-water",
+        "misty-forest"
+      ],
+      "t03": [
+        "red-kayaks",
+        "lake-boathouse",
+        "trail-rider",
+        "pink-lake",
+        "fog-bridge"
+      ],
+      "t04": [
+        "snow-fox",
+        "powder-skier",
+        "forest-light",
+        "matterhorn-camp",
+        "fetching-dog"
+      ],
+      "t05": [
+        "city-cyclist",
+        "trail-rider",
+        "parked-bicycle",
+        "graffiti-bicycle",
+        "shinjuku"
+      ],
+      "t06": [
+        "desert-dunes",
+        "dolomites",
+        "city-cyclist",
+        "shinjuku",
+        "trail-rider"
+      ],
+      "t07": [
+        "alpine-lake",
+        "pink-lake",
+        "lake-boathouse",
+        "misty-forest",
+        "cypress-hill"
+      ],
+      "t08": [
+        "swimming-dog",
+        "golden-water",
+        "swimming-pair",
+        "fetching-dog",
+        "dog-meadow"
+      ],
+      "t09": [
+        "graffiti-bicycle",
+        "parked-bicycle",
+        "dog-meadow",
+        "hong-kong-tram",
+        "golden-water"
+      ],
+      "t10": [
+        "na-pali",
+        "skogafoss",
+        "misty-forest",
+        "alpine-lake",
+        "iceland-canyon"
+      ],
+      "t11": [
+        "hong-kong-tram",
+        "shinjuku",
+        "starry-camp",
+        "graffiti-bicycle",
+        "parked-bicycle"
+      ],
+      "t12": [
+        "powder-skier",
+        "snow-fox",
+        "matterhorn-camp",
+        "trail-rider",
+        "swimming-dog"
+      ],
+      "t13": [
+        "lavender-field",
+        "fog-bridge",
+        "city-cyclist",
+        "dolomites",
+        "graffiti-bicycle"
+      ],
+      "t14": [
+        "starry-camp",
+        "matterhorn-camp",
+        "dolomites",
+        "desert-dunes",
+        "forest-light"
+      ],
+      "t15": [
+        "skogafoss",
+        "fog-bridge",
+        "shinjuku",
+        "golden-water",
+        "misty-forest"
+      ],
+      "t16": [
+        "coastal-bridge",
+        "na-pali",
+        "skogafoss",
+        "iceland-canyon",
+        "forest-trail"
+      ],
+      "c01": [
+        "swimming-pair",
+        "fetching-dog",
+        "golden-water",
+        "swimming-dog",
+        "skogafoss"
+      ],
+      "c02": [
+        "city-cyclist",
+        "trail-rider",
+        "graffiti-bicycle",
+        "shinjuku",
+        "fetching-dog"
+      ],
+      "c03": [
+        "pink-lake",
+        "lake-boathouse",
+        "red-kayaks",
+        "misty-forest",
+        "na-pali"
+      ],
+      "c04": [
+        "forest-light",
+        "cypress-hill",
+        "desert-dunes",
+        "golden-water",
+        "alpine-chapel"
+      ],
+      "c05": [
+        "parked-bicycle",
+        "graffiti-bicycle",
+        "powder-skier",
+        "dolomites",
+        "shinjuku"
+      ],
+      "c06": [
+        "coastal-bridge",
+        "na-pali",
+        "swimming-pair",
+        "shinjuku",
+        "alpine-chapel"
+      ],
+      "c07": [
+        "fetching-dog",
+        "dog-meadow",
+        "misty-forest",
+        "skogafoss",
+        "swimming-pair"
+      ],
+      "c08": [
+        "alpine-lake",
+        "lake-boathouse",
+        "red-kayaks",
+        "misty-forest",
+        "forest-light"
+      ],
+      "c09": [
+        "powder-skier",
+        "trail-rider",
+        "city-cyclist",
+        "matterhorn-camp",
+        "dolomites"
+      ],
+      "c10": [
+        "starry-camp",
+        "alpine-chapel",
+        "snow-fox",
+        "powder-skier",
+        "parked-bicycle"
+      ],
+      "c11": [
+        "parked-bicycle",
+        "city-cyclist",
+        "trail-rider",
+        "na-pali",
+        "shinjuku"
+      ],
+      "c12": [
+        "swimming-dog",
+        "fetching-dog",
+        "dog-meadow",
+        "snow-fox",
+        "golden-water"
+      ],
+      "c13": [
+        "shinjuku",
+        "city-cyclist",
+        "graffiti-bicycle",
+        "parked-bicycle",
+        "fog-bridge"
+      ],
+      "c14": [
+        "na-pali",
+        "swimming-pair",
+        "alpine-lake",
+        "dolomites",
+        "forest-trail"
+      ],
+      "c15": [
+        "lavender-field",
+        "dolomites",
+        "alpine-chapel",
+        "desert-dunes",
+        "pink-lake"
+      ],
+      "c16": [
+        "hong-kong-tram",
+        "graffiti-bicycle",
+        "city-cyclist",
+        "parked-bicycle",
+        "fog-bridge"
+      ],
+      "c17": [
+        "dog-meadow",
+        "fetching-dog",
+        "snow-fox",
+        "skogafoss",
+        "misty-forest"
+      ],
+      "c18": [
+        "lake-boathouse",
+        "alpine-lake",
+        "pink-lake",
+        "misty-forest",
+        "trail-rider"
+      ],
+      "u01": [
+        "swimming-dog",
+        "lake-boathouse",
+        "fetching-dog",
+        "forest-light",
+        "alpine-lake"
+      ],
+      "u02": [
+        "trail-rider",
+        "city-cyclist",
+        "swimming-dog",
+        "shinjuku",
+        "fetching-dog"
+      ],
+      "u03": [
+        "coastal-bridge",
+        "fog-bridge",
+        "iceland-canyon",
+        "na-pali",
+        "swimming-pair"
+      ],
+      "u04": [
+        "red-kayaks",
+        "trail-rider",
+        "fog-bridge",
+        "lake-boathouse",
+        "dog-meadow"
+      ],
+      "i01": [
+        "shinjuku",
+        "na-pali",
+        "pink-lake",
+        "alpine-lake",
+        "parked-bicycle"
+      ],
+      "i02": [
+        "desert-dunes",
+        "dolomites",
+        "hong-kong-tram",
+        "cypress-hill",
+        "swimming-dog"
+      ],
+      "i03": [
+        "dog-meadow",
+        "skogafoss",
+        "lake-boathouse",
+        "alpine-chapel",
+        "forest-light"
+      ],
+      "i04": [
+        "red-kayaks",
+        "city-cyclist",
+        "forest-light",
+        "graffiti-bicycle",
+        "swimming-dog"
+      ]
+    },
+    "metrics": {
+      "all": {
+        "n": 42,
+        "hits_at_1": 39,
+        "hit@1": 0.928571,
+        "mrr@5": 0.958333,
+        "ndcg@5": 0.967434
+      },
+      "text": {
+        "n": 16,
+        "hits_at_1": 15,
+        "hit@1": 0.9375,
+        "mrr@5": 0.953125,
+        "ndcg@5": 0.956743
+      },
+      "semantic_queries": {
+        "n": 38,
+        "hits_at_1": 35,
+        "hit@1": 0.921053,
+        "mrr@5": 0.953947,
+        "ndcg@5": 0.964007
+      },
+      "combined": {
+        "n": 18,
+        "hits_at_1": 16,
+        "hit@1": 0.888889,
+        "mrr@5": 0.944444,
+        "ndcg@5": 0.962464
+      },
+      "upload_combined": {
+        "n": 4,
+        "hits_at_1": 4,
+        "hit@1": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "upload_image": {
+        "n": 4,
+        "hits_at_1": 4,
+        "hit@1": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      }
+    }
+  },
+  "current": {
+    "backend": "双语标签 + 图像特征",
+    "encoder": null,
+    "source_sha256": {
+      "retrieval.py": "6ce0cc8eda84359eef27b8dbacf650ee2d3a8be9ff2efb37b823824b759cf9b3",
+      "demo_search.py": "9a46e4836844056b9f0fc1431fd672504d0406de90916eab13636a458be0b84f"
+    },
+    "top5": {
+      "t01": [
+        "fog-bridge",
+        "coastal-bridge",
+        "starry-camp",
+        "skogafoss",
+        "dolomites"
+      ],
+      "t02": [
+        "forest-light",
+        "desert-dunes",
+        "cypress-hill",
+        "golden-water",
+        "misty-forest"
+      ],
+      "t03": [
+        "red-kayaks",
+        "lake-boathouse",
+        "trail-rider",
+        "pink-lake",
+        "fog-bridge"
+      ],
+      "t04": [
+        "snow-fox",
+        "powder-skier",
+        "forest-light",
+        "matterhorn-camp",
+        "fetching-dog"
+      ],
+      "t05": [
+        "city-cyclist",
+        "trail-rider",
+        "parked-bicycle",
+        "graffiti-bicycle",
+        "shinjuku"
+      ],
+      "t06": [
+        "desert-dunes",
+        "dolomites",
+        "city-cyclist",
+        "shinjuku",
+        "trail-rider"
+      ],
+      "t07": [
+        "alpine-lake",
+        "pink-lake",
+        "misty-forest",
+        "cypress-hill",
+        "matterhorn-camp"
+      ],
+      "t08": [
+        "swimming-dog",
+        "golden-water",
+        "swimming-pair",
+        "fetching-dog",
+        "dog-meadow"
+      ],
+      "t09": [
+        "graffiti-bicycle",
+        "parked-bicycle",
+        "dog-meadow",
+        "hong-kong-tram",
+        "golden-water"
+      ],
+      "t10": [
+        "na-pali",
+        "coastal-bridge",
+        "skogafoss",
+        "iceland-canyon",
+        "misty-forest"
+      ],
+      "t11": [
+        "hong-kong-tram",
+        "shinjuku",
+        "starry-camp",
+        "graffiti-bicycle",
+        "parked-bicycle"
+      ],
+      "t12": [
+        "powder-skier",
+        "snow-fox",
+        "matterhorn-camp",
+        "trail-rider",
+        "swimming-dog"
+      ],
+      "t13": [
+        "lavender-field",
+        "fog-bridge",
+        "city-cyclist",
+        "dolomites",
+        "graffiti-bicycle"
+      ],
+      "t14": [
+        "starry-camp",
+        "matterhorn-camp",
+        "dolomites",
+        "desert-dunes",
+        "forest-light"
+      ],
+      "t15": [
+        "skogafoss",
+        "fog-bridge",
+        "shinjuku",
+        "golden-water",
+        "misty-forest"
+      ],
+      "t16": [
+        "skogafoss",
+        "iceland-canyon",
+        "coastal-bridge",
+        "na-pali",
+        "forest-trail"
+      ],
+      "c01": [
+        "swimming-pair",
+        "fetching-dog",
+        "golden-water",
+        "swimming-dog",
+        "skogafoss"
+      ],
+      "c02": [
+        "city-cyclist",
+        "trail-rider",
+        "graffiti-bicycle",
+        "shinjuku",
+        "fetching-dog"
+      ],
+      "c03": [
+        "pink-lake",
+        "lake-boathouse",
+        "red-kayaks",
+        "misty-forest",
+        "na-pali"
+      ],
+      "c04": [
+        "forest-light",
+        "cypress-hill",
+        "desert-dunes",
+        "golden-water",
+        "alpine-chapel"
+      ],
+      "c05": [
+        "parked-bicycle",
+        "graffiti-bicycle",
+        "red-kayaks",
+        "powder-skier",
+        "na-pali"
+      ],
+      "c06": [
+        "coastal-bridge",
+        "na-pali",
+        "swimming-pair",
+        "shinjuku",
+        "alpine-chapel"
+      ],
+      "c07": [
+        "fetching-dog",
+        "dog-meadow",
+        "misty-forest",
+        "skogafoss",
+        "swimming-pair"
+      ],
+      "c08": [
+        "lake-boathouse",
+        "alpine-lake",
+        "red-kayaks",
+        "misty-forest",
+        "forest-light"
+      ],
+      "c09": [
+        "powder-skier",
+        "trail-rider",
+        "city-cyclist",
+        "matterhorn-camp",
+        "dolomites"
+      ],
+      "c10": [
+        "starry-camp",
+        "alpine-chapel",
+        "snow-fox",
+        "powder-skier",
+        "parked-bicycle"
+      ],
+      "c11": [
+        "parked-bicycle",
+        "city-cyclist",
+        "trail-rider",
+        "na-pali",
+        "shinjuku"
+      ],
+      "c12": [
+        "swimming-dog",
+        "dog-meadow",
+        "fetching-dog",
+        "snow-fox",
+        "golden-water"
+      ],
+      "c13": [
+        "shinjuku",
+        "city-cyclist",
+        "graffiti-bicycle",
+        "parked-bicycle",
+        "fog-bridge"
+      ],
+      "c14": [
+        "na-pali",
+        "swimming-pair",
+        "alpine-lake",
+        "dolomites",
+        "forest-trail"
+      ],
+      "c15": [
+        "lavender-field",
+        "dolomites",
+        "alpine-chapel",
+        "desert-dunes",
+        "pink-lake"
+      ],
+      "c16": [
+        "hong-kong-tram",
+        "graffiti-bicycle",
+        "city-cyclist",
+        "parked-bicycle",
+        "fog-bridge"
+      ],
+      "c17": [
+        "dog-meadow",
+        "fetching-dog",
+        "snow-fox",
+        "skogafoss",
+        "misty-forest"
+      ],
+      "c18": [
+        "alpine-lake",
+        "pink-lake",
+        "misty-forest",
+        "trail-rider",
+        "cypress-hill"
+      ],
+      "u01": [
+        "swimming-dog",
+        "lake-boathouse",
+        "fetching-dog",
+        "forest-light",
+        "alpine-lake"
+      ],
+      "u02": [
+        "trail-rider",
+        "city-cyclist",
+        "swimming-dog",
+        "shinjuku",
+        "powder-skier"
+      ],
+      "u03": [
+        "coastal-bridge",
+        "fog-bridge",
+        "iceland-canyon",
+        "na-pali",
+        "swimming-pair"
+      ],
+      "u04": [
+        "red-kayaks",
+        "trail-rider",
+        "fog-bridge",
+        "lake-boathouse",
+        "dog-meadow"
+      ],
+      "i01": [
+        "shinjuku",
+        "na-pali",
+        "pink-lake",
+        "alpine-lake",
+        "parked-bicycle"
+      ],
+      "i02": [
+        "desert-dunes",
+        "dolomites",
+        "hong-kong-tram",
+        "cypress-hill",
+        "swimming-dog"
+      ],
+      "i03": [
+        "dog-meadow",
+        "skogafoss",
+        "lake-boathouse",
+        "alpine-chapel",
+        "forest-light"
+      ],
+      "i04": [
+        "red-kayaks",
+        "city-cyclist",
+        "forest-light",
+        "graffiti-bicycle",
+        "swimming-dog"
+      ]
+    },
+    "metrics": {
+      "all": {
+        "n": 42,
+        "hits_at_1": 41,
+        "hit@1": 0.97619,
+        "mrr@5": 0.988095,
+        "ndcg@5": 0.988289
+      },
+      "text": {
+        "n": 16,
+        "hits_at_1": 15,
+        "hit@1": 0.9375,
+        "mrr@5": 0.96875,
+        "ndcg@5": 0.969259
+      },
+      "semantic_queries": {
+        "n": 38,
+        "hits_at_1": 37,
+        "hit@1": 0.973684,
+        "mrr@5": 0.986842,
+        "ndcg@5": 0.987056
+      },
+      "combined": {
+        "n": 18,
+        "hits_at_1": 18,
+        "hit@1": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "upload_combined": {
+        "n": 4,
+        "hits_at_1": 4,
+        "hit@1": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "upload_image": {
+        "n": 4,
+        "hits_at_1": 4,
+        "hit@1": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      }
+    }
+  },
+  "hit_at_1_changes": {
+    "new_hit": [
+      "c08",
+      "c18"
+    ],
+    "lost_hit": [],
+    "still_missed": [
+      "t16"
+    ],
+    "kept_hit": [
+      "t01",
+      "t02",
+      "t03",
+      "t04",
+      "t05",
+      "t06",
+      "t07",
+      "t08",
+      "t09",
+      "t10",
+      "t11",
+      "t12",
+      "t13",
+      "t14",
+      "t15",
+      "c01",
+      "c02",
+      "c03",
+      "c04",
+      "c05",
+      "c06",
+      "c07",
+      "c09",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c17",
+      "u01",
+      "u02",
+      "u03",
+      "u04",
+      "i01",
+      "i02",
+      "i03",
+      "i04"
+    ]
+  },
+  "diagnostic_cases": [
+    {
+      "id": "t16",
+      "mode": "text",
+      "text": "悬崖夹着曲折的河道",
+      "reference": null,
+      "change": "still_missed",
+      "relevant": [
+        "iceland-canyon"
+      ],
+      "baseline": {
+        "top1": "coastal-bridge",
+        "first_relevant_at_5": 4
+      },
+      "current": {
+        "top1": "skogafoss",
+        "first_relevant_at_5": 2
+      }
+    },
+    {
+      "id": "c08",
+      "mode": "combined",
+      "text": "山水倒影还要，加个木头房子",
+      "reference": "pink-lake",
+      "change": "new_hit",
+      "relevant": [
+        "lake-boathouse"
+      ],
+      "baseline": {
+        "top1": "alpine-lake",
+        "first_relevant_at_5": 2
+      },
+      "current": {
+        "top1": "lake-boathouse",
+        "first_relevant_at_5": 1
+      }
+    },
+    {
+      "id": "c18",
+      "mode": "combined",
+      "text": "保留平静湖面和山的倒影，去掉船和房屋",
+      "reference": "red-kayaks",
+      "change": "new_hit",
+      "relevant": [
+        "alpine-lake",
+        "pink-lake"
+      ],
+      "baseline": {
+        "top1": "lake-boathouse",
+        "first_relevant_at_5": 2
+      },
+      "current": {
+        "top1": "alpine-lake",
+        "first_relevant_at_5": 1
+      }
+    }
+  ]
+}

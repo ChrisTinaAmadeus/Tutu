@@ -1,0 +1,1055 @@
+{
+  "benchmark": "Tutu 双语素材查找验收集 v2",
+  "scope": "开发助手查看图片及描述后在计算排名前写定查询和判断，尚待真人独立复核。语义检索和上传找回分别报告。",
+  "gallery_size": 32,
+  "inputs_sha256": {
+    "judgments": "315d7b6c92db4ea3b75ff65bf91cd60615f3b2850059b5c9d8d2188712a66faf",
+    "catalog": "d029f11709681db69455ba541f5e0d12f038038d68b169577c898f707e95b30b",
+    "photos": "9b64cff4d3f84ad38f99b7c81dd3d3581cbffad34594f580e628e3caca30b67a",
+    "clip_index": "34e90f41ea20e37d180d235812126ff3fae9e6177b150373a094f068f7399011"
+  },
+  "baseline": {
+    "backend": "CLIP ViT-B/32 · INT8",
+    "encoder": {
+      "vision_model": "Xenova/clip-vit-base-patch32",
+      "vision_revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+      "weight_sha256": {
+        "tokenizer.json": "f7f3b7af117d467b58374797691a6438d3e6b9e9cef800dfd5dced7f697a90cd",
+        "onnx/text_model_quantized.onnx": "73baab855d406190da9faa498cfedf65f15cf309f4cc7385b7b032e6d08e5c3a",
+        "onnx/vision_model_quantized.onnx": "583fd1110a514667812fee7d684952aaf82a99b959760c8d7dca7e0ab9839299"
+      },
+      "text_model": "sentence-transformers/clip-ViT-B-32-multilingual-v1",
+      "text_revision": "58edf8cada9e398793dca955574a48cbb7f18be2",
+      "text_weight_sha256": {
+        "tokenizer.json": "5b4e1a8171c81dfd666ae40265b9530c6e0b3d53923fe8ac493dcc84229adf81",
+        "onnx/model_qint8_arm64.onnx": "3bed77e83926519660b5c0833cb3321cfde952331edec4f7d501c7d384b8a8a7",
+        "2_Dense/model.safetensors": "d12568dc7300970a4d3dbb49068ad16cd89b99840b74b026f8e48071e9414f74"
+      }
+    },
+    "source_sha256": {
+      "retrieval.py": "7e0a222c0d5b4dc41608bb9f51871de3225c06cbe9d4fe657b47ae0b345e49fa",
+      "clip.py": "47361123711471e9c365e6a39a3feb66f405a5fb18bd0e290b9ddfba4724597a",
+      "clip_ranking.py": "0755160bad10f8fdd869504f481a8bcfd2c52795a9f2ca1405e7d79480f1c531",
+      "multilingual.py": "f3a1e417a3b3a74ad603efd36a8b18fbc1299b168f093be34668b7c156523dea"
+    },
+    "top5": {
+      "round2-01": [
+        "snow-fox",
+        "alpine-lake",
+        "pink-lake",
+        "powder-skier",
+        "fetching-dog"
+      ],
+      "round2-02": [
+        "lavender-field",
+        "starry-camp",
+        "pink-lake",
+        "dog-meadow",
+        "matterhorn-camp"
+      ],
+      "round2-03": [
+        "parked-bicycle",
+        "graffiti-bicycle",
+        "cypress-hill",
+        "alpine-chapel",
+        "trail-rider"
+      ],
+      "round2-04": [
+        "city-cyclist",
+        "hong-kong-tram",
+        "shinjuku",
+        "starry-camp",
+        "misty-forest"
+      ],
+      "round2-05": [
+        "alpine-chapel",
+        "forest-trail",
+        "cypress-hill",
+        "forest-light",
+        "misty-forest"
+      ],
+      "round2-06": [
+        "dog-meadow",
+        "swimming-dog",
+        "fetching-dog",
+        "golden-water",
+        "snow-fox"
+      ],
+      "round2-07": [
+        "coastal-bridge",
+        "na-pali",
+        "iceland-canyon",
+        "cypress-hill",
+        "alpine-lake"
+      ],
+      "round2-08": [
+        "fog-bridge",
+        "coastal-bridge",
+        "pink-lake",
+        "alpine-lake",
+        "red-kayaks"
+      ],
+      "round2-09": [
+        "red-kayaks",
+        "lake-boathouse",
+        "pink-lake",
+        "alpine-lake",
+        "misty-forest"
+      ],
+      "round2-10": [
+        "city-cyclist",
+        "graffiti-bicycle",
+        "parked-bicycle",
+        "trail-rider",
+        "misty-forest"
+      ],
+      "round2-11": [
+        "cypress-hill",
+        "forest-light",
+        "misty-forest",
+        "forest-trail",
+        "desert-dunes"
+      ],
+      "round2-12": [
+        "skogafoss",
+        "pink-lake",
+        "alpine-lake",
+        "misty-forest",
+        "red-kayaks"
+      ],
+      "round2-13": [
+        "desert-dunes",
+        "cypress-hill",
+        "lavender-field",
+        "dog-meadow",
+        "forest-light"
+      ],
+      "round2-14": [
+        "graffiti-bicycle",
+        "shinjuku",
+        "city-cyclist",
+        "hong-kong-tram",
+        "parked-bicycle"
+      ],
+      "round2-15": [
+        "forest-trail",
+        "forest-light",
+        "dog-meadow",
+        "iceland-canyon",
+        "swimming-dog"
+      ],
+      "round2-16": [
+        "powder-skier",
+        "snow-fox",
+        "misty-forest",
+        "iceland-canyon",
+        "cypress-hill"
+      ],
+      "round2-17": [
+        "lake-boathouse",
+        "alpine-lake",
+        "pink-lake",
+        "misty-forest",
+        "alpine-chapel"
+      ],
+      "round2-18": [
+        "red-kayaks",
+        "alpine-lake",
+        "pink-lake",
+        "matterhorn-camp",
+        "alpine-chapel"
+      ],
+      "round2-19": [
+        "graffiti-bicycle",
+        "city-cyclist",
+        "trail-rider",
+        "cypress-hill",
+        "misty-forest"
+      ],
+      "round2-20": [
+        "misty-forest",
+        "trail-rider",
+        "graffiti-bicycle",
+        "cypress-hill",
+        "red-kayaks"
+      ],
+      "round2-21": [
+        "city-cyclist",
+        "graffiti-bicycle",
+        "parked-bicycle",
+        "cypress-hill",
+        "misty-forest"
+      ],
+      "round2-22": [
+        "golden-water",
+        "swimming-dog",
+        "dog-meadow",
+        "fetching-dog",
+        "red-kayaks"
+      ],
+      "round2-23": [
+        "golden-water",
+        "swimming-dog",
+        "fetching-dog",
+        "swimming-pair",
+        "snow-fox"
+      ],
+      "round2-24": [
+        "dog-meadow",
+        "swimming-dog",
+        "fetching-dog",
+        "swimming-pair",
+        "misty-forest"
+      ],
+      "round2-25": [
+        "coastal-bridge",
+        "na-pali",
+        "lake-boathouse",
+        "misty-forest",
+        "alpine-lake"
+      ],
+      "round2-26": [
+        "forest-light",
+        "misty-forest",
+        "iceland-canyon",
+        "alpine-chapel",
+        "cypress-hill"
+      ],
+      "round2-27": [
+        "misty-forest",
+        "forest-trail",
+        "desert-dunes",
+        "pink-lake",
+        "red-kayaks"
+      ],
+      "round2-28": [
+        "matterhorn-camp",
+        "red-kayaks",
+        "pink-lake",
+        "alpine-lake",
+        "misty-forest"
+      ],
+      "round2-29": [
+        "iceland-canyon",
+        "coastal-bridge",
+        "skogafoss",
+        "forest-trail",
+        "misty-forest"
+      ],
+      "round2-30": [
+        "alpine-lake",
+        "skogafoss",
+        "misty-forest",
+        "pink-lake",
+        "lake-boathouse"
+      ],
+      "round2-31": [
+        "dolomites",
+        "matterhorn-camp",
+        "pink-lake",
+        "alpine-lake",
+        "misty-forest"
+      ],
+      "round2-32": [
+        "city-cyclist",
+        "graffiti-bicycle",
+        "starry-camp",
+        "hong-kong-tram",
+        "red-kayaks"
+      ],
+      "round2-33": [
+        "swimming-dog",
+        "red-kayaks",
+        "golden-water",
+        "forest-light",
+        "misty-forest"
+      ],
+      "round2-34": [
+        "alpine-lake",
+        "red-kayaks",
+        "lake-boathouse",
+        "misty-forest",
+        "matterhorn-camp"
+      ],
+      "round2-35": [
+        "snow-fox",
+        "fetching-dog",
+        "misty-forest",
+        "dog-meadow",
+        "golden-water"
+      ],
+      "round2-36": [
+        "cypress-hill",
+        "forest-light",
+        "lavender-field",
+        "alpine-chapel",
+        "misty-forest"
+      ],
+      "round2-37": [
+        "parked-bicycle",
+        "graffiti-bicycle",
+        "cypress-hill",
+        "forest-trail",
+        "coastal-bridge"
+      ],
+      "round2-38": [
+        "swimming-pair",
+        "red-kayaks",
+        "swimming-dog",
+        "golden-water",
+        "alpine-lake"
+      ],
+      "round2-39": [
+        "pink-lake",
+        "red-kayaks",
+        "alpine-lake",
+        "lake-boathouse",
+        "misty-forest"
+      ],
+      "round2-40": [
+        "coastal-bridge",
+        "na-pali",
+        "misty-forest",
+        "iceland-canyon",
+        "skogafoss"
+      ],
+      "round2-41": [
+        "starry-camp",
+        "matterhorn-camp",
+        "red-kayaks",
+        "pink-lake",
+        "misty-forest"
+      ],
+      "round2-42": [
+        "graffiti-bicycle",
+        "parked-bicycle",
+        "city-cyclist",
+        "trail-rider",
+        "cypress-hill"
+      ]
+    },
+    "metrics": {
+      "all": {
+        "n": 42,
+        "hits_at_1": 30,
+        "hit@1": 0.714286,
+        "mrr@5": 0.84127,
+        "ndcg@5": 0.884874
+      },
+      "text": {
+        "n": 16,
+        "hits_at_1": 11,
+        "hit@1": 0.6875,
+        "mrr@5": 0.828125,
+        "ndcg@5": 0.876056
+      },
+      "semantic_queries": {
+        "n": 42,
+        "hits_at_1": 30,
+        "hit@1": 0.714286,
+        "mrr@5": 0.84127,
+        "ndcg@5": 0.884874
+      },
+      "combined": {
+        "n": 20,
+        "hits_at_1": 14,
+        "hit@1": 0.7,
+        "mrr@5": 0.829167,
+        "ndcg@5": 0.875845
+      },
+      "upload_combined": {
+        "n": 6,
+        "hits_at_1": 5,
+        "hit@1": 0.833333,
+        "mrr@5": 0.916667,
+        "ndcg@5": 0.938488
+      }
+    }
+  },
+  "current": {
+    "backend": "CLIP ViT-B/32 · INT8 · contrastive-v2",
+    "encoder": {
+      "vision_model": "Xenova/clip-vit-base-patch32",
+      "vision_revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+      "weight_sha256": {
+        "tokenizer.json": "f7f3b7af117d467b58374797691a6438d3e6b9e9cef800dfd5dced7f697a90cd",
+        "onnx/text_model_quantized.onnx": "73baab855d406190da9faa498cfedf65f15cf309f4cc7385b7b032e6d08e5c3a",
+        "onnx/vision_model_quantized.onnx": "583fd1110a514667812fee7d684952aaf82a99b959760c8d7dca7e0ab9839299"
+      },
+      "text_model": "sentence-transformers/clip-ViT-B-32-multilingual-v1",
+      "text_revision": "58edf8cada9e398793dca955574a48cbb7f18be2",
+      "text_weight_sha256": {
+        "tokenizer.json": "5b4e1a8171c81dfd666ae40265b9530c6e0b3d53923fe8ac493dcc84229adf81",
+        "onnx/model_qint8_arm64.onnx": "3bed77e83926519660b5c0833cb3321cfde952331edec4f7d501c7d384b8a8a7",
+        "2_Dense/model.safetensors": "d12568dc7300970a4d3dbb49068ad16cd89b99840b74b026f8e48071e9414f74"
+      }
+    },
+    "source_sha256": {
+      "retrieval.py": "52e31dc65e83de8775b040ee04be3d1e7c5e9a857fd7865d2d2657831d1e5097",
+      "clip.py": "47361123711471e9c365e6a39a3feb66f405a5fb18bd0e290b9ddfba4724597a",
+      "clip_ranking.py": "60b7597b9db6979804b5c04e32ab1ce2179874fa981789e73ad44704ba706c1b",
+      "ranking.py": "a2f6512477ba046eb454fe1ef70983df2ee103504ac15c2a2368778cf116b36c",
+      "multilingual.py": "f3a1e417a3b3a74ad603efd36a8b18fbc1299b168f093be34668b7c156523dea"
+    },
+    "top5": {
+      "round2-01": [
+        "snow-fox",
+        "alpine-lake",
+        "pink-lake",
+        "powder-skier",
+        "fetching-dog"
+      ],
+      "round2-02": [
+        "lavender-field",
+        "starry-camp",
+        "pink-lake",
+        "dog-meadow",
+        "matterhorn-camp"
+      ],
+      "round2-03": [
+        "parked-bicycle",
+        "graffiti-bicycle",
+        "cypress-hill",
+        "alpine-chapel",
+        "trail-rider"
+      ],
+      "round2-04": [
+        "city-cyclist",
+        "hong-kong-tram",
+        "shinjuku",
+        "starry-camp",
+        "misty-forest"
+      ],
+      "round2-05": [
+        "alpine-chapel",
+        "forest-trail",
+        "cypress-hill",
+        "forest-light",
+        "misty-forest"
+      ],
+      "round2-06": [
+        "dog-meadow",
+        "swimming-dog",
+        "fetching-dog",
+        "golden-water",
+        "snow-fox"
+      ],
+      "round2-07": [
+        "coastal-bridge",
+        "na-pali",
+        "iceland-canyon",
+        "cypress-hill",
+        "alpine-lake"
+      ],
+      "round2-08": [
+        "fog-bridge",
+        "coastal-bridge",
+        "pink-lake",
+        "alpine-lake",
+        "red-kayaks"
+      ],
+      "round2-09": [
+        "red-kayaks",
+        "lake-boathouse",
+        "pink-lake",
+        "alpine-lake",
+        "misty-forest"
+      ],
+      "round2-10": [
+        "city-cyclist",
+        "graffiti-bicycle",
+        "parked-bicycle",
+        "trail-rider",
+        "misty-forest"
+      ],
+      "round2-11": [
+        "cypress-hill",
+        "forest-light",
+        "misty-forest",
+        "forest-trail",
+        "desert-dunes"
+      ],
+      "round2-12": [
+        "skogafoss",
+        "pink-lake",
+        "alpine-lake",
+        "misty-forest",
+        "red-kayaks"
+      ],
+      "round2-13": [
+        "desert-dunes",
+        "cypress-hill",
+        "lavender-field",
+        "dog-meadow",
+        "forest-light"
+      ],
+      "round2-14": [
+        "graffiti-bicycle",
+        "shinjuku",
+        "city-cyclist",
+        "hong-kong-tram",
+        "parked-bicycle"
+      ],
+      "round2-15": [
+        "forest-trail",
+        "forest-light",
+        "dog-meadow",
+        "iceland-canyon",
+        "swimming-dog"
+      ],
+      "round2-16": [
+        "powder-skier",
+        "snow-fox",
+        "misty-forest",
+        "iceland-canyon",
+        "cypress-hill"
+      ],
+      "round2-17": [
+        "lake-boathouse",
+        "alpine-lake",
+        "pink-lake",
+        "misty-forest",
+        "na-pali"
+      ],
+      "round2-18": [
+        "red-kayaks",
+        "alpine-lake",
+        "pink-lake",
+        "matterhorn-camp",
+        "alpine-chapel"
+      ],
+      "round2-19": [
+        "city-cyclist",
+        "graffiti-bicycle",
+        "trail-rider",
+        "shinjuku",
+        "cypress-hill"
+      ],
+      "round2-20": [
+        "parked-bicycle",
+        "trail-rider",
+        "graffiti-bicycle",
+        "cypress-hill",
+        "misty-forest"
+      ],
+      "round2-21": [
+        "city-cyclist",
+        "graffiti-bicycle",
+        "parked-bicycle",
+        "cypress-hill",
+        "shinjuku"
+      ],
+      "round2-22": [
+        "swimming-dog",
+        "golden-water",
+        "dog-meadow",
+        "fetching-dog",
+        "red-kayaks"
+      ],
+      "round2-23": [
+        "swimming-pair",
+        "swimming-dog",
+        "golden-water",
+        "fetching-dog",
+        "snow-fox"
+      ],
+      "round2-24": [
+        "swimming-pair",
+        "dog-meadow",
+        "swimming-dog",
+        "fetching-dog",
+        "snow-fox"
+      ],
+      "round2-25": [
+        "coastal-bridge",
+        "na-pali",
+        "lake-boathouse",
+        "iceland-canyon",
+        "misty-forest"
+      ],
+      "round2-26": [
+        "forest-light",
+        "cypress-hill",
+        "misty-forest",
+        "iceland-canyon",
+        "alpine-chapel"
+      ],
+      "round2-27": [
+        "misty-forest",
+        "forest-trail",
+        "skogafoss",
+        "iceland-canyon",
+        "na-pali"
+      ],
+      "round2-28": [
+        "matterhorn-camp",
+        "red-kayaks",
+        "powder-skier",
+        "misty-forest",
+        "pink-lake"
+      ],
+      "round2-29": [
+        "iceland-canyon",
+        "coastal-bridge",
+        "skogafoss",
+        "forest-trail",
+        "misty-forest"
+      ],
+      "round2-30": [
+        "na-pali",
+        "coastal-bridge",
+        "skogafoss",
+        "alpine-lake",
+        "lake-boathouse"
+      ],
+      "round2-31": [
+        "dolomites",
+        "matterhorn-camp",
+        "cypress-hill",
+        "lake-boathouse",
+        "iceland-canyon"
+      ],
+      "round2-32": [
+        "city-cyclist",
+        "hong-kong-tram",
+        "graffiti-bicycle",
+        "parked-bicycle",
+        "starry-camp"
+      ],
+      "round2-33": [
+        "swimming-dog",
+        "swimming-pair",
+        "golden-water",
+        "red-kayaks",
+        "forest-trail"
+      ],
+      "round2-34": [
+        "alpine-lake",
+        "red-kayaks",
+        "lake-boathouse",
+        "matterhorn-camp",
+        "na-pali"
+      ],
+      "round2-35": [
+        "snow-fox",
+        "fetching-dog",
+        "trail-rider",
+        "dog-meadow",
+        "swimming-dog"
+      ],
+      "round2-36": [
+        "cypress-hill",
+        "lavender-field",
+        "forest-light",
+        "alpine-chapel",
+        "dog-meadow"
+      ],
+      "round2-37": [
+        "parked-bicycle",
+        "graffiti-bicycle",
+        "cypress-hill",
+        "coastal-bridge",
+        "hong-kong-tram"
+      ],
+      "round2-38": [
+        "swimming-pair",
+        "swimming-dog",
+        "golden-water",
+        "red-kayaks",
+        "trail-rider"
+      ],
+      "round2-39": [
+        "red-kayaks",
+        "pink-lake",
+        "alpine-lake",
+        "lake-boathouse",
+        "misty-forest"
+      ],
+      "round2-40": [
+        "coastal-bridge",
+        "fog-bridge",
+        "na-pali",
+        "skogafoss",
+        "iceland-canyon"
+      ],
+      "round2-41": [
+        "starry-camp",
+        "matterhorn-camp",
+        "red-kayaks",
+        "pink-lake",
+        "lake-boathouse"
+      ],
+      "round2-42": [
+        "graffiti-bicycle",
+        "parked-bicycle",
+        "city-cyclist",
+        "trail-rider",
+        "hong-kong-tram"
+      ]
+    },
+    "clip_ranker": "contrastive-v2",
+    "metrics": {
+      "all": {
+        "n": 42,
+        "hits_at_1": 28,
+        "hit@1": 0.666667,
+        "mrr@5": 0.813492,
+        "ndcg@5": 0.864182
+      },
+      "text": {
+        "n": 16,
+        "hits_at_1": 11,
+        "hit@1": 0.6875,
+        "mrr@5": 0.828125,
+        "ndcg@5": 0.876056
+      },
+      "semantic_queries": {
+        "n": 42,
+        "hits_at_1": 28,
+        "hit@1": 0.666667,
+        "mrr@5": 0.813492,
+        "ndcg@5": 0.864182
+      },
+      "combined": {
+        "n": 20,
+        "hits_at_1": 13,
+        "hit@1": 0.65,
+        "mrr@5": 0.804167,
+        "ndcg@5": 0.857391
+      },
+      "upload_combined": {
+        "n": 6,
+        "hits_at_1": 4,
+        "hit@1": 0.666667,
+        "mrr@5": 0.805556,
+        "ndcg@5": 0.855155
+      }
+    }
+  },
+  "hit_at_1_changes": {
+    "new_hit": [
+      "round2-22"
+    ],
+    "lost_hit": [
+      "round2-19",
+      "round2-24",
+      "round2-39"
+    ],
+    "still_missed": [
+      "round2-04",
+      "round2-06",
+      "round2-07",
+      "round2-10",
+      "round2-14",
+      "round2-17",
+      "round2-20",
+      "round2-23",
+      "round2-30",
+      "round2-32",
+      "round2-40"
+    ],
+    "kept_hit": [
+      "round2-01",
+      "round2-02",
+      "round2-03",
+      "round2-05",
+      "round2-08",
+      "round2-09",
+      "round2-11",
+      "round2-12",
+      "round2-13",
+      "round2-15",
+      "round2-16",
+      "round2-18",
+      "round2-21",
+      "round2-25",
+      "round2-26",
+      "round2-27",
+      "round2-28",
+      "round2-29",
+      "round2-31",
+      "round2-33",
+      "round2-34",
+      "round2-35",
+      "round2-36",
+      "round2-37",
+      "round2-38",
+      "round2-41",
+      "round2-42"
+    ]
+  },
+  "diagnostic_cases": [
+    {
+      "id": "round2-04",
+      "mode": "text",
+      "text": "我需要一张夜间交通照片，要有运动模糊的灯带",
+      "reference": null,
+      "change": "still_missed",
+      "relevant": [
+        "hong-kong-tram"
+      ],
+      "baseline": {
+        "top1": "city-cyclist",
+        "first_relevant_at_5": 2
+      },
+      "current": {
+        "top1": "city-cyclist",
+        "first_relevant_at_5": 2
+      }
+    },
+    {
+      "id": "round2-06",
+      "mode": "text",
+      "text": "狗在户外活动，嘴里横着一根长棍子",
+      "reference": null,
+      "change": "still_missed",
+      "relevant": [
+        "fetching-dog",
+        "swimming-dog"
+      ],
+      "baseline": {
+        "top1": "dog-meadow",
+        "first_relevant_at_5": 2
+      },
+      "current": {
+        "top1": "dog-meadow",
+        "first_relevant_at_5": 2
+      }
+    },
+    {
+      "id": "round2-07",
+      "mode": "text",
+      "text": "旅游封面用海边的峭壁，要能从高处看到水岸，画面别有公路和桥梁",
+      "reference": null,
+      "change": "still_missed",
+      "relevant": [
+        "na-pali"
+      ],
+      "baseline": {
+        "top1": "coastal-bridge",
+        "first_relevant_at_5": 2
+      },
+      "current": {
+        "top1": "coastal-bridge",
+        "first_relevant_at_5": 2
+      }
+    },
+    {
+      "id": "round2-10",
+      "mode": "text",
+      "text": "找一个人在户外的小路上骑车，要看得见头盔",
+      "reference": null,
+      "change": "still_missed",
+      "relevant": [
+        "trail-rider"
+      ],
+      "baseline": {
+        "top1": "city-cyclist",
+        "first_relevant_at_5": 4
+      },
+      "current": {
+        "top1": "city-cyclist",
+        "first_relevant_at_5": 4
+      }
+    },
+    {
+      "id": "round2-14",
+      "mode": "text",
+      "text": "城市街头有密集的彩色广告，行人在楼下经过",
+      "reference": null,
+      "change": "still_missed",
+      "relevant": [
+        "shinjuku"
+      ],
+      "baseline": {
+        "top1": "graffiti-bicycle",
+        "first_relevant_at_5": 2
+      },
+      "current": {
+        "top1": "graffiti-bicycle",
+        "first_relevant_at_5": 2
+      }
+    },
+    {
+      "id": "round2-17",
+      "mode": "combined",
+      "text": "保留群山的倒影，把码头和艇都去掉，想看到整片开阔的山湖",
+      "reference": "red-kayaks",
+      "change": "still_missed",
+      "relevant": [
+        "alpine-lake",
+        "pink-lake"
+      ],
+      "baseline": {
+        "top1": "lake-boathouse",
+        "first_relevant_at_5": 2
+      },
+      "current": {
+        "top1": "lake-boathouse",
+        "first_relevant_at_5": 2
+      }
+    },
+    {
+      "id": "round2-19",
+      "mode": "combined",
+      "text": "继续用静止的自行车，不过要让背景有醒目的街头涂画",
+      "reference": "parked-bicycle",
+      "change": "lost_hit",
+      "relevant": [
+        "graffiti-bicycle"
+      ],
+      "baseline": {
+        "top1": "graffiti-bicycle",
+        "first_relevant_at_5": 1
+      },
+      "current": {
+        "top1": "city-cyclist",
+        "first_relevant_at_5": 2
+      }
+    },
+    {
+      "id": "round2-20",
+      "mode": "combined",
+      "text": "还想要车和骑手，场地换成没有汽车的山路",
+      "reference": "city-cyclist",
+      "change": "still_missed",
+      "relevant": [
+        "trail-rider"
+      ],
+      "baseline": {
+        "top1": "misty-forest",
+        "first_relevant_at_5": 2
+      },
+      "current": {
+        "top1": "parked-bicycle",
+        "first_relevant_at_5": 2
+      }
+    },
+    {
+      "id": "round2-22",
+      "mode": "combined",
+      "text": "不要两只一起出镜，也不要救生衣，想看一条狗咬住东西在水里划",
+      "reference": "swimming-pair",
+      "change": "new_hit",
+      "relevant": [
+        "swimming-dog"
+      ],
+      "baseline": {
+        "top1": "golden-water",
+        "first_relevant_at_5": 2
+      },
+      "current": {
+        "top1": "swimming-dog",
+        "first_relevant_at_5": 1
+      }
+    },
+    {
+      "id": "round2-23",
+      "mode": "combined",
+      "text": "还是这种动物，拍它在地面跃起的瞬间，不要在水里",
+      "reference": "dog-meadow",
+      "change": "still_missed",
+      "relevant": [
+        "fetching-dog"
+      ],
+      "baseline": {
+        "top1": "golden-water",
+        "first_relevant_at_5": 3
+      },
+      "current": {
+        "top1": "swimming-pair",
+        "first_relevant_at_5": 4
+      }
+    },
+    {
+      "id": "round2-24",
+      "mode": "combined",
+      "text": "这张是暖色水边肖像，想换成绿色草丛里抬头的狗",
+      "reference": "golden-water",
+      "change": "lost_hit",
+      "relevant": [
+        "dog-meadow"
+      ],
+      "baseline": {
+        "top1": "dog-meadow",
+        "first_relevant_at_5": 1
+      },
+      "current": {
+        "top1": "swimming-pair",
+        "first_relevant_at_5": 2
+      }
+    },
+    {
+      "id": "round2-30",
+      "mode": "combined",
+      "text": "想看同一个国家的水景，但水从崖顶直接泻下来",
+      "reference": "iceland-canyon",
+      "change": "still_missed",
+      "relevant": [
+        "skogafoss"
+      ],
+      "baseline": {
+        "top1": "alpine-lake",
+        "first_relevant_at_5": 2
+      },
+      "current": {
+        "top1": "na-pali",
+        "first_relevant_at_5": 3
+      }
+    },
+    {
+      "id": "round2-32",
+      "mode": "combined",
+      "text": "保留夜间都市氛围，画面中央改成一辆正在经过的双层车",
+      "reference": "shinjuku",
+      "change": "still_missed",
+      "relevant": [
+        "hong-kong-tram"
+      ],
+      "baseline": {
+        "top1": "city-cyclist",
+        "first_relevant_at_5": 4
+      },
+      "current": {
+        "top1": "city-cyclist",
+        "first_relevant_at_5": 2
+      }
+    },
+    {
+      "id": "round2-39",
+      "mode": "upload_combined",
+      "text": "还是这片湖和远山，照片里希望有粉色霞光",
+      "reference": "alpine-lake",
+      "change": "lost_hit",
+      "relevant": [
+        "pink-lake"
+      ],
+      "baseline": {
+        "top1": "pink-lake",
+        "first_relevant_at_5": 1
+      },
+      "current": {
+        "top1": "red-kayaks",
+        "first_relevant_at_5": 2
+      }
+    },
+    {
+      "id": "round2-40",
+      "mode": "upload_combined",
+      "text": "另一个海岸的高处视角，只要绿色山脊与海湾，把桥删掉",
+      "reference": "coastal-bridge",
+      "change": "still_missed",
+      "relevant": [
+        "na-pali"
+      ],
+      "baseline": {
+        "top1": "coastal-bridge",
+        "first_relevant_at_5": 2
+      },
+      "current": {
+        "top1": "coastal-bridge",
+        "first_relevant_at_5": 3
+      }
+    }
+  ]
+}
