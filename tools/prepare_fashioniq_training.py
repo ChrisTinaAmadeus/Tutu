@@ -264,7 +264,7 @@ def prepare(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=Path.home()/".cache/tutu/training-round3/fashioniq")
-    parser.add_argument("--report", type=Path, default=Path("docs/experiments/round3/fashioniq-data.json"))
+    parser.add_argument("--report", type=Path, default=Path("data/reports/fashioniq-data.json"))
     parser.add_argument("--circo-archive", type=Path, help="optional official unlabeled2017.zip for exact image-file overlap checks")
     parser.add_argument("--workers", type=int, default=24)
     parser.add_argument("--train-per-category", type=int, default=600)

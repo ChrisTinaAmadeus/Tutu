@@ -1,7 +1,8 @@
-"""制作可离线分发的图库盲评表。每题仅评估两次检索各自前五张的并集。
+"""制作可离线分发的图库盲评表。每题仅评估检索前五张，提供对照时合并两组候选。
 
 在仓库根目录运行
-    python tools/blind_gallery_review.py --judgments tests/fixtures/gallery_judgments_v2.json --report docs/round2-gallery.json
+    python tools/evaluate_gallery.py --judgments tests/fixtures/gallery_bilingual.json --output data/gallery.json
+    python tools/blind_gallery_review.py --judgments tests/fixtures/gallery_bilingual.json --report data/gallery.json
 
 将打印的 HTML 文件单独交给评审者。每位评审可用新生成的文件或不同浏览器配置独立作答。
 评审在浏览器逐张判断后导出 JSON。团队按 query_id 和 image_id 连接原始检索记录。
@@ -57,7 +58,8 @@ def make_packet(judgments, report_path, seed):
     if language not in {"zh", "en"}:
         raise ValueError(f"无法识别报告语言：{language}")
     fingerprints["comparison"] = digest(report_path)
-    before, after = (report[stage]["top5"] for stage in ("baseline", "current"))
+    after = report["current"]["top5"]
+    before = report["baseline"]["top5"] if "baseline" in report else after
     query_ids = [row["id"] for row in fixture["queries"]]
     if (not query_ids or len(set(query_ids)) != len(query_ids)
             or set(before) != set(query_ids) or set(after) != set(query_ids)):

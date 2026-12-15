@@ -14,7 +14,6 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "tests/fixtures/gallery_judgments.json"
-REPORT = ROOT / "docs/accuracy-gallery.json"
 
 
 def digest(path):
@@ -145,7 +144,7 @@ def main():
     parser.add_argument("--language", choices=("zh", "en"), default="zh", help="Query language in the judgments")
     parser.add_argument("--engine-root", type=Path, default=ROOT, help="Checkout to evaluate; defaults to this repo")
     parser.add_argument("--baseline-root", type=Path, help="Optional old checkout; recompute its baseline top 5")
-    parser.add_argument("--baseline-report", type=Path, default=REPORT, help="Recorded baseline used with no old checkout")
+    parser.add_argument("--baseline-report", type=Path, help="Compare against the current rankings from a saved report")
     parser.add_argument("--output", type=Path, help="Write full report with baseline and current top-5 image IDs")
     parser.add_argument("--clip-index", type=Path, help="Use this same CLIP gallery index for both checkouts")
     parser.add_argument("--clip-ranker", help="CLIP ranking method for the current implementation")
@@ -178,49 +177,53 @@ def main():
         signatures["clip_index"] = digest(args.clip_index)
     if args.baseline_root is not None:
         before = read_rankings(args.baseline_root, args.clip_index, judgments=args.judgments, language=args.language)
-    else:
+    elif args.baseline_report is not None:
         previous = json.loads(args.baseline_report.read_text(encoding="utf-8"))
         if ("clip_index" in previous["inputs_sha256"]) != bool(args.clip_index):
             parser.error("The saved baseline uses a different backend. Specify a matching --baseline-report or --baseline-root.")
         if previous["inputs_sha256"] != signatures:
             parser.error("Judgments or gallery differ from the saved baseline; pass --baseline-root to rerun it.")
-        before = previous["baseline"]
+        before = previous["current"]
+    else:
+        before = None
     after = read_rankings(args.engine_root, args.clip_index, args.require_chinese_encoder,
                           args.judgments, args.language, args.clip_ranker, args.composition_model)
-    before["metrics"], old_queries = summarize(queries, before["top5"])
     after["metrics"], new_queries = summarize(queries, after["top5"])
-    changes = {"new_hit": [], "lost_hit": [], "still_missed": [], "kept_hit": []}
-    diagnostic_cases = []
-    for query in queries:
-        key = query["id"]
-        old = old_queries[key]
-        new = new_queries[key]
-        if old["hit@1"] == new["hit@1"]:
-            bucket = "kept_hit" if new["hit@1"] else "still_missed"
-        else:
-            bucket = "new_hit" if new["hit@1"] else "lost_hit"
-        changes[bucket].append(key)
-        if bucket != "kept_hit":
-            detail = {"id": key, "mode": query["mode"], "text": query["text"],
-                      "reference": query.get("reference"), "change": bucket, "relevant": query["relevant"]}
-            for name, ranking in (("baseline", before["top5"][key]), ("current", after["top5"][key])):
-                first = next((rank for rank, item in enumerate(ranking, 1) if item in query["relevant"]), None)
-                detail[name] = {"top1": next(iter(ranking), None), "first_relevant_at_5": first}
-            diagnostic_cases.append(detail)
     result = {
-        "benchmark": fixture.get("benchmark", "Tutu 中文内置图库验收集 v1"),
-        "scope": "开发助手查看图片及描述后在计算排名前写定查询和判断，尚待真人独立复核。语义检索和上传找回分别报告。",
+        "benchmark": fixture.get("benchmark", "Tutu 内置图库"),
+        "scope": fixture.get("definition", ""),
         "gallery_size": len(catalog),
         "inputs_sha256": signatures,
-        "baseline": before,
         "current": after,
-        "hit_at_1_changes": changes,
-        "diagnostic_cases": diagnostic_cases,
     }
+    if before is not None:
+        before["metrics"], old_queries = summarize(queries, before["top5"])
+        changes = {"new_hit": [], "lost_hit": [], "still_missed": [], "kept_hit": []}
+        diagnostic_cases = []
+        for query in queries:
+            key = query["id"]
+            old = old_queries[key]
+            new = new_queries[key]
+            if old["hit@1"] == new["hit@1"]:
+                bucket = "kept_hit" if new["hit@1"] else "still_missed"
+            else:
+                bucket = "new_hit" if new["hit@1"] else "lost_hit"
+            changes[bucket].append(key)
+            if bucket != "kept_hit":
+                detail = {"id": key, "mode": query["mode"], "text": query["text"],
+                          "reference": query.get("reference"), "change": bucket, "relevant": query["relevant"]}
+                for name, ranking in (("baseline", before["top5"][key]), ("current", after["top5"][key])):
+                    first = next((rank for rank, item in enumerate(ranking, 1) if item in query["relevant"]), None)
+                    detail[name] = {"top1": next(iter(ranking), None), "first_relevant_at_5": first}
+                diagnostic_cases.append(detail)
+        result.update(baseline=before, hit_at_1_changes=changes, diagnostic_cases=diagnostic_cases)
     if args.output is not None:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({"baseline": before["metrics"], "current": after["metrics"], "hit_at_1_changes": changes},
-                     ensure_ascii=False, indent=2))
+    summary = {"current": after["metrics"]}
+    if before is not None:
+        summary.update(baseline=before["metrics"], hit_at_1_changes=changes)
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

@@ -14,9 +14,14 @@ def run(url, chrome=None):
         errors = []
         page.on("pageerror", lambda exc: errors.append(str(exc)))
         page.goto(url)
-        expect(page.locator(".photo-button").first).to_be_visible()
+        expect(page.locator(".floating")).to_have_count(6)
+        expect(page.locator(".photo-button")).to_have_count(0)
+        page.locator('[data-action="shuffle"]').click()
+        page.locator('[data-action="example"]').first.click()
+        expect(page.locator("#reference img")).to_be_visible()
+        page.locator('[data-action="clear-ref"]').click()
         page.locator("#reference").click()
-        page.locator('[data-action="select-ref"][data-id="dog-meadow"]').click()
+        page.locator('dialog [data-action="select-ref"][data-id="dog-meadow"]').click()
         first_query = "找一只在水里游泳的狗"
         page.locator("#query").fill(first_query)
         page.get_by_role("button", name="开始检索").click()
@@ -65,9 +70,12 @@ def run(url, chrome=None):
 
         phone = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
         phone.goto(url)
-        expect(phone.locator(".photo-button").first).to_be_visible()
+        expect(phone.locator(".examples")).to_be_visible()
         assert phone.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
-        phone.get_by_role("button", name="打开导航").click()
+        phone.locator('[data-action="example"]').first.click()
+        phone.locator("#query").press("Enter")
+        expect(phone.locator(".photo-button").first).to_have_attribute("data-id", "swimming-dog")
+        assert phone.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
         phone.locator('[data-page="favorites"]').click()
         expect(phone.locator("#page-title")).to_have_text("我的收藏")
         assert not errors, errors

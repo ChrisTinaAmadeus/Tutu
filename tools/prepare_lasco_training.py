@@ -24,7 +24,7 @@ LASCO_REVISION = "311f4d7d4bc069fc2d8abd3bf523cdfae6b5800f"
 ANNOTATIONS = f"https://raw.githubusercontent.com/levymsn/LaSCo/{LASCO_REVISION}/downloads"
 COCO = "https://s3.amazonaws.com/images.cocodataset.org"
 PREFIX = "tutu-round3-lasco:"
-FINGERPRINTS = Path(__file__).resolve().parents[1] / "docs/experiments/round3/circo2017-jpeg-sha256.bin"
+FINGERPRINTS = Path(__file__).resolve().parents[1] / "tools/circo2017-jpeg-sha256.bin"
 FINGERPRINTS_HASH = "49ff1012a0ce19e23303dd2df170c19e9bcc6613de2d9963d91fe79ed4811a84"
 CHECKSUMS = {
     "train": "77ab90f10b7658ba1002661e99a816756f4785f96416a1716bafe86386e25a9c",

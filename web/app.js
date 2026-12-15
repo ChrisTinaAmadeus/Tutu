@@ -5,14 +5,15 @@ const paths = {
     '<circle cx="12" cy="12" r="9"/><path d="m15.7 8.3-2.1 5.3-5.3 2.1 2.1-5.3z"/>',
   bookmark: '<path d="M6 5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16l-6-4-6 4z"/>',
   history: '<path d="M3 5v5h5M3.4 10a8.5 8.5 0 1 1 .8 6M12 7v5l3 2"/>',
-  database:
-    '<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5V18c0 4 16 4 16 0V5.5M4 12c0 4 16 4 16 0"/>',
+
+  expand: '<path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4"/>',
+  shrink: '<path d="M4 8h4V4m8 0v4h4M4 16h4v4m8 0v-4h4"/>',
+  back: '<path d="M20 12H4m6-6-6 6 6 6"/>',
+  shuffle: '<path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/>',
+  spark: '<path d="M10 4q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9ZM19 2v6m-3-3h6"/>',
   help: '<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2.5-3 5m0 2h.01"/>',
   "arrow-up-right": '<path d="M6 18 18 6M8 6h10v10"/>',
   arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>',
-  panels:
-    '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>',
-  menu: '<path d="M3 6h18M3 12h18M3 18h18"/>',
   close: '<path d="m6 6 12 12M6 18 18 6"/>',
   layers: '<path d="m3 8 9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/>',
   down: '<path d="m6 9 6 6 6-6"/>',
@@ -27,8 +28,6 @@ const paths = {
     '<rect x="2" y="5" width="8" height="14" rx="1.4"/><rect x="14" y="5" width="8" height="14" rx="1.4"/>',
   upload:
     '<path d="M12 16V3m-5 5 5-5 5 5M3 16v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/>',
-  check: '<path d="m4 12 5 5L20 6"/>',
-  leaf: '<path d="M20 3c1 12-3 17-10 17a6 6 0 0 1-6-6c0-6 7-7 16-11ZM4 21l11-12"/>',
 };
 const icon = (name, cls = "") =>
   '<svg class="icon ' +
@@ -50,23 +49,29 @@ const esc = (value) =>
   );
 const idOf = (item) => String(item.id);
 const modes = { combined: "图文组合", text: "仅用文字", image: "仅用图片" };
-const pageTitles = {
-  explore: [
-    "探索素材",
-    "VISUAL SEARCH",
-    "从一张参考图出发，用文字找到更合适的图片。",
+
+const pageTitles = { explore: "多模态图像检索", history: "搜索历史", favorites: "我的收藏" };
+// Only references and prompts are curated. Ranking always comes from /api/search.
+const scenarios = {
+  "16b8875c0717e1a99ce53524": [
+    ["dog-meadow", "游泳的狗", "找一只在水里游泳的狗"],
+    ["pink-lake", "湖畔木屋", "找一张湖边有木船屋的照片"],
+    ["shinjuku", "夜行电车", "霓虹灯下的夜行电车"],
+    ["powder-skier", "雪中白狐", "雪地里有一只白色北极狐"],
+    ["parked-bicycle", "街头骑行", "希望有人在街上骑自行车"],
+    ["desert-dunes", "落日花海", "夕阳下的薰衣草田"],
   ],
-  favorites: [
-    "我的收藏",
-    "SAVED IMAGES",
-    "查看收藏的素材，选择参考图或并排比较候选图片。",
-  ],
-  history: [
-    "搜索历史",
-    "SEARCH HISTORY",
-    "回看搜索条件和结果，从任意一次搜索继续探索。",
+  "ee605fb5796a79cb88097b62": [
+    ["000000443756", "飞盘猎手", "a dog jumping up to catch a frisbee"],
+    ["000000529967", "红色冲浪板", "a surfer with a red surfboard"],
+    ["000000498094", "霓虹车流", "cars in a neon city street at night"],
+    ["000000475354", "红衣滑雪者", "a snowboarder wearing red"],
+    ["000000578927", "窗边的猫", "a cat looking out of a window"],
+    ["000000331983", "蓝海帆船", "sailboats in bright blue water"],
   ],
 };
+let examples = [], exampleOffset = 0;
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const pageFromHash = () =>
   Object.hasOwn(pageTitles, location.hash.slice(1))
     ? location.hash.slice(1)
@@ -75,11 +80,10 @@ const dialog = $("#dialog");
 const state = {
   page: pageFromHash(),
   gallery: [],
-  categories: [],
+  clip: false,
   total: 0,
   loading: true,
   catalogError: "",
-  filter: "全部",
   compact: false,
   limit: 24,
   mode: "combined",
@@ -99,42 +103,11 @@ let requestVersion = 0,
   pickerSearch = "",
   dbPromise;
 let libraryKey = "";
-const pages = new Map(),
-  fetching = new Set();
+
 let pickerResults = [],
   pickerTimer,
   pickerVersion = 0;
 const fullBrowse = () => state.total > state.gallery.length;
-function isBrowsing() {
-  return state.page === "explore" && !state.active;
-}
-async function loadCatalogPage(category) {
-  if (fetching.has(category)) return;
-  const previous = pages.get(category),
-    offset = previous?.items.length || 0;
-  if (previous && offset >= previous.total) return;
-  const params = new URLSearchParams({ offset: String(offset), limit: "120" });
-  if (category !== "全部") params.set("category", category);
-  fetching.add(category);
-  if (isBrowsing()) updateGallery();
-  try {
-    const response = await fetch("/api/catalog?" + params),
-      data = await response.json();
-    if (!response.ok || !Array.isArray(data.items)) throw Error();
-    const items = [...(previous?.items || []), ...data.items];
-    pages.set(category, {
-      items,
-      total: data.items.length
-        ? (data.match_count ?? data.total)
-        : items.length,
-    });
-  } catch {
-    toast("本批素材未能加载，可点击“显示更多素材”重试");
-  } finally {
-    fetching.delete(category);
-    if (isBrowsing() && state.filter === category) updateGallery();
-  }
-}
 function getSaved(key) {
   try {
     const items = JSON.parse(
@@ -192,68 +165,9 @@ function toast(msg) {
   el.classList.add("visible");
   toastTimer = setTimeout(() => el.classList.remove("visible"), 2600);
 }
-function terrain() {
-  // Closed contour lines, traced from an analytic height field with marching squares.
-  const field = (x, y) =>
-    Math.sin(x / 62 + y / 48) +
-    0.7 * Math.cos(y / 29 - x / 97) +
-    0.33 * Math.cos(x / 35 + y / 75) +
-    0.21 * Math.sin(x / 27 - y / 65);
-  const step = 7,
-    out = [];
-  for (let z = -2.05; z <= 2.1; z += 0.115) {
-    const d = [];
-    for (let y = -step; y < 157; y += step)
-      for (let x = -step; x < 427; x += step) {
-        const p = [
-            [x, y],
-            [x + step, y],
-            [x + step, y + step],
-            [x, y + step],
-          ],
-          v = p.map(([a, b]) => field(a, b)),
-          edges = [];
-        for (let j = 0; j < 4; j++) {
-          const k = (j + 1) % 4;
-          if (v[j] > z === v[k] > z) continue;
-          const f = (z - v[j]) / (v[k] - v[j]);
-          edges.push(
-            [
-              p[j][0] + f * (p[k][0] - p[j][0]),
-              p[j][1] + f * (p[k][1] - p[j][1]),
-            ]
-              .map((n) => n.toFixed(1))
-              .join(","),
-          );
-        }
-        for (let j = 0; j + 1 < edges.length; j += 2)
-          d.push("M" + edges[j] + "L" + edges[j + 1]);
-      }
-    out.push('<path d="' + d.join("") + '"/>');
-  }
-  $("#terrain").innerHTML = out.join("");
-}
-const mobile = matchMedia("(max-width:690px)");
-function syncMenu() {
-  $("#sidebar").inert =
-    mobile.matches && !$("#sidebar").classList.contains("open");
-}
-mobile.addEventListener("change", () => {
-  closeMenu();
-  syncMenu();
-});
-syncMenu();
-function closeMenu() {
-  $("#sidebar").classList.remove("open");
-  syncMenu();
-  $("#scrim").hidden = true;
-  $("#menu").setAttribute("aria-expanded", "false");
-}
 function changePage(page) {
   state.page = page;
   state.limit = 24;
-  state.filter = "全部";
-  closeMenu();
   if (dialog.open) dialog.close();
   render();
   window.scrollTo({ top: 0 });
@@ -264,86 +178,62 @@ function go(page) {
   else location.hash = page;
 }
 window.addEventListener("hashchange", () => changePage(pageFromHash()));
-$("#menu").onclick = () => {
-  const open = $("#sidebar").classList.toggle("open");
-  $("#scrim").hidden = !open;
-  syncMenu();
-  $("#menu").setAttribute("aria-expanded", String(open));
-};
-$("#scrim").onclick = closeMenu;
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeMenu();
-});
+
 function refreshChrome() {
-  const [title, eyebrow, copy] = pageTitles[state.page];
+  const view = state.page === "explore"
+    ? state.busy ? "busy" : state.active ? "results" : "home"
+    : state.page;
+  if (document.body.dataset.view !== view) document.body.dataset.view = view;
+  const title = pageTitles[state.page];
   $("#page-title").textContent = title;
-  $("#eyebrow-text").textContent = eyebrow;
-  $("#intro-copy").textContent = copy;
-  $("#crumb").textContent = title;
-  document.title = title + " · Tutu 大耳朵图图";
+  document.title = "Tutu · " + title;
   document.querySelectorAll(".nav-link").forEach((link) => {
-    const active = link.dataset.page === state.page;
-    link.classList.toggle("active", active);
-    if (active) link.setAttribute("aria-current", "page");
+    if (link.dataset.page === state.page) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   });
-  $("#favorite-count").textContent = state.favorites.length;
-  $("#side-total").textContent = state.loading
-    ? "正在连接…"
-    : state.catalogError
-      ? "连接失败"
-      : state.total.toLocaleString() + " 张图片已索引";
-  $("#connection").classList.toggle(
-    "online",
-    !state.loading && !state.catalogError,
-  );
-  $("#connection span:last-child").textContent = state.loading
-    ? "正在连接"
-    : state.catalogError
-      ? "图库离线"
-      : "图库已连接";
+}
+function exampleButtons() {
+  return examples.slice(exampleOffset, exampleOffset + 3).map(([id,label]) =>
+    `<button data-action="example" data-id="${esc(id)}"><img alt="" src="${esc(itemById(id).image_url)}">${esc(label)}${icon("arrow-up-right")}</button>`
+  ).join("") + (examples.length > 3
+    ? `<button data-action="shuffle" aria-label="换一组示例" title="换一组示例">${icon("shuffle")}</button>` : "");
+}
+function mountPhotos() {
+  const chosen = examples.length ? examples.map(([id]) => itemById(id)) : state.gallery.slice(0,6);
+  $("#orbit").innerHTML = chosen.map((item,i) =>
+    `<button class="floating shot-${i}" data-action="select-ref" data-id="${esc(item.id)}"
+       aria-label="用作参考图 · ${esc(item.title)}" title="用作参考图">
+       <img alt="" src="${esc(item.image_url)}"><span>${icon("addImage")}</span></button>`
+  ).join("");
 }
 function composer() {
-  const { ref, mode, busy, error } = state;
-  const options = Object.entries(modes)
-    .map(
-      ([value, label]) =>
-        `<option value="${value}" ${value === mode ? "selected" : ""}>${label}</option>`,
-    )
-    .join("");
-  const referenceContents = ref
-    ? `<img class="ref-thumb" alt="" src="${esc(refUrl(ref))}"><span class="ref-main">更换参考图</span>`
-    : `<span class="ref-symbol">${icon("addImage")}</span>
-       <span class="ref-main">添加参考图</span><span class="ref-sub">点击或拖入图片</span>`;
-  const reference =
-    mode === "text"
-      ? ""
-      : `
+  const { ref, mode, error, active, clip } = state;
+  const options = Object.entries(modes).map(([value, label]) =>
+    `<option value="${value}" ${value === mode ? "selected" : ""}>${label}</option>`
+  ).join("");
+  const reference = mode === "text" ? "" : `<div class="ref-slot">
     <button type="button" class="reference ${ref ? "has-image" : ""}" id="reference"
-      data-action="picker" aria-label="${ref ? "更换参考图" : "添加参考图"}">${referenceContents}</button>`;
-  const prompt =
-    mode === "image"
-      ? '<span class="detail-copy">根据参考图的视觉特征查找相似素材。</span>'
-      : `<label for="query">自然语言要求</label>
-       <textarea id="query" maxlength="1200" rows="2" placeholder="描述你想找的画面，例如：一只在水里游泳的狗">${esc(state.text)}</textarea>`;
-  const examples = ["在水里游泳的狗", "有人骑着自行车"]
-    .map(
-      (text) =>
-        `<button type="button" class="chip" data-action="example" data-value="${esc(text)}">${esc(text)}</button>`,
-    )
-    .join("");
-  return `<form class="composer" id="search-form">
-    <div class="composer-head">
-      <div class="composer-title">${icon("layers")}素材检索</div>
-      <label class="select-wrap"><select id="mode" aria-label="检索模式">${options}</select>${icon("down", "down")}</label>
-    </div>
-    <div class="form-body">${reference}<div class="form-input">${prompt}</div></div>
-    <div class="form-foot">
-      <div class="examples">${mode === "image" ? "" : '<span class="example-label">试试看</span>' + examples}</div>
-      <button type="submit" class="primary" ${busy ? "disabled" : ""}>${icon("search")}${busy ? "正在检索…" : "开始检索"}</button>
+      data-action="picker" aria-label="${ref ? "更换参考图" : "添加参考图"}">
+      ${ref ? `<img alt="${esc(refTitle(ref))}" src="${esc(refUrl(ref))}">` : icon("addImage") + "<span>参考图</span>"}
+    </button>
+    ${ref ? `<button class="clear" type="button" data-action="clear-ref" aria-label="移除参考图">${icon("close")}</button>` : ""}
+  </div>`;
+  const hint = clip ? "描述想找的画面，建议使用英文…" : "描述你想找的画面，或说说想改变什么…";
+  const prompt = mode === "image"
+    ? '<span class="hint">根据参考图查找相似画面</span>'
+    : `<textarea id="query" aria-label="画面描述" maxlength="1200" rows="2" placeholder="${hint}">${esc(state.text)}</textarea>`;
+  return `<form id="search-form" class="composer">
+    ${reference}${prompt}
+    <div class="actions">
+      <label class="select-wrap">${icon(mode === "combined" ? "layers" : mode === "image" ? "image" : "search")}
+        <select id="mode" aria-label="检索模式">${options}</select>${icon("down", "down")}
+      </label>
+      <button type="submit" class="primary" ${state.loading || state.catalogError ? "disabled" : ""}>${icon("search")}开始检索</button>
     </div>
     <div class="form-error" id="form-error" role="alert" ${error ? "" : "hidden"}>${esc(error)}</div>
-  </form>`;
+  </form>
+  ${state.catalogError ? `<p class="retry">检索服务未连接 <button class="text-button" data-action="retry">重试</button></p>` : ""}
+  ${!active && examples.length ? `<div class="examples"><span>${icon("spark")}试试看</span>${exampleButtons()}</div>` : ""}`;
 }
 function refUrl(ref) {
   return ref?.item?.image_url || ref?.image || "";
@@ -366,112 +256,47 @@ function emptyBox(iconName, title, message, button = "") {
     "</div>"
   );
 }
-function card(item) {
-  const id = esc(idOf(item)),
-    title = esc(item.title);
+
+function card(item, index) {
+  const id = esc(idOf(item)), title = esc(item.title);
   const saved = state.favorites.some((x) => idOf(x) === idOf(item));
-  const category = item.category
-    ? `<span class="card-category">${esc(item.category)}</span>`
-    : "";
-  return `<article class="card">
-    <div class="photo-wrap">
-      <button class="photo-button" data-action="detail" data-id="${id}" aria-label="查看 ${title}">
-        <img src="${esc(item.image_url)}" alt="${title}" loading="lazy" decoding="async">
-      </button>
-      <button class="save-button" data-action="save" data-id="${id}" aria-pressed="${saved}"
-        aria-label="${saved ? "取消收藏" : "收藏"} ${title}">${icon("bookmark")}</button>
-    </div>
-    <div class="caption"><button data-action="detail" data-id="${id}">${title}</button>${category}</div>
+  const ranked = state.page === "explore";
+  return `<article class="card" style="--i:${Math.min(index,9)}">
+    <button class="photo-button" data-action="detail" data-id="${id}" aria-label="查看 ${title}">
+      <img src="${esc(item.image_url)}" alt="${title}" loading="${index < 5 ? "eager" : "lazy"}">
+      ${ranked ? `<span class="rank">${index ? String(index+1).padStart(2,"0") : icon("spark")+" 最佳匹配"}</span>` : ""}
+    </button>
+    <button class="save-button" data-action="save" data-id="${id}" aria-pressed="${saved}"
+      aria-label="${saved ? "取消收藏" : "收藏"} ${title}">${icon("bookmark")}</button>
+    <button class="again" data-action="follow" data-id="${id}">${icon("addImage")}以图继续</button>
   </article>`;
 }
 function gallerySection() {
-  const favorites = state.page === "favorites",
-    run = !favorites && state.active;
-  const remote = isBrowsing() && fullBrowse();
-  const page = remote ? pages.get(state.filter) : null;
-  const source = favorites
-    ? state.favorites
-    : run
-      ? run.items
-      : page
-        ? page.items
-        : state.gallery;
-  const categories = remote
-    ? state.categories
-    : [...new Set(source.map((x) => x.category).filter(Boolean))];
-  if (!categories.includes(state.filter)) state.filter = "全部";
-  const filtered =
-    state.filter === "全部"
-      ? source
-      : source.filter((x) => x.category === state.filter);
-  const title = favorites ? "收藏素材" : run ? "检索结果" : "素材图库";
-  const count =
-    remote && page
-      ? page.total
-      : !favorites && !run && state.filter === "全部"
-        ? state.total
-        : filtered.length;
-  const hasMore =
-    filtered.length > state.limit ||
-    (remote && (!page || page.total > filtered.length));
-  const pending = fetching.has(state.filter);
-  const more = hasMore
-    ? `<button class="plain-button load-more" data-action="more" ${pending ? "disabled" : ""}>${pending ? "加载中…" : "显示更多素材"}</button>`
-    : "";
+  const favorites = state.page === "favorites";
+  const run = !favorites && state.active;
+  const items = favorites ? state.favorites : run.items;
+  const more = items.length > state.limit
+    ? '<button class="plain-button load-more" data-action="more">查看更多</button>' : "";
   const comparison = state.compare.length
-    ? `<button class="plain-button" data-action="compare">${icon("compare")}对比 (${state.compare.length})</button>`
-    : "";
+    ? `<button class="plain-button" data-action="compare">${icon("compare")}对比 (${state.compare.length})</button>` : "";
   const query = run
-    ? `<div class="active-query">${icon("history")}
-    <span>${esc(modes[run.mode])} · ${esc(runTitle(run))} · ${esc(run.elapsed_ms)} ms</span>
-    <button class="text-button" data-action="reset">返回图库</button></div>`
-    : "";
-  const filters = ["全部", ...categories]
-    .map(
-      (category) => `
-    <button class="filter" data-action="filter" data-value="${esc(category)}"
-      aria-pressed="${category === state.filter}">${esc(category)}</button>`,
-    )
-    .join("");
-  let body;
-  if (filtered.length) {
-    const cards = filtered.slice(0, state.limit).map(card).join("");
-    body = `<div class="gallery-grid ${state.compact ? "compact" : ""}">${cards}</div>${more}`;
-  } else if (state.loading || pending) {
-    body = emptyBox("database", "正在加载素材…", "");
-  } else if (favorites) {
-    body = emptyBox(
-      "bookmark",
-      "还没有收藏",
-      "点击图片右上角的书签，将素材保存到这里。",
-      '<button class="plain-button" data-action="explore">去探索素材</button>',
-    );
-  } else if (state.catalogError) {
-    body = emptyBox(
-      "database",
-      "图库暂时无法连接",
-      state.catalogError,
-      '<button class="plain-button" data-action="retry">重新加载</button>',
-    );
-  } else {
-    body = emptyBox(
-      "search",
-      "没有找到符合条件的素材",
-      "尝试其他描述或更换参考图。",
-      more,
-    );
-  }
-  return `<section class="library ${favorites ? "favorites-section" : ""}" id="library">
+    ? `<div class="active-query"><span>${esc(modes[run.mode])} · ${esc(runTitle(run))}</span>
+        <small>检索 ${esc(run.elapsed_ms)} ms</small></div>` : "";
+  const grid = items.length
+    ? `<div class="gallery-grid ${state.compact ? "compact" : ""} ${run && items.length>=5 ? "ranked" : ""}">
+        ${items.slice(0,state.limit).map(card).join("")}</div>${more}`
+    : emptyBox(favorites ? "bookmark" : "search", favorites ? "还没有收藏" : "没有找到匹配图片",
+        favorites ? "点击图片上的书签即可收藏。" : "尝试其他描述或更换参考图。");
+  return `<section class="library" id="library">
     <div class="section-head">
-      <div class="section-label"><h2>${title}</h2><span class="count">${count.toLocaleString()}</span></div>
+      <div class="section-label"><h2>${favorites ? "收藏素材" : "检索结果"}</h2>${query}</div>
       <div class="section-actions">${comparison}
         <div class="layout-switch" aria-label="网格密度">
           <button data-action="layout" data-value="normal" aria-label="标准网格" aria-pressed="${!state.compact}">${icon("grid")}</button>
           <button data-action="layout" data-value="compact" aria-label="紧凑网格" aria-pressed="${state.compact}">${icon("dense")}</button>
         </div>
       </div>
-    </div>
-    ${query}<div class="tools"><div class="filters" role="group" aria-label="素材分类">${filters}</div></div>${body}
+    </div>${grid}
   </section>`;
 }
 function historyView() {
@@ -526,12 +351,16 @@ function historyView() {
 }
 function render() {
   refreshChrome();
-  $("#content").innerHTML =
-    state.page === "explore"
-      ? composer() + gallerySection()
-      : state.page === "favorites"
-        ? gallerySection()
-        : historyView();
+  const content = $("#content");
+  if (state.page === "history") content.innerHTML = historyView();
+  else if (state.page === "favorites") content.innerHTML = gallerySection();
+  else if (state.busy)
+    content.innerHTML = '<button class="cancel text-button" data-action="cancel">取消检索</button>';
+  else if (state.active)
+    content.innerHTML = `<div class="result-head">
+      <button class="icon-button" aria-label="新检索" title="新检索" data-action="reset">${icon("back")}</button>
+      ${composer()}</div>${gallerySection()}`;
+  else content.innerHTML = composer();
   bindReferenceDrop();
 }
 function updateGallery() {
@@ -545,7 +374,6 @@ function currentItems() {
     ...state.favorites,
     ...state.compare.map((x) => x.item),
     ...state.gallery,
-    ...(pages.get(state.filter)?.items || []),
     ...pickerResults,
   ];
 }
@@ -704,9 +532,9 @@ function pickerItems() {
   const unique = new Map();
   for (const item of [
     ...pickerResults,
-    ...state.gallery,
+    ...(term || !examples.length ? state.gallery.slice(0,term ? undefined : 6) : examples.map(([id]) => itemById(id))),
     ...state.favorites,
-    ...(state.active?.items || []),
+    ...(state.active?.items.slice(0,6) || []),
   ])
     if (!unique.has(idOf(item))) unique.set(idOf(item), item);
   return (
@@ -751,7 +579,7 @@ function updatePicker(text) {
       pickerResults = data.items;
       $("#picker-grid").innerHTML = pickerItems();
     } catch {
-      if (version === pickerVersion) toast("无法查询完整图库，请重试");
+      if (version === pickerVersion) toast("无法查询参考图，请重试");
     }
   }, 220);
 }
@@ -763,7 +591,7 @@ function picker() {
     "选择参考图",
     '<div class="picker-actions"><button class="plain-button" data-action="upload">' +
       icon("upload") +
-      '上传图片</button><input id="picker-search" type="search" aria-label="筛选图库" placeholder="输入名称、标签或图片 ID">' +
+      '上传图片</button><input id="picker-search" type="search" aria-label="筛选参考图" placeholder="输入名称、标签或图片 ID">' +
       (state.ref
         ? '<button class="text-button" data-action="clear-ref">移除参考图</button>'
         : "") +
@@ -847,7 +675,7 @@ function chooseFile() {
   input.click();
 }
 function bindReferenceDrop() {
-  const ref = $("#reference");
+  const ref = $("#search-form");
   if (!ref) return;
   ref.ondragover = (e) => {
     e.preventDefault();
@@ -861,23 +689,24 @@ function bindReferenceDrop() {
   };
 }
 async function search() {
-  if (state.busy) return;
-  const mode = state.mode,
-    text = mode !== "image" ? state.text.trim() : "",
-    ref = mode !== "text" ? state.ref : null;
-  if (mode !== "text" && !ref) {
-    failForm("请添加参考图，或将检索模式切换为“仅用文字”。");
-    $("#reference")?.focus();
-    return;
-  }
-  if (mode !== "image" && !text) {
-    failForm("请填写自然语言要求，或切换为“仅用图片”。");
-    $("#query")?.focus();
+  if (state.busy || state.loading || state.catalogError) return;
+  const text = state.mode === "image" ? "" : state.text.trim();
+  const ref = state.mode === "text" ? null : state.ref;
+  const mode = ref && text ? "combined" : ref ? "image" : "text";
+
+  if (!ref && !text) {
+    failForm(state.mode === "image" ? "请添加参考图。" : "请添加参考图或输入画面描述。");
+    ($("#query") || $("#reference"))?.focus();
     return;
   }
   const parent = state.active?.id || null,
     version = ++requestVersion;
+  if (document.body.dataset.view === "home")
+    document.querySelectorAll(".floating img").forEach(img => flyPhoto(img));
   state.busy = true;
+  window.scrollTo(0,0);
+  const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+  const transition = wait(reducedMotion.matches ? 0 : 1050);
   state.error = "";
   render();
   try {
@@ -893,6 +722,13 @@ async function search() {
     if (!response.ok) throw Error(data.error || "检索服务暂时不可用，请重试。");
     if (!Array.isArray(data.items)) throw Error("检索结果格式异常，请重试。");
     if (version !== requestVersion) return;
+    const previews = data.items.slice(0,5).map(item => {
+      const img = new Image();
+      img.src = item.image_url;
+      return img.decode().catch(() => {});
+    });
+    await Promise.all([transition, Promise.race([Promise.all(previews), wait(1800)])]);
+    if (version !== requestVersion) return;
     const run = {
       id:
         globalThis.crypto?.randomUUID?.() ||
@@ -907,7 +743,6 @@ async function search() {
       backend: data.backend,
     };
     state.active = run;
-    state.filter = "全部";
     state.limit = 24;
     state.history.unshift(run);
     const stale = state.history.splice(100);
@@ -916,13 +751,10 @@ async function search() {
     );
     state.busy = false;
     render();
-    if (state.page === "explore")
-      $("#library")?.scrollIntoView({
-        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
-          ? "instant"
-          : "smooth",
-        block: "start",
-      });
+    if (state.page === "explore") {
+      window.scrollTo(0,0);
+      revealResults();
+    }
   } catch (e) {
     if (version === requestVersion) {
       state.busy = false;
@@ -942,7 +774,6 @@ function reset() {
   state.text = "";
   state.error = "";
   state.mode = "combined";
-  state.filter = "全部";
   state.limit = 24;
   render();
   window.scrollTo({ top: 0 });
@@ -985,17 +816,28 @@ async function loadCatalog() {
   state.catalogError = "";
   render();
   try {
-    const response = await fetch("/api/catalog");
+    const response = await fetch("/api/catalog?limit=32");
     const data = await response.json();
     if (!response.ok || !Array.isArray(data.items)) throw Error();
     if (version !== catalogVersion) return;
     await selectLibrary(data.catalog_id || "local");
     if (version !== catalogVersion) return;
     state.gallery = data.items;
-    state.categories = data.categories || [];
+
     state.total = data.total ?? data.items.length;
-    pages.clear();
-    pages.set("全部", { items: state.gallery, total: state.total });
+    state.clip = data.backend?.includes("CLIP");
+    examples = scenarios[libraryKey] || [];
+    if (examples.length && fullBrowse()) {
+      const entries = await Promise.all(examples.map(async ([id]) => {
+        const response = await fetch("/api/catalog?q=" + encodeURIComponent(id) + "&limit=1");
+        return (await response.json()).items.find(item => idOf(item) === id);
+      })).catch(() => []);
+      if (version !== catalogVersion) return;
+      state.gallery.push(...entries.filter(Boolean));
+    }
+    examples = examples.filter(([id]) => itemById(id));
+    exampleOffset = 0;
+    mountPhotos();
   } catch {
     if (version !== catalogVersion) return;
     state.catalogError = "请检查本地服务是否运行，然后重新加载。";
@@ -1006,7 +848,13 @@ async function loadCatalog() {
 function help() {
   showDialog(
     "使用指南",
-    '<ol class="help-list"><li>在“探索素材”点击“添加参考图”，从图库选择，或上传自己的图片。</li><li>输入希望改变的场景、动作或内容，然后点击“开始检索”。右上角可切换到仅用文字或仅用图片。</li><li>点击图片查看详情，使用“以此图继续搜索”开启下一轮。在“搜索历史”返回旧结果后，可以探索另一条分支。</li><li>点击图片上的书签即可收藏。详情页支持将最多 4 张候选素材加入对比。</li></ol>',
+    `<ol class="help-list">
+       <li>点击悬浮照片选取参考图，或把自己的照片拖入搜索框。</li>
+       <li>写下想保留的主体和想改变的细节，按 Enter 检索。Shift + Enter 换行。${state.clip ? "当前索引建议使用英文描述。" : ""}</li>
+       <li>图文组合模式也支持单独输入文字或图片。点击「试试看」中的示例可同时填入参考图和要求。</li>
+       <li>点击结果查看原图与来源，用它继续找图。搜索历史支持回到任意一轮重新出发。</li>
+       <li>点击书签收藏。图片详情中可以选择最多四张图并排对比。</li>
+     </ol>`,
   );
 }
 document.addEventListener("submit", (e) => {
@@ -1037,7 +885,7 @@ document.addEventListener("input", (e) => {
 });
 document.addEventListener("keydown", (e) => {
   if (
-    (e.ctrlKey || e.metaKey) &&
+    !e.isComposing && !e.shiftKey &&
     e.key === "Enter" &&
     e.target.id === "query"
   ) {
@@ -1051,9 +899,10 @@ document.addEventListener("click", (e) => {
     $("#workspace").focus();
     return;
   }
-  const nav = e.target.closest(".nav-link,.brand,.mobile-brand");
-  if (nav) {
-    closeMenu();
+  if (e.target.closest(".brand")) {
+    e.preventDefault();
+    reset();
+    if (state.page !== "explore") go("explore");
     return;
   }
   const btn = e.target.closest("[data-action]");
@@ -1071,31 +920,49 @@ document.addEventListener("click", (e) => {
       break;
     case "select-ref": {
       const item = itemById(id);
-      if (item) useRef({ item });
+      if (item) {
+        useRef({ item });
+        if (btn.classList.contains("floating"))
+          flyPhoto(btn.querySelector("img"), $("#reference img"));
+      }
       break;
     }
-    case "example":
-      state.text = value;
-      if (!state.ref) state.mode = "text";
-      state.error = "";
+    case "example": {
+      const scenario = examples.find(x => x[0] === id);
+      state.text = scenario[2];
+      state.mode = "combined";
+      useRef({item:itemById(id)});
+      const shot = [...document.querySelectorAll(".floating")].find(x => x.dataset.id === id);
+      flyPhoto(shot?.querySelector("img"), $("#reference img"));
+      break;
+    }
+    case "shuffle":
+      exampleOffset = exampleOffset + 3 >= examples.length ? 0 : exampleOffset + 3;
+      $(".examples").innerHTML = "<span>" + icon("spark") + "试试看</span>" + exampleButtons();
+      break;
+    case "cancel":
+      requestVersion++;
+      state.busy = false;
       render();
-      $("#query")?.focus();
+      break;
+    case "home":
+      reset();
+      go("explore");
+      break;
+    case "fullscreen":
+      (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen())
+        .catch(() => toast("请用浏览器的全屏功能"));
+      break;
+    case "follow":
+      state.text = "";
+      state.mode = "combined";
+      useRef({item:itemById(id)});
       break;
     case "retry":
       loadCatalog();
       break;
     case "explore":
       go("explore");
-      break;
-    case "filter":
-      state.filter = value;
-      state.limit = 24;
-      updateGallery();
-      if (isBrowsing() && fullBrowse() && !pages.has(value))
-        loadCatalogPage(value);
-      [...document.querySelectorAll(".filter")]
-        .find((x) => x.dataset.value === value)
-        ?.focus({ preventScroll: true });
       break;
     case "layout":
       state.compact = value === "compact";
@@ -1104,19 +971,10 @@ document.addEventListener("click", (e) => {
         .querySelector('[data-action="layout"][data-value="' + value + '"]')
         ?.focus({ preventScroll: true });
       break;
-    case "more": {
-      const page = pages.get(state.filter);
+    case "more":
       state.limit += 24;
-      if (
-        isBrowsing() &&
-        fullBrowse() &&
-        (!page ||
-          (state.limit > page.items.length && page.total > page.items.length))
-      )
-        loadCatalogPage(state.filter);
-      else updateGallery();
+      updateGallery();
       break;
-    }
     case "detail":
       showDetail(itemById(id));
       break;
@@ -1124,6 +982,7 @@ document.addEventListener("click", (e) => {
       dialog.close();
       break;
     case "use-ref":
+      state.mode = "combined";
       state.text = "";
       useRef({ item: currentDetail });
       break;
@@ -1164,14 +1023,17 @@ document.addEventListener("click", (e) => {
       reset();
       break;
     case "help":
-      closeMenu();
       help();
       break;
   }
 });
-async function init() {
-  terrain();
-  render();
-  await loadCatalog();
-}
-init();
+
+const fullscreen = document.querySelector('[data-action="fullscreen"]');
+fullscreen.hidden = !document.fullscreenEnabled;
+document.addEventListener("fullscreenchange", () => {
+  const full = Boolean(document.fullscreenElement);
+  fullscreen.title = full ? "退出全屏" : "进入全屏";
+  fullscreen.setAttribute("aria-label", fullscreen.title);
+  fullscreen.innerHTML = icon(full ? "shrink" : "expand");
+});
+loadCatalog();
